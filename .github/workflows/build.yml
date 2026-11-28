@@ -531,7 +531,7 @@ jobs:
 
       - name: Module load probe (Phase 3)
         # The app-side half of the module load, run for real (test/
-        # resoundmenu, non-fatal like the launch check): it loads the
+        # resoundmenu, fatal with per-case retry, below): it loads the
         # built app's main model the way NSApplicationMain does, then
         # posts NSApplicationDidFinishLaunching so the app's real
         # launch path runs - ModuleController loadModules, which
@@ -576,10 +576,16 @@ jobs:
         # all five actions need a current sound the headless
         # launch has none of, so the 1998 modal "No Sound" alert
         # would wait for a click that never comes - no --perform.
-        # Non-fatal: a display environment can not be trusted the way
-        # the build can be; the load contract above (headless) is the
-        # hard gate.
-        continue-on-error: true
+        # Fatal, with per-case retry: a display environment can flake
+        # (the xvfb/openbox session, the nib-load-time layout race, the
+        # auto-launched gpbs), but a *real* regression - the lazy gorm
+        # panel load is the one step a menu dump cannot see - must fail
+        # the build.  Each case runs up to 3 times (a fresh app launch
+        # per attempt); a broken gorm placement or a missing panel
+        # fails all 3, a flake usually does not.  The 10-second launch
+        # check and the screenshot below stay non-fatal: a flaky
+        # display must not mask a build result where the assertion is
+        # only "a window mapped".
         run: |
           set -ex
           export GNUSTEP_CONFIG_FILE="$GNUSTEP_PREFIX/etc/GNUstep/GNUstep.conf"
@@ -588,74 +594,238 @@ jobs:
           TOOL=$(find test -type f -name resoundmenu | head -n 1)
           test -n "$TOOL"
           export LD_LIBRARY_PATH="$GNUSTEP_PREFIX/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
-          LOG=$(mktemp)
-          rc=0
-          timeout 90 xvfb-run -a bash -c 'openbox >/dev/null 2>&1 & sleep 1; exec "$0" "$@"' "$TOOL" Resound.app --perform Envelope >"$LOG" 2>&1 || rc=$?
-          cat "$LOG"
-          test "$rc" -eq 0
-          grep -q "loadNibFile Resound: ok" "$LOG"
-          awk '/AFTER launch/{f=1} f' "$LOG" | grep -q "Zero"
-          awk '/AFTER launch/{f=1} f' "$LOG" | grep -q "Mix In"
-          awk '/AFTER launch/{f=1} f' "$LOG" | grep -q "Envelope"
-          awk '/AFTER launch/{f=1} f' "$LOG" | grep -q "Echo Chamber..."
-          awk '/performing Envelope/{f=1} f' "$LOG" | grep -q "window: 'Envelope 1.0' visible=1"
-          awk '/AFTER launch/{f=1} f' "$LOG" | grep -q "Swap Channels"
-          LOG=$(mktemp)
-          rc=0
-          timeout 90 xvfb-run -a bash -c 'openbox >/dev/null 2>&1 & sleep 1; exec "$0" "$@"' "$TOOL" Resound.app --perform "Echo Chamber..." >"$LOG" 2>&1 || rc=$?
-          cat "$LOG"
-          test "$rc" -eq 0
-          awk '/AFTER launch/{f=1} f' "$LOG" | grep -q "Echo Chamber..."
-          awk '/performing Echo Chamber/{f=1} f' "$LOG" | grep -q "window: 'Echo Chamber' visible=1"
-          LOG=$(mktemp)
-          rc=0
-          timeout 90 xvfb-run -a bash -c 'openbox >/dev/null 2>&1 & sleep 1; exec "$0" "$@"' "$TOOL" Resound.app --perform "Noise Gate..." >"$LOG" 2>&1 || rc=$?
-          cat "$LOG"
-          test "$rc" -eq 0
-          awk '/AFTER launch/{f=1} f' "$LOG" | grep -q "Noise Gate..."
-          awk '/performing Noise Gate/{f=1} f' "$LOG" | grep -q "window: 'Noise Gate' visible=1"
-          LOG=$(mktemp)
-          rc=0
-          timeout 90 xvfb-run -a bash -c 'openbox >/dev/null 2>&1 & sleep 1; exec "$0" "$@"' "$TOOL" Resound.app --perform "Comb Filter..." >"$LOG" 2>&1 || rc=$?
-          cat "$LOG"
-          test "$rc" -eq 0
-          awk '/AFTER launch/{f=1} f' "$LOG" | grep -q "Comb Filter..."
-          awk '/performing Comb Filter/{f=1} f' "$LOG" | grep -q "window: 'Comb Filter' visible=1"
-          LOG=$(mktemp)
-          rc=0
-          timeout 90 xvfb-run -a bash -c 'openbox >/dev/null 2>&1 & sleep 1; exec "$0" "$@"' "$TOOL" Resound.app --perform "Echo Filter..." >"$LOG" 2>&1 || rc=$?
-          cat "$LOG"
-          test "$rc" -eq 0
-          awk '/AFTER launch/{f=1} f' "$LOG" | grep -q "Echo Filter..."
-          awk '/performing Echo Filter/{f=1} f' "$LOG" | grep -q "window: 'Echo Filter' visible=1"
-          LOG=$(mktemp)
-          rc=0
-          timeout 90 xvfb-run -a bash -c 'openbox >/dev/null 2>&1 & sleep 1; exec "$0" "$@"' "$TOOL" Resound.app --perform "Sine Harmonics..." >"$LOG" 2>&1 || rc=$?
-          cat "$LOG"
-          test "$rc" -eq 0
-          awk '/AFTER launch/{f=1} f' "$LOG" | grep -q "Generate Sounds"
-          awk '/performing Sine Harmonics/{f=1} f' "$LOG" | grep -q "window: 'Sine Wave Harmonics' visible=1"
-          LOG=$(mktemp)
-          rc=0
-          timeout 90 xvfb-run -a bash -c 'openbox >/dev/null 2>&1 & sleep 1; exec "$0" "$@"' "$TOOL" Resound.app --perform "Other Waves..." >"$LOG" 2>&1 || rc=$?
-          cat "$LOG"
-          test "$rc" -eq 0
-          awk '/AFTER launch/{f=1} f' "$LOG" | grep -q "Generate Sounds"
-          awk '/performing Other Waves/{f=1} f' "$LOG" | grep -q "window: 'Other Waves' visible=1"
-          LOG=$(mktemp)
-          rc=0
-          timeout 90 xvfb-run -a bash -c 'openbox >/dev/null 2>&1 & sleep 1; exec "$0" "$@"' "$TOOL" Resound.app --perform "FFT..." >"$LOG" 2>&1 || rc=$?
-          cat "$LOG"
-          test "$rc" -eq 0
-          awk '/AFTER launch/{f=1} f' "$LOG" | grep -q "FFT..."
-          awk '/performing FFT/{f=1} f' "$LOG" | grep -q "window: 'FFT' visible=1"
-          LOG=$(mktemp)
-          rc=0
-          timeout 90 xvfb-run -a bash -c 'openbox >/dev/null 2>&1 & sleep 1; exec "$0" "$@"' "$TOOL" Resound.app --perform "Change Amplitude..." >"$LOG" 2>&1 || rc=$?
-          cat "$LOG"
-          test "$rc" -eq 0
-          awk '/AFTER launch/{f=1} f' "$LOG" | grep -q "Change Amplitude..."
-          awk '/performing Change/{f=1} f' "$LOG" | grep -q "window: 'Change Amplitude' visible=1"
+          # Envelope: the lazy gorm panel load, for real; the first run
+          # also asserts the full after-launch menu dump.
+          ok=0
+          for attempt in 1 2 3; do
+            echo "== Envelope, attempt $attempt/3 =="
+            LOG=$(mktemp)
+            rc=0
+            timeout 90 xvfb-run -a bash -c 'openbox >/dev/null 2>&1 & sleep 1; exec "$0" "$@"' "$TOOL" Resound.app --perform Envelope >"$LOG" 2>&1 || rc=$?
+            cat "$LOG"
+            if [ "$rc" -eq 0 ] \
+               && grep -q "loadNibFile Resound: ok" "$LOG" \
+               && awk '/AFTER launch/{f=1} f' "$LOG" | grep -q "Zero" \
+               && awk '/AFTER launch/{f=1} f' "$LOG" | grep -q "Mix In" \
+               && awk '/AFTER launch/{f=1} f' "$LOG" | grep -q "Envelope" \
+               && awk '/AFTER launch/{f=1} f' "$LOG" | grep -q "Echo Chamber..." \
+               && awk '/performing Envelope/{f=1} f' "$LOG" | grep -q "window: 'Envelope 1.0' visible=1" \
+               && awk '/AFTER launch/{f=1} f' "$LOG" | grep -q "Swap Channels"; then
+              ok=1
+            fi
+            rm -f "$LOG"
+            if [ "$ok" -eq 1 ]; then
+              break
+            fi
+            echo "probe Envelope attempt $attempt failed (rc=$rc)"
+            sleep 2
+          done
+          if [ "$ok" -eq 1 ]; then
+            echo "probe Envelope passed"
+          else
+            echo "LOUD: probe Envelope failed all 3 attempts"
+            exit 1
+          fi
+          ok=0
+          for attempt in 1 2 3; do
+            echo "== Echo Chamber, attempt $attempt/3 =="
+            LOG=$(mktemp)
+            rc=0
+            timeout 90 xvfb-run -a bash -c 'openbox >/dev/null 2>&1 & sleep 1; exec "$0" "$@"' "$TOOL" Resound.app --perform "Echo Chamber..." >"$LOG" 2>&1 || rc=$?
+            cat "$LOG"
+            if [ "$rc" -eq 0 ] \
+               && awk '/AFTER launch/{f=1} f' "$LOG" | grep -q "Echo Chamber..." \
+               && awk '/performing Echo Chamber/{f=1} f' "$LOG" | grep -q "window: 'Echo Chamber' visible=1"; then
+              ok=1
+            fi
+            rm -f "$LOG"
+            if [ "$ok" -eq 1 ]; then
+              break
+            fi
+            echo "probe Echo Chamber attempt $attempt failed (rc=$rc)"
+            sleep 2
+          done
+          if [ "$ok" -eq 1 ]; then
+            echo "probe Echo Chamber passed"
+          else
+            echo "LOUD: probe Echo Chamber failed all 3 attempts"
+            exit 1
+          fi
+          ok=0
+          for attempt in 1 2 3; do
+            echo "== Noise Gate, attempt $attempt/3 =="
+            LOG=$(mktemp)
+            rc=0
+            timeout 90 xvfb-run -a bash -c 'openbox >/dev/null 2>&1 & sleep 1; exec "$0" "$@"' "$TOOL" Resound.app --perform "Noise Gate..." >"$LOG" 2>&1 || rc=$?
+            cat "$LOG"
+            if [ "$rc" -eq 0 ] \
+               && awk '/AFTER launch/{f=1} f' "$LOG" | grep -q "Noise Gate..." \
+               && awk '/performing Noise Gate/{f=1} f' "$LOG" | grep -q "window: 'Noise Gate' visible=1"; then
+              ok=1
+            fi
+            rm -f "$LOG"
+            if [ "$ok" -eq 1 ]; then
+              break
+            fi
+            echo "probe Noise Gate attempt $attempt failed (rc=$rc)"
+            sleep 2
+          done
+          if [ "$ok" -eq 1 ]; then
+            echo "probe Noise Gate passed"
+          else
+            echo "LOUD: probe Noise Gate failed all 3 attempts"
+            exit 1
+          fi
+          ok=0
+          for attempt in 1 2 3; do
+            echo "== Comb Filter, attempt $attempt/3 =="
+            LOG=$(mktemp)
+            rc=0
+            timeout 90 xvfb-run -a bash -c 'openbox >/dev/null 2>&1 & sleep 1; exec "$0" "$@"' "$TOOL" Resound.app --perform "Comb Filter..." >"$LOG" 2>&1 || rc=$?
+            cat "$LOG"
+            if [ "$rc" -eq 0 ] \
+               && awk '/AFTER launch/{f=1} f' "$LOG" | grep -q "Comb Filter..." \
+               && awk '/performing Comb Filter/{f=1} f' "$LOG" | grep -q "window: 'Comb Filter' visible=1"; then
+              ok=1
+            fi
+            rm -f "$LOG"
+            if [ "$ok" -eq 1 ]; then
+              break
+            fi
+            echo "probe Comb Filter attempt $attempt failed (rc=$rc)"
+            sleep 2
+          done
+          if [ "$ok" -eq 1 ]; then
+            echo "probe Comb Filter passed"
+          else
+            echo "LOUD: probe Comb Filter failed all 3 attempts"
+            exit 1
+          fi
+          ok=0
+          for attempt in 1 2 3; do
+            echo "== Echo Filter, attempt $attempt/3 =="
+            LOG=$(mktemp)
+            rc=0
+            timeout 90 xvfb-run -a bash -c 'openbox >/dev/null 2>&1 & sleep 1; exec "$0" "$@"' "$TOOL" Resound.app --perform "Echo Filter..." >"$LOG" 2>&1 || rc=$?
+            cat "$LOG"
+            if [ "$rc" -eq 0 ] \
+               && awk '/AFTER launch/{f=1} f' "$LOG" | grep -q "Echo Filter..." \
+               && awk '/performing Echo Filter/{f=1} f' "$LOG" | grep -q "window: 'Echo Filter' visible=1"; then
+              ok=1
+            fi
+            rm -f "$LOG"
+            if [ "$ok" -eq 1 ]; then
+              break
+            fi
+            echo "probe Echo Filter attempt $attempt failed (rc=$rc)"
+            sleep 2
+          done
+          if [ "$ok" -eq 1 ]; then
+            echo "probe Echo Filter passed"
+          else
+            echo "LOUD: probe Echo Filter failed all 3 attempts"
+            exit 1
+          fi
+          ok=0
+          for attempt in 1 2 3; do
+            echo "== Sine Harmonics, attempt $attempt/3 =="
+            LOG=$(mktemp)
+            rc=0
+            timeout 90 xvfb-run -a bash -c 'openbox >/dev/null 2>&1 & sleep 1; exec "$0" "$@"' "$TOOL" Resound.app --perform "Sine Harmonics..." >"$LOG" 2>&1 || rc=$?
+            cat "$LOG"
+            if [ "$rc" -eq 0 ] \
+               && awk '/AFTER launch/{f=1} f' "$LOG" | grep -q "Generate Sounds" \
+               && awk '/performing Sine Harmonics/{f=1} f' "$LOG" | grep -q "window: 'Sine Wave Harmonics' visible=1"; then
+              ok=1
+            fi
+            rm -f "$LOG"
+            if [ "$ok" -eq 1 ]; then
+              break
+            fi
+            echo "probe Sine Harmonics attempt $attempt failed (rc=$rc)"
+            sleep 2
+          done
+          if [ "$ok" -eq 1 ]; then
+            echo "probe Sine Harmonics passed"
+          else
+            echo "LOUD: probe Sine Harmonics failed all 3 attempts"
+            exit 1
+          fi
+          ok=0
+          for attempt in 1 2 3; do
+            echo "== Other Waves, attempt $attempt/3 =="
+            LOG=$(mktemp)
+            rc=0
+            timeout 90 xvfb-run -a bash -c 'openbox >/dev/null 2>&1 & sleep 1; exec "$0" "$@"' "$TOOL" Resound.app --perform "Other Waves..." >"$LOG" 2>&1 || rc=$?
+            cat "$LOG"
+            if [ "$rc" -eq 0 ] \
+               && awk '/AFTER launch/{f=1} f' "$LOG" | grep -q "Generate Sounds" \
+               && awk '/performing Other Waves/{f=1} f' "$LOG" | grep -q "window: 'Other Waves' visible=1"; then
+              ok=1
+            fi
+            rm -f "$LOG"
+            if [ "$ok" -eq 1 ]; then
+              break
+            fi
+            echo "probe Other Waves attempt $attempt failed (rc=$rc)"
+            sleep 2
+          done
+          if [ "$ok" -eq 1 ]; then
+            echo "probe Other Waves passed"
+          else
+            echo "LOUD: probe Other Waves failed all 3 attempts"
+            exit 1
+          fi
+          ok=0
+          for attempt in 1 2 3; do
+            echo "== FFT, attempt $attempt/3 =="
+            LOG=$(mktemp)
+            rc=0
+            timeout 90 xvfb-run -a bash -c 'openbox >/dev/null 2>&1 & sleep 1; exec "$0" "$@"' "$TOOL" Resound.app --perform "FFT..." >"$LOG" 2>&1 || rc=$?
+            cat "$LOG"
+            if [ "$rc" -eq 0 ] \
+               && awk '/AFTER launch/{f=1} f' "$LOG" | grep -q "FFT..." \
+               && awk '/performing FFT/{f=1} f' "$LOG" | grep -q "window: 'FFT' visible=1"; then
+              ok=1
+            fi
+            rm -f "$LOG"
+            if [ "$ok" -eq 1 ]; then
+              break
+            fi
+            echo "probe FFT attempt $attempt failed (rc=$rc)"
+            sleep 2
+          done
+          if [ "$ok" -eq 1 ]; then
+            echo "probe FFT passed"
+          else
+            echo "LOUD: probe FFT failed all 3 attempts"
+            exit 1
+          fi
+          ok=0
+          for attempt in 1 2 3; do
+            echo "== Change Amplitude, attempt $attempt/3 =="
+            LOG=$(mktemp)
+            rc=0
+            timeout 90 xvfb-run -a bash -c 'openbox >/dev/null 2>&1 & sleep 1; exec "$0" "$@"' "$TOOL" Resound.app --perform "Change Amplitude..." >"$LOG" 2>&1 || rc=$?
+            cat "$LOG"
+            if [ "$rc" -eq 0 ] \
+               && awk '/AFTER launch/{f=1} f' "$LOG" | grep -q "Change Amplitude..." \
+               && awk '/performing Change/{f=1} f' "$LOG" | grep -q "window: 'Change Amplitude' visible=1"; then
+              ok=1
+            fi
+            rm -f "$LOG"
+            if [ "$ok" -eq 1 ]; then
+              break
+            fi
+            echo "probe Change Amplitude attempt $attempt failed (rc=$rc)"
+            sleep 2
+          done
+          if [ "$ok" -eq 1 ]; then
+            echo "probe Change Amplitude passed"
+          else
+            echo "LOUD: probe Change Amplitude failed all 3 attempts"
+            exit 1
+          fi
 
       - name: NIB conversion format check
         # Every 1998 .nib in the tree has a converted .gorm twin
