@@ -1314,3 +1314,810 @@ jobs:
           git commit -q -m "update app screenshot (from $GITHUB_SHA)"
           git push -q origin screenshot
           echo "published the screenshot branch"
+
+  # The GCC combo: the same repository, the same pinned GNUstep stack,
+  # the same gates - built with GCC against the GNU (FSF) Objective-C
+  # runtime instead of clang against libobjc2.  The clang-only syntax
+  # it has caught so far lives in the test tools (@autoreleasepool,
+  # C-style roots[0] subscripts of object pointers, C99 for-loop
+  # declarations) and in one runtime assumption in the app itself
+  # (the stub-class resolver that the GNU runtime re-enters inside
+  # class_getInstanceMethod until the stack overflows); the job keeps
+  # that list honest.  It runs the full gate chain - build, the
+  # headless contracts, the display probe, the launch check - and
+  # uploads its bundle as a separate artifact; the screenshot capture
+  # stays with the primary clang job, which the README pins.
+  build-gcc:
+    name: Resound (GNUstep, gcc/GNU runtime)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    needs: check
+    if: needs.check.outputs.has_build_system == 'true'
+    env:
+      # Separate prefix and separate cache key space from the clang
+      # job above: same rev counter, the 'g' prefix keeps the two
+      # stacks apart ('gnustep-stack-g4-noble' vs. '-4-noble').
+      # Bump both jobs together when the pinned commits below or the
+      # port patches applied to them (patches/GNUstep-*.diff) change.
+      GNUSTEP_PREFIX: ${{ github.workspace }}/gnustep-gcc
+      GNUSTEP_STACK_REV: "g4"
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v5
+        with:
+          # third_party/MusicKit (the SndKit source) is a pinned
+          # submodule.
+          submodules: true
+
+      - name: Restore GNUstep stack (cache)
+        id: gnustep-cache
+        uses: actions/cache/restore@v6
+        with:
+          path: ${{ env.GNUSTEP_PREFIX }}
+          key: gnustep-stack-${{ env.GNUSTEP_STACK_REV }}-noble
+
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update
+          # gcc instead of clang + llvm: this job compiles against
+          # the GNU runtime, which the gobjc packages provide (there
+          # is no libobjc2 build below, so no cmake either); git
+          # stays with the clang job's list out of habit, the
+          # runner image ships it.  imagemagick and xdotool serve
+          # the screenshot capture, which the clang job has and this
+          # one does not.  x11-xserver-utils (xsetroot, the scene
+          # background paint) and openbox are non-optional here for
+          # the same reasons as in the clang job.
+          # (A comment may sit above this statement, but never in
+          # the middle of the backslash chain below: bash ends the
+          # logical line at '#', which would truncate the install.)
+          sudo apt-get install -y --no-install-recommends \
+            gcc gobjc gobjc++ git \
+            autoconf automake libtool pkg-config \
+            libfontconfig-dev libfreetype-dev \
+            libx11-dev libxext-dev libxmu-dev libxft-dev \
+            libxcursor-dev libxrandr-dev libxfixes-dev \
+            libicu-dev \
+            libjpeg-dev libpng-dev libtiff-dev libxml2-dev \
+            libgnutls28-dev libxslt1-dev \
+            portaudio19-dev libsndfile1-dev libportmidi-dev libasound2-dev \
+            xvfb openbox fonts-dejavu-core x11-xserver-utils
+
+      - name: Build GNUstep stack from source
+        if: steps.gnustep-cache.outputs.cache-hit != 'true'
+        run: |
+          # set -e/-x/pipefail, but deliberately NOT -u: the GNUstep
+          # scripts sourced below (GNUstep.sh & co.) reference
+          # shell-variant variables like $ZSH_VERSION that are unset
+          # under bash, and are not hardened for 'set -u'.  (Gershwin's
+          # own install scripts source them under plain 'set -e'.)
+          set -exo pipefail
+          PREFIX="$GNUSTEP_PREFIX"
+          SRC="$RUNNER_TEMP/gnustep-sources"
+          rm -rf "$PREFIX" "$SRC"
+          mkdir -p "$PREFIX" "$SRC"
+          cd "$SRC"
+
+          # $1 = owner/repo, $2 = full commit sha.  The download name is
+          # the bare repo name: '-o' does not create parent directories,
+          # so the 'owner/repo' path form would fail with a curl write
+          # error.  (tar extracts to '<repo>-<sha>/' regardless.)
+          fetch() {
+            local repo="$1" sha="$2"
+            curl -fsSL -o "${repo##*/}.tar.gz" "https://github.com/$repo/archive/$sha.tar.gz"
+            tar xzf "${repo##*/}.tar.gz"
+          }
+
+          # 1. gnustep-make (the makefiles, GNUstep.sh, gnustep-config,
+          #    plmerge, pl2link, ...).  gnu-gnu-gnu = the GNU (FSF)
+          #    libobjc runtime + GNUstep base + GNUstep gui.  Unlike
+          #    the clang job there is no libobjc2 step: the GNU
+          #    runtime is the one GCC ships, installed by the gobjc
+          #    packages above, and configure picks the matching
+          #    runtime-abi (gcc) from the combo on its own.
+          fetch gnustep/tools-make 4e31a0310df5f0aa96ccd816d3b626e67c36f535
+          cd tools-make-4e31a0310df5f0aa96ccd816d3b626e67c36f535
+          # Release trees ship the prebuilt configure that Gershwin's build
+          # (and the sandbox rehearsal) ran; regenerate only if missing.
+          [ -f configure ] || { aclocal && autoconf; }
+          ./configure \
+            --prefix="$PREFIX" \
+            --with-library-combo=gnu-gnu-gnu \
+            CC=gcc CXX=g++ \
+            CPPFLAGS="-I$PREFIX/include" LDFLAGS="-L$PREFIX/lib"
+          make -j"$(nproc)"
+          make install
+          cd "$SRC"
+
+          # From here on, everything configures against the freshly
+          # installed stack: its GNUstep.sh points at the prefix.
+          export GNUSTEP_CONFIG_FILE="$PREFIX/etc/GNUstep/GNUstep.conf"
+          . "$PREFIX/share/GNUstep/Makefiles/GNUstep.sh"
+          export GNUSTEP_INSTALLATION_DOMAIN=SYSTEM
+
+          # 2. gnustep-base (Foundation).
+          fetch gnustep/libs-base 5bda52220a6d67382c9851cdfd91d459bfd2b489
+          cd libs-base-5bda52220a6d67382c9851cdfd91d459bfd2b489
+          # Release trees ship the prebuilt configure that Gershwin's build
+          # (and the sandbox rehearsal) ran; regenerate only if missing.
+          [ -f configure ] || { aclocal && autoconf; }
+          ./configure --disable-libdispatch CC=gcc CXX=g++
+          make -j"$(nproc)"
+          make install
+          cd "$SRC"
+
+          # 3. gnustep-gui (AppKit).
+          fetch gnustep/libs-gui 8f804fd520c60800961e0bee072066f4bbadca94
+          cd libs-gui-8f804fd520c60800961e0bee072066f4bbadca94
+          # Port patches (patches/GNUstep-0002/0003, documented in
+          # docs/UPSTREAM_PATCHES.md): the pasteboard wrapper/target
+          # lifetimes, and deterministic .gorm serialization of the
+          # container's top-level collections.  (GNUstep-0001, the
+          # released-when-closed default, was retired 2026-11-11: the
+          # maintainer declined the change, and the audit of the built
+          # sources shows nothing the build compiles needs it - see
+          # the G1 section.)  Failing to apply fails the build, like
+          # the MusicKit patches (set -e above).
+          patch -p1 --dry-run < "${GITHUB_WORKSPACE}/patches/GNUstep-0002-nspasteboard-retained-wrapper-map.diff"
+          patch -p1 --dry-run < "${GITHUB_WORKSPACE}/patches/GNUstep-0003-gsnibcontainer-deterministic-serialization.diff"
+          patch -p1 --forward < "${GITHUB_WORKSPACE}/patches/GNUstep-0002-nspasteboard-retained-wrapper-map.diff"
+          patch -p1 --forward < "${GITHUB_WORKSPACE}/patches/GNUstep-0003-gsnibcontainer-deterministic-serialization.diff"
+          # Release trees ship the prebuilt configure that Gershwin's build
+          # (and the sandbox rehearsal) ran; regenerate only if missing.
+          [ -f configure ] || { aclocal && autoconf; }
+          ./configure CC=gcc CXX=g++
+          make -j"$(nproc)"
+          make install
+          cd "$SRC"
+
+          # 4. gnustep-back (X11 backend; needed for the launch check).
+          fetch gnustep/libs-back bbcc3de7cab63b6e65944edf02f2bbef9d8a7bbd
+          cd libs-back-bbcc3de7cab63b6e65944edf02f2bbef9d8a7bbd
+          # Release trees ship the prebuilt configure that Gershwin's build
+          # (and the sandbox rehearsal) ran; regenerate only if missing.
+          [ -f configure ] || { aclocal && autoconf; }
+          ./configure CC=gcc CXX=g++
+          make -j"$(nproc)"
+          make install
+
+          # Sanity: the runtime pieces must be in the prefix.  (libobjc
+          # itself is the system one from gobjc, not in the prefix.)
+          ls "$PREFIX/lib" | grep -E "^(libobjc|libgnustep)" | sort
+
+      - name: Save GNUstep stack (cache)
+        if: steps.gnustep-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v6
+        with:
+          path: ${{ env.GNUSTEP_PREFIX }}
+          key: gnustep-stack-${{ env.GNUSTEP_STACK_REV }}-noble
+
+      - name: Build SndKit frameworks (MusicKit)
+        # SndKit + its portaudio performance backend, from the pinned
+        # third_party/MusicKit submodule (see docs/GNUSTEP_BUILD.md).
+        #
+        # This runs *after* the cache save on purpose: the frameworks
+        # install into the same hermetic prefix, and keeping them out of
+        # the cached prefix means every run builds them fresh from the
+        # pinned submodule (a couple of minutes) instead of trusting a
+        # cached copy that would go stale when the submodule is bumped.
+        # The expensive stack (above) stays cached.
+        run: |
+          # Not -u: GNUstep.sh references unset shell-variant variables
+          # (see the stack build step).
+          set -ex
+          export GNUSTEP_CONFIG_FILE="$GNUSTEP_PREFIX/etc/GNUstep/GNUstep.conf"
+          . "$GNUSTEP_PREFIX/share/GNUstep/Makefiles/GNUstep.sh"
+          export GNUSTEP_INSTALLATION_DOMAIN=SYSTEM
+          bash third_party/build-sndkit.sh
+
+      - name: SndKit smoke test
+        # Functional check of the freshly built frameworks: load a
+        # .wav, write an .au, reload it - pure libsndfile file I/O, no
+        # audio device or display needed, so it is safe to make fatal.
+        run: |
+          set -ex
+          export GNUSTEP_CONFIG_FILE="$GNUSTEP_PREFIX/etc/GNUstep/GNUstep.conf"
+          . "$GNUSTEP_PREFIX/share/GNUstep/Makefiles/GNUstep.sh"
+          make -C test -j"$(nproc)"
+          TOOL=$(find test -type f -name sndsmoke | head -n 1)
+          test -n "$TOOL"
+          export LD_LIBRARY_PATH="$GNUSTEP_PREFIX/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+          OUT="$RUNNER_TEMP/sndsmoke-out.au"
+          "$TOOL" test/Tone.wav "$OUT"
+          ls -la "$OUT"
+
+      - name: File I/O contract tests (Phase 1)
+        # The Sound (ResoundSound) category's intended behaviour, pinned
+        # test-first by test/resoundio.m (the Rhapsody original cannot
+        # run, so the tests define the SndKit contract; see
+        # docs/RESOUND_SNDKIT_PLAN.md, Phase 1): loading every format,
+        # the convertOnOpen normalisation, save/backup/info-string
+        # round trips and the failure paths.  Headless and fatal.
+        run: |
+          set -ex
+          export GNUSTEP_CONFIG_FILE="$GNUSTEP_PREFIX/etc/GNUstep/GNUstep.conf"
+          . "$GNUSTEP_PREFIX/share/GNUstep/Makefiles/GNUstep.sh"
+          make -C test -j"$(nproc)"
+          TOOL=$(find test -type f -name resoundio | head -n 1)
+          test -n "$TOOL"
+          export LD_LIBRARY_PATH="$GNUSTEP_PREFIX/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+          WORK="$RUNNER_TEMP/resoundio"
+          mkdir -p "$WORK"
+          "$TOOL" test/Tone.wav "$WORK"
+
+      - name: Build the app
+        run: |
+          # Not -u: GNUstep.sh references unset shell-variant variables
+          # (see the stack build step).
+          set -ex
+          export GNUSTEP_CONFIG_FILE="$GNUSTEP_PREFIX/etc/GNUstep/GNUstep.conf"
+          . "$GNUSTEP_PREFIX/share/GNUstep/Makefiles/GNUstep.sh"
+          export GNUSTEP_INSTALLATION_DOMAIN=SYSTEM
+          make -j"$(nproc)" -f GNUmakefile
+          find Resound.app -maxdepth 3 | sort
+
+      - name: Build the modules (Phase 3)
+        # The ported modules so far - Zero, the first Phase 3 unit,
+        # Mix, the second, Envelope, the third, EchoChamber, the
+        # fourth, Gate, the fifth, Filter, the sixth, WaveBuilder,
+        # the seventh, FFT, the eighth, Math, the ninth, and
+        # Channel, the tenth - all ten of the 1998 modules
+        # (Envelope, EchoChamber, Gate, Filter, WaveBuilder, FFT
+        # and Math are the seven with a control-panel nib: the
+        # bundles carry the
+        # gorms at their resource root, the way the app's own bundle
+        # carries its gorms):
+        # gnustep-make bundles (gnustep-make bundle.make rules, ADR
+        # 0020) producing Zero.rmod, Mix.rmod, Envelope.rmod,
+        # EchoChamber.rmod, Gate.rmod, Filter.rmod,
+        # WaveBuilder.rmod, FFT.rmod, Math.rmod and Channel.rmod,
+        # installed into
+        # the domain's library directory (lib/GNUstep/Resound with
+        # the fhs filesystem layout) - the app's ModuleController
+        # searches every library domain + /Resound (plus the app
+        # bundle), so the installed modules are found when the app
+        # starts: the launch check and the capture below then run
+        # with the "Modules" menu live.  Fatal, like the app build.
+        run: |
+          set -ex
+          export GNUSTEP_CONFIG_FILE="$GNUSTEP_PREFIX/etc/GNUstep/GNUstep.conf"
+          . "$GNUSTEP_PREFIX/share/GNUstep/Makefiles/GNUstep.sh"
+          export GNUSTEP_INSTALLATION_DOMAIN=SYSTEM
+          make -C Source/Modules/Zero -j"$(nproc)" -f GNUmakefile
+          make -C Source/Modules/Zero -f GNUmakefile install
+          find Source/Modules/Zero/Zero.rmod -maxdepth 3 | sort
+          make -C Source/Modules/Mix -j"$(nproc)" -f GNUmakefile
+          make -C Source/Modules/Mix -f GNUmakefile install
+          find Source/Modules/Mix/Mix.rmod -maxdepth 3 | sort
+          make -C Source/Modules/Envelope -j"$(nproc)" -f GNUmakefile
+          make -C Source/Modules/Envelope -f GNUmakefile install
+          find Source/Modules/Envelope/Envelope.rmod -maxdepth 3 | sort
+          make -C Source/Modules/EchoChamber -j"$(nproc)" -f GNUmakefile
+          make -C Source/Modules/EchoChamber -f GNUmakefile install
+          find Source/Modules/EchoChamber/EchoChamber.rmod -maxdepth 3 | sort
+          make -C Source/Modules/Gate -j"$(nproc)" -f GNUmakefile
+          make -C Source/Modules/Gate -f GNUmakefile install
+          find Source/Modules/Gate/Gate.rmod -maxdepth 3 | sort
+          make -C Source/Modules/Filter -j"$(nproc)" -f GNUmakefile
+          make -C Source/Modules/Filter -f GNUmakefile install
+          find Source/Modules/Filter/Filter.rmod -maxdepth 3 | sort
+          make -C Source/Modules/WaveBuilder -j"$(nproc)" -f GNUmakefile
+          make -C Source/Modules/WaveBuilder -f GNUmakefile install
+          find Source/Modules/WaveBuilder/WaveBuilder.rmod -maxdepth 3 | sort
+          make -C Source/Modules/FFT -j"$(nproc)" -f GNUmakefile
+          make -C Source/Modules/FFT -f GNUmakefile install
+          find Source/Modules/FFT/FFT.rmod -maxdepth 3 | sort
+          make -C Source/Modules/Math -j"$(nproc)" -f GNUmakefile
+          make -C Source/Modules/Math -f GNUmakefile install
+          find Source/Modules/Math/Math.rmod -maxdepth 3 | sort
+          make -C Source/Modules/Channel -j"$(nproc)" -f GNUmakefile
+          make -C Source/Modules/Channel -f GNUmakefile install
+          find Source/Modules/Channel/Channel.rmod -maxdepth 3 | sort
+          ls -la "$GNUSTEP_PREFIX/lib/GNUstep/Resound"
+
+      - name: Module load contract (Phase 3)
+        # The ported modules, headless and fatal (test/resoundmodule;
+        # the tool dispatches on the bundle's principal class, exactly
+        # like the app's loadAModule:).  For Zero: the built
+        # Zero.rmod through NSBundle - the principal class (ZeroModule,
+        # via the generated Info-gnustep.plist), the menu tree the
+        # app's "Modules" menu is built from, and zeroSound: over the
+        # five 1998 data formats (mono and stereo), the buffer
+        # checked to be exactly zeroed.  For Mix: the same
+        # principal-class and menu checks (one "Mix In" leaf
+        # targeting mix:), then mix: itself - first with an empty
+        # pasteboard (a no-op: the document must stay untouched) and
+        # then with a source selection on the pasteboard mixed into
+        # the document selection over the five 1998 data formats,
+        # mono and stereo, the expected values computed through
+        # SndKit's own conversions plus the 1998 per-format DSP.
+        # For Envelope: the same principal-class and menu checks
+        # (one "Envelope" leaf targeting showEnvelopePanel:), then
+        # showEnvelopePanel: and applyEnvelope: - the fade in/out
+        # DSP - over the five 1998 data formats, mono and stereo,
+        # with the panel's six outlets as fakes (pre-setting the
+        # panel outlet skips the nib load, which needs a display and
+        # runs in the app; the probe below drives it there for
+        # real).  No pasteboard involved in the Envelope cases.
+        # For EchoChamber: the same principal-class and menu checks
+        # (one "Echo Chamber..." leaf targeting begin:), then begin:
+        # with the panel outlet as a fake and the windowLoaded flag
+        # pre-set (skipping the nib load, which needs a display and
+        # runs in the app; the probe below drives it there for real),
+        # then performEcho: - the echo DSP - on conforming mono/
+        # 16-bit/44.1k sounds (the one shape the 1998 method accepts
+        # without its modal conversion prompt), the five panel value
+        # outlets as fakes, the expected buffer computed with the
+        # module's own echo arithmetic, and the setSound:/
+        # newSound:for: hand-off of the freshly built sound checked.
+        # For Gate: the same principal-class and menu checks (one
+        # "Noise Gate..." leaf targeting showNoiseGatePanel:), then
+        # showNoiseGatePanel: with the panel outlets as fakes and
+        # the nib_loaded flag pre-set (skipping the nib load, which
+        # needs a display and runs in the app; the probe below
+        # drives it there for real), then gateIt: - the noise gate
+        # DSP - over the five 1998 data formats, mono and stereo,
+        # whole-sound and partial selections, the expected buffer
+        # computed with the module's own per-channel gate state
+        # machine and the panel floats checked to derive the 1998
+        # state counts.  For Filter: the same principal-class and
+        # menu checks (one "Filter" submenu holding two leaves,
+        # "Comb Filter..." and "Echo Filter...", each targeting the
+        # module), then LoadFilterPanel: / LoadEchoFilterPanel:
+        # with the panel outlets as fakes and the WindowLoaded flag
+        # pre-set (skipping the nib load, which needs a display and
+        # runs in the app; the probe below drives it there for
+        # real), then Apply: / ApplyEcho: - the comb and echo
+        # filter DSP - on the one sound shape the 1998 methods
+        # accept without their modal conversion prompt (mono,
+        # 16-bit, 44.1k), the panel matrices and progress fields as
+        # fakes, the expected buffers computed with the module's
+        # own comb/echo arithmetic (the signed-short accumulator,
+        # the 1998 minval/maxval zero scans, the Max/Min clamp, the
+        # <= 0 range quirk), and the setSound:/newSound:for:
+        # hand-off of the freshly built (resized) sound checked.
+        # For WaveBuilder: the same principal-class and menu
+        # checks (one "Generate Sounds" submenu holding two
+        # leaves, "Sine Harmonics..." and "Other Waves...", each
+        # targeting the module), then loadSinPanel: /
+        # loadOthersPanel: with the panel outlets as fakes and the
+        # windowLoaded flag pre-set (skipping the nib load, which
+        # needs a display and runs in the app; the probe below
+        # drives it there for real), then generateSin: /
+        # generateOthers: - the sine and waveform generation, the
+        # first contract with no current sound at all - building a
+        # fresh 16-bit mono 44.1k sound from the panel values: the
+        # expected buffers computed with the module's own 1998
+        # arithmetic (the harmonic sines with the SHRT_MAX/SHRT_MIN
+        # clamps, the five waveform functions, the noise through
+        # the re-seeded rand() sequence), the percent counters,
+        # the fresh sound's shape, the note actions' string
+        # writes, and the brandNewSound: hand-off checked.
+        # For FFT: the same principal-class and menu checks (one
+        # "FFT..." leaf targeting the module's showFFTPanel:), then
+        # doFFT: - the FFT DSP - over the five 1998 data formats
+        # (all five - the 1998 guard only requires mono 44.1k),
+        # whole-sound and partial selections, both the decibel and
+        # the linear branch: a real in-memory Snd in a real
+        # SndView through the real bundle FFTController (the two
+        # graph views, the minimum-dB field and the decibel button
+        # as fakes), the expectation recomputing the same real
+        # performFFTFromSoundData: the controller calls (the
+        # Snd(ModuleSound) category + the 1998 fft.c core,
+        # compiled into the tool from the app's sources) plus the
+        # 1998 f1/f2/p1 split and the minimum-dB floor, then
+        # showFFTPanel: with the panel outlets as fakes and the
+        # nib_loaded flag pre-set, the decibel/linear toggle, and
+        # a full redraw.
+        # For Math: the same principal-class and menu checks (the
+        # "Amplitude" submenu holding four leaves - "Change
+        # Amplitude...", "Vertical Shift...", "Invert" and
+        # "AbsoluteValue" - plus the top-level "Reverse" leaf, every
+        # leaf targeting the module), then showMultiplyPanel: /
+        # showShiftPanel: with the two panels as fakes and the
+        # nib_loaded flag pre-set (skipping the nib load, which needs
+        # a display and runs in the app; the probe below drives it
+        # there for real), halve: / double: through the percent
+        # field and scroller fakes, and the six transforms -
+        # absIt: / invertIt: / multiplyIt: / shiftIt: / maximize: /
+        # reverseIt: - on real in-memory Snds over the five 1998
+        # data formats, mono and stereo, whole-sound and partial
+        # selections, the expected buffers recomputed with the
+        # module's own 1998 DSP arithmetic (the same per-format
+        # temporaries, clip pairs and loop bounds; the mu-law arm
+        # decoding through SndKit's pair; maximize: the 1998 max
+        # scan to the percent field, the buffer untouched).
+        # For Channel: the same principal-class and menu checks
+        # (the one "Channel" child holding the five leaves in the
+        # 1998 order - "Add a Blank Left Channel", "Add a Blank
+        # Right Channel", "Delete the Left Channel", "Delete the
+        # Right Channel", "Swap Channels" - every leaf targeting
+        # the module; the module has no panel outlets), then the
+        # five actions - addLeft: / addRight: / stripLeft: /
+        # stripRight: / swap: - on real in-memory Snds over the
+        # five 1998 data formats, whole-sound plus a partial
+        # selection and the 1998 zero-length fall-through: the
+        # expected buffers recomputed with the 1998 loops' own
+        # types and operation order - including the function-level
+        # char trader round-trip the 1998 wider formats take,
+        # and, for a whole-sound selection, excluding the loop's
+        # one-element-past-end heap read, which no expectation can
+        # know.  No pasteboard involved in the Envelope,
+        # EchoChamber, Gate, Filter, WaveBuilder, FFT, Math or
+        # Channel cases.  The mix cases
+        # use the general pasteboard for real:
+        # GNUstep's client auto-launches a fresh gpbs when no
+        # pasteboard server runs (filesystem name transport, no other
+        # daemon needed), which is empty - the state the no-op case
+        # asserts - and stops again when the tool exits, leaving CI
+        # clean.
+        run: |
+          set -ex
+          export GNUSTEP_CONFIG_FILE="$GNUSTEP_PREFIX/etc/GNUstep/GNUstep.conf"
+          . "$GNUSTEP_PREFIX/share/GNUstep/Makefiles/GNUstep.sh"
+          make -C test -j"$(nproc)"
+          TOOL=$(find test -type f -name resoundmodule | head -n 1)
+          test -n "$TOOL"
+          export LD_LIBRARY_PATH="$GNUSTEP_PREFIX/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+          "$TOOL" Source/Modules/Zero/Zero.rmod
+          "$TOOL" Source/Modules/Mix/Mix.rmod
+          "$TOOL" Source/Modules/Envelope/Envelope.rmod
+          "$TOOL" Source/Modules/EchoChamber/EchoChamber.rmod
+          "$TOOL" Source/Modules/Gate/Gate.rmod
+          "$TOOL" Source/Modules/Filter/Filter.rmod
+          "$TOOL" Source/Modules/WaveBuilder/WaveBuilder.rmod
+          "$TOOL" Source/Modules/FFT/FFT.rmod
+          "$TOOL" Source/Modules/Math/Math.rmod
+          "$TOOL" Source/Modules/Channel/Channel.rmod
+
+      - name: Module load probe (Phase 3)
+        # The app-side half of the module load, run for real (test/
+        # resoundmenu, fatal with per-case retry, below): it loads the
+        # built app's main model the way NSApplicationMain does, then
+        # posts NSApplicationDidFinishLaunching so the app's real
+        # launch path runs - ModuleController loadModules, which
+        # searches the library domains for *.rmod bundles, dlopens
+        # them, and builds their menu trees.  The assertion is the
+        # menu dump: "Zero", "Mix In" and "Envelope" must appear in
+        # the after-launch menu (the 1998 model ships with an empty
+        # Modules menu, so the entries can only come from the
+        # installed Zero.rmod / Mix.rmod / Envelope.rmod /
+        # EchoChamber.rmod).
+        # --perform Envelope then performs that leaf's action (the
+        # user-click equivalent) and asserts the panel window: the
+        # lazy nib load (ResoundNibs -> the bundle's gorm) is the one
+        # step a menu dump cannot see - a broken gorm placement
+        # would surface only as the 1998 alert and a missing panel.
+        # --perform "Echo Chamber..." runs the same for the second
+        # gorm module: the EchoChamber panel (title "Echo Chamber")
+        # must come up visible from the bundle's gorm.
+        # --perform "Noise Gate..." runs the same for the third gorm
+        # module: the Gate panel (title "Noise Gate") must come up
+        # visible from the bundle's gorm.  --perform "Comb
+        # Filter..." and --perform "Echo Filter..." run the same for
+        # the fourth gorm module: the two Filter panels (titles
+        # "Comb Filter" and "Echo Filter") must come up visible from
+        # the bundle's gorm, the submenu's two leaves appearing in
+        # the after-launch menu dump.  --perform "Sine
+        # Harmonics..." and --perform "Other Waves..." run the same
+        # for the fifth gorm module: the two WaveBuilder panels
+        # (titles "Sine Wave Harmonics" and "Other Waves") must come
+        # up visible from the bundle's gorm, the "Generate Sounds"
+        # submenu appearing in the after-launch menu dump.
+        # --perform "FFT..." runs the same for the sixth gorm
+        # module: the FFT panel (title "FFT") must come up visible
+        # from the bundle's gorm, the "FFT..." leaf appearing in
+        # the after-launch menu dump.  --perform "Change
+        # Amplitude..." runs the same for the seventh gorm module:
+        # the multiply panel (title "Change Amplitude") must come up
+        # visible from the bundle's gorm, the "Amplitude" submenu
+        # appearing in the after-launch menu dump.  The third
+        # panel-less module, Channel, gets the after-launch menu
+        # assertion only ("Swap Channels" among its five leaves):
+        # all five actions need a current sound the headless
+        # launch has none of, so the 1998 modal "No Sound" alert
+        # would wait for a click that never comes - no --perform.
+        # Fatal, with per-case retry: a display environment can flake
+        # (the xvfb/openbox session, the nib-load-time layout race, the
+        # auto-launched gpbs), but a *real* regression - the lazy gorm
+        # panel load is the one step a menu dump cannot see - must fail
+        # the build.  Each case runs up to 3 times (a fresh app launch
+        # per attempt); a broken gorm placement or a missing panel
+        # fails all 3, a flake usually does not.  The 10-second launch
+        # check and the screenshot below stay non-fatal: a flaky
+        # display must not mask a build result where the assertion is
+        # only "a window mapped".
+        run: |
+          set -ex
+          export GNUSTEP_CONFIG_FILE="$GNUSTEP_PREFIX/etc/GNUstep/GNUstep.conf"
+          . "$GNUSTEP_PREFIX/share/GNUstep/Makefiles/GNUstep.sh"
+          make -C test -j"$(nproc)"
+          TOOL=$(find test -type f -name resoundmenu | head -n 1)
+          test -n "$TOOL"
+          export LD_LIBRARY_PATH="$GNUSTEP_PREFIX/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+          # Envelope: the lazy gorm panel load, for real; the first run
+          # also asserts the full after-launch menu dump.
+          ok=0
+          for attempt in 1 2 3; do
+            echo "== Envelope, attempt $attempt/3 =="
+            LOG=$(mktemp)
+            rc=0
+            timeout 90 xvfb-run -a bash -c 'openbox >/dev/null 2>&1 & sleep 1; exec "$0" "$@"' "$TOOL" Resound.app --perform Envelope >"$LOG" 2>&1 || rc=$?
+            cat "$LOG"
+            if [ "$rc" -eq 0 ] \
+               && grep -q "loadNibFile Resound: ok" "$LOG" \
+               && awk '/AFTER launch/{f=1} f' "$LOG" | grep -q "Zero" \
+               && awk '/AFTER launch/{f=1} f' "$LOG" | grep -q "Mix In" \
+               && awk '/AFTER launch/{f=1} f' "$LOG" | grep -q "Envelope" \
+               && awk '/AFTER launch/{f=1} f' "$LOG" | grep -q "Echo Chamber..." \
+               && awk '/performing Envelope/{f=1} f' "$LOG" | grep -q "window: 'Envelope 1.0' visible=1" \
+               && awk '/AFTER launch/{f=1} f' "$LOG" | grep -q "Swap Channels"; then
+              ok=1
+            fi
+            rm -f "$LOG"
+            if [ "$ok" -eq 1 ]; then
+              break
+            fi
+            echo "probe Envelope attempt $attempt failed (rc=$rc)"
+            sleep 2
+          done
+          if [ "$ok" -eq 1 ]; then
+            echo "probe Envelope passed"
+          else
+            echo "LOUD: probe Envelope failed all 3 attempts"
+            exit 1
+          fi
+          ok=0
+          for attempt in 1 2 3; do
+            echo "== Echo Chamber, attempt $attempt/3 =="
+            LOG=$(mktemp)
+            rc=0
+            timeout 90 xvfb-run -a bash -c 'openbox >/dev/null 2>&1 & sleep 1; exec "$0" "$@"' "$TOOL" Resound.app --perform "Echo Chamber..." >"$LOG" 2>&1 || rc=$?
+            cat "$LOG"
+            if [ "$rc" -eq 0 ] \
+               && awk '/AFTER launch/{f=1} f' "$LOG" | grep -q "Echo Chamber..." \
+               && awk '/performing Echo Chamber/{f=1} f' "$LOG" | grep -q "window: 'Echo Chamber' visible=1"; then
+              ok=1
+            fi
+            rm -f "$LOG"
+            if [ "$ok" -eq 1 ]; then
+              break
+            fi
+            echo "probe Echo Chamber attempt $attempt failed (rc=$rc)"
+            sleep 2
+          done
+          if [ "$ok" -eq 1 ]; then
+            echo "probe Echo Chamber passed"
+          else
+            echo "LOUD: probe Echo Chamber failed all 3 attempts"
+            exit 1
+          fi
+          ok=0
+          for attempt in 1 2 3; do
+            echo "== Noise Gate, attempt $attempt/3 =="
+            LOG=$(mktemp)
+            rc=0
+            timeout 90 xvfb-run -a bash -c 'openbox >/dev/null 2>&1 & sleep 1; exec "$0" "$@"' "$TOOL" Resound.app --perform "Noise Gate..." >"$LOG" 2>&1 || rc=$?
+            cat "$LOG"
+            if [ "$rc" -eq 0 ] \
+               && awk '/AFTER launch/{f=1} f' "$LOG" | grep -q "Noise Gate..." \
+               && awk '/performing Noise Gate/{f=1} f' "$LOG" | grep -q "window: 'Noise Gate' visible=1"; then
+              ok=1
+            fi
+            rm -f "$LOG"
+            if [ "$ok" -eq 1 ]; then
+              break
+            fi
+            echo "probe Noise Gate attempt $attempt failed (rc=$rc)"
+            sleep 2
+          done
+          if [ "$ok" -eq 1 ]; then
+            echo "probe Noise Gate passed"
+          else
+            echo "LOUD: probe Noise Gate failed all 3 attempts"
+            exit 1
+          fi
+          ok=0
+          for attempt in 1 2 3; do
+            echo "== Comb Filter, attempt $attempt/3 =="
+            LOG=$(mktemp)
+            rc=0
+            timeout 90 xvfb-run -a bash -c 'openbox >/dev/null 2>&1 & sleep 1; exec "$0" "$@"' "$TOOL" Resound.app --perform "Comb Filter..." >"$LOG" 2>&1 || rc=$?
+            cat "$LOG"
+            if [ "$rc" -eq 0 ] \
+               && awk '/AFTER launch/{f=1} f' "$LOG" | grep -q "Comb Filter..." \
+               && awk '/performing Comb Filter/{f=1} f' "$LOG" | grep -q "window: 'Comb Filter' visible=1"; then
+              ok=1
+            fi
+            rm -f "$LOG"
+            if [ "$ok" -eq 1 ]; then
+              break
+            fi
+            echo "probe Comb Filter attempt $attempt failed (rc=$rc)"
+            sleep 2
+          done
+          if [ "$ok" -eq 1 ]; then
+            echo "probe Comb Filter passed"
+          else
+            echo "LOUD: probe Comb Filter failed all 3 attempts"
+            exit 1
+          fi
+          ok=0
+          for attempt in 1 2 3; do
+            echo "== Echo Filter, attempt $attempt/3 =="
+            LOG=$(mktemp)
+            rc=0
+            timeout 90 xvfb-run -a bash -c 'openbox >/dev/null 2>&1 & sleep 1; exec "$0" "$@"' "$TOOL" Resound.app --perform "Echo Filter..." >"$LOG" 2>&1 || rc=$?
+            cat "$LOG"
+            if [ "$rc" -eq 0 ] \
+               && awk '/AFTER launch/{f=1} f' "$LOG" | grep -q "Echo Filter..." \
+               && awk '/performing Echo Filter/{f=1} f' "$LOG" | grep -q "window: 'Echo Filter' visible=1"; then
+              ok=1
+            fi
+            rm -f "$LOG"
+            if [ "$ok" -eq 1 ]; then
+              break
+            fi
+            echo "probe Echo Filter attempt $attempt failed (rc=$rc)"
+            sleep 2
+          done
+          if [ "$ok" -eq 1 ]; then
+            echo "probe Echo Filter passed"
+          else
+            echo "LOUD: probe Echo Filter failed all 3 attempts"
+            exit 1
+          fi
+          ok=0
+          for attempt in 1 2 3; do
+            echo "== Sine Harmonics, attempt $attempt/3 =="
+            LOG=$(mktemp)
+            rc=0
+            timeout 90 xvfb-run -a bash -c 'openbox >/dev/null 2>&1 & sleep 1; exec "$0" "$@"' "$TOOL" Resound.app --perform "Sine Harmonics..." >"$LOG" 2>&1 || rc=$?
+            cat "$LOG"
+            if [ "$rc" -eq 0 ] \
+               && awk '/AFTER launch/{f=1} f' "$LOG" | grep -q "Generate Sounds" \
+               && awk '/performing Sine Harmonics/{f=1} f' "$LOG" | grep -q "window: 'Sine Wave Harmonics' visible=1"; then
+              ok=1
+            fi
+            rm -f "$LOG"
+            if [ "$ok" -eq 1 ]; then
+              break
+            fi
+            echo "probe Sine Harmonics attempt $attempt failed (rc=$rc)"
+            sleep 2
+          done
+          if [ "$ok" -eq 1 ]; then
+            echo "probe Sine Harmonics passed"
+          else
+            echo "LOUD: probe Sine Harmonics failed all 3 attempts"
+            exit 1
+          fi
+          ok=0
+          for attempt in 1 2 3; do
+            echo "== Other Waves, attempt $attempt/3 =="
+            LOG=$(mktemp)
+            rc=0
+            timeout 90 xvfb-run -a bash -c 'openbox >/dev/null 2>&1 & sleep 1; exec "$0" "$@"' "$TOOL" Resound.app --perform "Other Waves..." >"$LOG" 2>&1 || rc=$?
+            cat "$LOG"
+            if [ "$rc" -eq 0 ] \
+               && awk '/AFTER launch/{f=1} f' "$LOG" | grep -q "Generate Sounds" \
+               && awk '/performing Other Waves/{f=1} f' "$LOG" | grep -q "window: 'Other Waves' visible=1"; then
+              ok=1
+            fi
+            rm -f "$LOG"
+            if [ "$ok" -eq 1 ]; then
+              break
+            fi
+            echo "probe Other Waves attempt $attempt failed (rc=$rc)"
+            sleep 2
+          done
+          if [ "$ok" -eq 1 ]; then
+            echo "probe Other Waves passed"
+          else
+            echo "LOUD: probe Other Waves failed all 3 attempts"
+            exit 1
+          fi
+          ok=0
+          for attempt in 1 2 3; do
+            echo "== FFT, attempt $attempt/3 =="
+            LOG=$(mktemp)
+            rc=0
+            timeout 90 xvfb-run -a bash -c 'openbox >/dev/null 2>&1 & sleep 1; exec "$0" "$@"' "$TOOL" Resound.app --perform "FFT..." >"$LOG" 2>&1 || rc=$?
+            cat "$LOG"
+            if [ "$rc" -eq 0 ] \
+               && awk '/AFTER launch/{f=1} f' "$LOG" | grep -q "FFT..." \
+               && awk '/performing FFT/{f=1} f' "$LOG" | grep -q "window: 'FFT' visible=1"; then
+              ok=1
+            fi
+            rm -f "$LOG"
+            if [ "$ok" -eq 1 ]; then
+              break
+            fi
+            echo "probe FFT attempt $attempt failed (rc=$rc)"
+            sleep 2
+          done
+          if [ "$ok" -eq 1 ]; then
+            echo "probe FFT passed"
+          else
+            echo "LOUD: probe FFT failed all 3 attempts"
+            exit 1
+          fi
+          ok=0
+          for attempt in 1 2 3; do
+            echo "== Change Amplitude, attempt $attempt/3 =="
+            LOG=$(mktemp)
+            rc=0
+            timeout 90 xvfb-run -a bash -c 'openbox >/dev/null 2>&1 & sleep 1; exec "$0" "$@"' "$TOOL" Resound.app --perform "Change Amplitude..." >"$LOG" 2>&1 || rc=$?
+            cat "$LOG"
+            if [ "$rc" -eq 0 ] \
+               && awk '/AFTER launch/{f=1} f' "$LOG" | grep -q "Change Amplitude..." \
+               && awk '/performing Change/{f=1} f' "$LOG" | grep -q "window: 'Change Amplitude' visible=1"; then
+              ok=1
+            fi
+            rm -f "$LOG"
+            if [ "$ok" -eq 1 ]; then
+              break
+            fi
+            echo "probe Change Amplitude attempt $attempt failed (rc=$rc)"
+            sleep 2
+          done
+          if [ "$ok" -eq 1 ]; then
+            echo "probe Change Amplitude passed"
+          else
+            echo "LOUD: probe Change Amplitude failed all 3 attempts"
+            exit 1
+          fi
+
+      - name: NIB conversion format check
+        # Every 1998 .nib in the tree has a converted .gorm twin
+        # (gormtool, gnustep/apps-gorm branch OPENSTEP_nib_support); the
+        # 1998 folders stay in place as the source of the stepwise
+        # re-nib migration.  This verifies the asset format - the GNUstep
+        # archive magic and the class description of every .gorm, in the
+        # tree and in the freshly built bundle.  Headless and fatal.
+        # (The runtime load half of the test, --load, needs a display and
+        # runs locally; see docs/RESOUND_SNDKIT_PLAN.md, NIB migration.)
+        run: |
+          set -ex
+          export GNUSTEP_CONFIG_FILE="$GNUSTEP_PREFIX/etc/GNUstep/GNUstep.conf"
+          . "$GNUSTEP_PREFIX/share/GNUstep/Makefiles/GNUstep.sh"
+          make -C test -j"$(nproc)"
+          TOOL=$(find test -type f -name resoundnib | head -n 1)
+          test -n "$TOOL"
+          export LD_LIBRARY_PATH="$GNUSTEP_PREFIX/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+          "$TOOL" --check . Resound.app/Resources
+
+      - name: Upload app bundle
+        uses: actions/upload-artifact@v7
+        with:
+          name: Resound.app (gcc)
+          path: Resound.app
+
+      - name: Launch check (non-fatal)
+        # The app starts with its 1998 main window (the converted main
+        # model is live at startup) and then just sits in its event loop
+        # until the timer fires: exit 124 is a pass.
+        # Non-fatal for now so that a flaky display environment can not
+        # mask a build result; the build step is the hard gate.
+        #
+        # openbox provides the window manager that bare xvfb lacks:
+        # gnustep-back waits for the WM to map the window (and queries
+        # its _NET_WORKAREA), logging a warning per second without one.
+        # With a minimal WM the check measures what a real desktop does
+        # (a mapped, visible window) - what will matter once the app
+        # has its main nib.  Killing the app from the outside (timeout)
+        # always leaves a cosmetic 'XIO: fatal IO error' line from
+        # libX11; that is teardown noise, not a failure.
+        continue-on-error: true
+        run: |
+          EXE=$(find Resound.app -type f -name Resound | head -n 1)
+          test -n "$EXE"
+          export LD_LIBRARY_PATH="$GNUSTEP_PREFIX/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+          rc=0
+          timeout 10 xvfb-run -a bash -c 'openbox >/dev/null 2>&1 & sleep 1; exec "$0" "$@"' "$EXE" || rc=$?
+          if [ "$rc" -eq 0 ] || [ "$rc" -eq 124 ]; then
+            echo "launch check passed (rc=$rc)"
+          else
+            echo "launch check failed (rc=$rc)"
+            exit "$rc"
+          fi
