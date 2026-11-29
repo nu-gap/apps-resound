@@ -11,7 +11,6 @@
         mp1 = {NSIcon = mp2.tiff; }; 
         mp2 = {NSIcon = mp2.tiff; }; 
         rmod = {NSIcon = rmod.tiff; }; 
-        snd = {NSNextstepSystemExtension = YES; }; 
         voc = {NSIcon = voc.tiff; }; 
         wav = {NSIcon = wav.tiff; }; 
         "~snd" = {NSIcon = backupsnd.tiff; }; 
