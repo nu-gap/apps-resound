@@ -53,10 +53,35 @@ static id ResoundStubSwallow(id self, SEL _cmd)
 
 /* Register a swallow for any selector the class does not otherwise
    respond to.  Returns NO for selectors the class already implements,
-   so normal (inherited) behaviour wins. */
+   so normal (inherited) behaviour wins.
+
+   The check is guarded against re-entrancy: the GNU runtime
+   resolves a lookup miss inside class_getInstanceMethod by
+   invoking +resolveInstanceMethod: again, so the check would
+   re-enter this very method and recurse until the stack
+   overflows - the app segfaulted at first launch under that
+   runtime (a 28,000-frame loop of this check), while the
+   identical build runs fine on libobjc2, whose
+   class_getInstanceMethod is a plain lookup that never calls
+   the resolver.  The nested call answers YES at once, the
+   check settles, and the outer call adds the swallow, which
+   the runtime's re-lookup after the resolution finds.  Only
+   the miss path nests - inherited methods resolve directly -
+   so the guard never changes the found / missing decision.
+   (The flag is process-wide on purpose: the 1998 nib wiring
+   and the module load that hit the stubs are single-threaded
+   at startup, and a per-class guard would not shorten the
+   code enough to earn its own state.) */
+static int resoundStubResolving = 0;
 static BOOL ResoundStubResolve(Class theClass, SEL sel)
 {
-    if (class_getInstanceMethod(theClass, sel))
+    BOOL found;
+    if (resoundStubResolving)
+	return YES;
+    resoundStubResolving = 1;
+    found = class_getInstanceMethod(theClass, sel) != NULL;
+    resoundStubResolving = 0;
+    if (found)
 	return NO;
     class_addMethod(theClass, sel, (IMP) ResoundStubSwallow, "@@:");
     return YES;
