@@ -1721,6 +1721,21 @@ pixel-identical bar).
   five nib-internal chain names), so the app comes up with its 1998
   main window (verified: launch check in each unit, `resoundnib
   --load` 57/0).
+ - The main model's class table carries two SoundKit-era class
+   names that no object of the model instantiates: `SoundView` (the
+   declared type of the 1998 `currentSoundView` outlet) and the
+   nib-internal `UpdateSoundView` (its `Super`).  The main
+   window's views are created in code, the 1998 flow, so the gorm
+   loader never resolves either name; the model loads, the app
+   comes up, and the display probe runs it in CI on both combos.
+   No re-nibbing or class-name adaptation is needed, and SndKit's
+   `SndViewIBPlugin` (which would matter for a modern re-nib of a
+   view-carrying object graph) has no work here (Phase 4 nib
+   re-check, 2026-11-29: a scan of every `.gorm`/`.nib` in the
+   tree finds SoundView names only in the main model - the
+   `currentSoundView:` selectors plus the two class-table entries
+   above; every other nib, all ten module panels included, is
+   clean).
 - The Rhapsody `Source/Makefile` (Project Builder) is kept for reference and
   history; it is superseded by this build system on this branch.
 - `GNUmakefile.postamble` carries a fallback for the bundle's `.desktop`

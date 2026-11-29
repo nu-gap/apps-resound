@@ -187,7 +187,18 @@ test-first:
 - [x] ~~Update module `PB.project` files under `Source/Modules/*/PB.project` (or convert to GNUstep makefiles).~~ Done via the per-module `GNUmakefile` twins: all ten build their `.rmod` (one twin per module unit, Phase 3); the 1998 `PB.project`/`Makefile*` pairs stay for reference/history only.
 - [x] ~~Handle `Source/streams/streams.h` (NXStream patch) against the SndKit stream API.~~ **Not needed (2026-11-29, documented as vestigial):** the five-line file is a Rhapsody build hack - a forward declaration of `NXStream` to copy into the system framework's headers so the 1998 build compiles. Nothing in the tree references `NXStream` (a grep over `Source/` and the built bundles finds no user), the GNUstep build compiles none of `Source/streams/` (the `GNUmakefile` already lists it as not part of the app), and where the 1998 build patched the system header, the port links SndKit, which provides its own stream classes (`SndStreamRecorder` et al.) the recording flow already uses. The file stays in the tree byte-identical as reference (the `docs/LICENSING.md` build-system row covers it).
 - [x] **DONE (2026-11-29):** `Resources/Info-nextstep.plist` (the 1998 Rhapsody Info.plist, kept as reference; the GNUstep build generates its own `Info-gnustep.plist` and never reads it) audited for the SndKit direction: the one SoundKit-era line, `snd = {NSNextstepSystemExtension = YES; }` - the Rhapsody system extension that backed the private SoundKit - is removed, since SndKit is a regular framework that handles `snd` documents itself (consistent with the PB.project `SYSTEMEXTENSIONS` change above; it would otherwise load an extension that does not exist in the SndKit world).  No entitlements file exists in the tree (the 1998 app predates the macOS sandbox; Rhapsody had no entitlements), so that half of the item needs no action.
-- [ ] Re-check `Resound.app` nibs: SndKit provides an `SndView` IB plugin (`SndViewIBPlugin`) — Resound's `*.nib` files reference the old `SoundView` class; may need re-nibbing or class-name adaptation.
+- [x] **DONE (2026-11-29):** nib re-check — no re-nibbing, no class-name
+  adaptation, `SndViewIBPlugin` has no work.  A scan of every
+  `.gorm`/`data.classes` and binary `.nib` in the tree finds
+  SoundView-ish names only in the main model (`Resound`): the
+  `currentSoundView:` selectors (FileController method names, not
+  classes) and the two class-table entries `SoundView` / `UpdateSoundView`
+  (the 1998 declared type of the `currentSoundView` outlet and its
+  nib-internal super; neither has source in the tree, and no object of the
+  model instantiates either — the main window's views are created in code,
+  the 1998 flow).  The main model loads and the app comes up with both CI
+  combos, so the gorm loader resolves the table fine; every other nib —
+  all ten module panels included — is clean.
 
 ### NIB / Interface Builder file migration — substantial remarks
 
