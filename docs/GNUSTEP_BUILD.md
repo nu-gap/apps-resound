@@ -177,18 +177,82 @@ The test tools (`test/`, `make -C test` builds `test/obj/`):
   additionally performs the named module leaf's action (the
   user-click equivalent, for the lazy panel loads a menu dump
   cannot see) and dumps the window list.  Needs a display; CI runs
-  it under `xvfb` against the in-tree `Resound.app` (non-fatal, like
-  the launch check).
+  it under `xvfb` against the in-tree `Resound.app` (the per-case
+  probes are fatal with per-case retry - a flake must not mask a
+  broken gorm/panel load; the 10-second launch check and the
+  screenshot stay non-fatal).
+- `resoundaudio [input.wav]` — the Phase 5 verification of the
+  SndKit audio layer (default input: the `test/Tone.wav` fixture):
+  the playback path through SndPlayer / SndStreamManager (the
+  `[snd play:]` the app's SndView play: reduces to) with the
+  app's delegate contract and a meter processor in the chain, the
+  global mute, the post-fader volume, and the SndStreamRecorder
+  capture (the app's SoundManager record: flow).  Needs a display
+  like the app (the NSApplication the stream manager's delegate
+  messaging requires), no audio device: with one it verifies the
+  real performance (the meter must see the tone), without one it
+  runs the no-device contract; CI runs it under `xvfb`, fatal with
+  per-run retry.
 
 ```sh
-make -C test                                   # builds the five tools
+make -C test                                   # builds the six tools
 LD_LIBRARY_PATH=<prefix>/lib \
   ./test/obj/sndsmoke test/Tone.wav /tmp/out.au   # .wav -> .au round trip
 ```
 
-All five run headless except `--load` and `resoundmenu`; the first
-three (`sndsmoke`, `resoundio`, `resoundnib --check`) plus
-`resoundmodule` are fatal in CI, the two display tools non-fatal.
+All six run headless except `--load`, `resoundmenu` and
+`resoundaudio`, which need a display; all six are fatal in CI
+(the display tools run under `xvfb`, per-case / per-run retry),
+the non-fatal steps being the app launch check and the screenshot.
+
+### SndKit stream-layer behaviour (documented, not patched)
+
+The Phase 5 `resoundaudio` verification surfaced the behaviour of
+the SndKit / portaudio stream layer documented here; all of it is
+documented, not patched (the sources are the pinned
+`third_party/MusicKit` snapshot; the didStart typo below was
+confirmed by disassembly of the installed framework).
+
+- **The `didStartRecording` selector typo.** `SndStreamRecorder
+  processBuffers` guards its `didStartRecording:` send with
+  `respondsToSelector: @selector(didStartRecording)` - the
+  zero-argument selector, not the one-argument method it then
+  sends.  A delegate implementing only the documented
+  `didStartRecording:` fails the guard and never receives the
+  send.  The app's SoundManager implements the documented
+  one-argument no-op, which therefore never fires - harmless: the
+  app's completion is timer/stop-driven, the 1998 app's design.
+  The tool's delegate additionally carries the zero-argument
+  canary the guard requires, so the one-argument delivery is what
+  its check verifies.
+- **`didFinishRecording` is declared, never sent.** The protocol
+  header documents it; no code in this snapshot sends it, so the
+  tool does not check for it (the app works around it with its
+  own duration timer and `stop:`).
+- **A missing input device kills the whole stream.** The
+  portaudio backend keeps `inputDeviceIndex` /
+  `outputDeviceIndex` as `unsigned int`; the `paNoDevice` (-1)
+  default wraps to an out-of-range device, the stream parameters
+  stay non-NULL, and `Pa_OpenStream` fails - even with a valid
+  output device present.  No input device therefore means no
+  stream at all, deterministically.
+- **Dead stream: the welcome batch, then a block.** The stream
+  manager always welcomes a new client - its queues are seeded
+  (processed buffers for input-type queues, pending for
+  output-type) - and the client's synthesis thread runs whatever
+  it can.  With a dead stream an output client (the player) runs
+  the seed batch through the chain (the meter sees the tone) and
+  then blocks on the empty queue, so `didPlay` (sample-
+  consumption-based) never arrives; an input client (the
+  recorder) blocks before `processBuffers`, so the capture is a
+  header with zero frames (and no `didStart`).  And
+  `startRecordingToFile:` returns on the **file** setup only
+  (libsndfile), so it is YES even with no input device.
+- **Fader and mute sit in the chain, not the stream.** The chain
+  runs its processors and then the default post-fader, so a meter
+  processor ahead of the fader measures the pre-fader level; the
+  global mute zeroes the buffer after the client processing, so
+  the meter still sees the tone while the output is silent.
 
 ## Continuous integration (GitHub Actions)
 
@@ -230,8 +294,11 @@ I/O round trip), `resoundio` (the file-I/O contract suite), and
 `resoundnib --check` (the `.gorm` asset format). Then `make -f
 GNUmakefile` (in-tree, as locally), the Phase 3 module build +
 install (`Zero.rmod` into the prefix's `lib/GNUstep/Resound`, fatal),
-the Phase 3 `resoundmodule` load contract (fatal) and the
-`resoundmenu` app-side probe under `xvfb` (non-fatal), a non-fatal
+the Phase 3 `resoundmodule` load contract (fatal), the
+`resoundmenu` app-side probe under `xvfb` (fatal, per-case retry)
+and the Phase 5 `resoundaudio` audio verification under `xvfb`
+(fatal, per-run retry; the cardless runner runs the no-device
+contract), a non-fatal
 launch check under `xvfb` + `openbox` (the app starts with its 1998
 main window and sits in its event loop until the 10 s timer; exit 124
 is a pass), and a screenshot of the running app is published. The

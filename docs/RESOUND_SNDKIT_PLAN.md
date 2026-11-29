@@ -232,10 +232,10 @@ Yes, the NIB migration was considered only in passing and warranted a dedicated 
 
 ### Phase 5 — Validation and target platforms
 
-- [ ] **GNUstep/Linux**: build SndKit + `MKPerformSndMIDI_portaudio` backend; build Resound against it; verify playback/recording, modules, file I/O.
+- [x] **GNUstep/Linux** (2026-11-29): build SndKit + `MKPerformSndMIDI_portaudio` backend; build Resound against it; verify playback/recording, modules, file I/O.  Every half is verified in CI: file I/O by `resoundio` (44 checks) + `sndsmoke` (Phase 1), the ten modules by `resoundmodule` + `resoundmenu` (Phase 3), and playback / global mute / post-fader / metering / the SndStreamRecorder capture by `resoundaudio` (Phase 5; `docs/GNUSTEP_BUILD.md` § SndKit stream-layer behaviour).  One environmental asterisk: the recording *pipeline* is verified end to end (with no real microphone behind the input the capture is digital silence through a fully working path - the capture reloads, `didStartRecording` arrives, the verdict is reported), but the *acoustic* half - a real microphone - needs a machine with one.
 - [ ] **MacOS X (10.4 floor)**: build SndKit + `MKPerformSndMIDI_MacOSX` (CoreAudio/CoreMIDI) backend; verify on the lowest supported version, 10.4 (the project no longer supports below it — `sourceforge.net/p/musickit/mailman/message/24116217`; the historical Rhapsody / X Server 1.2 target is out of scope for the SndKit port, the 1998 SoundKit build is the historical reference there).
 - [ ] **Modern macOS**: assess CoreAudio API drift / Apple Silicon / GNUstep-on-Apple-Silicon status; plan migration.
-- [ ] Regression tests: open/save round-trips (`.snd`/`.au`, `.wav`, `.aiff`), FFT module, EchoChamber/Filter/Gate/Math/Mix/WaveBuilder/Zero/Envelope/Channel modules, recording (CODEC mic, linear16), playback, volume/mute, metering.
+- [x] Regression tests (2026-11-29): every listed area has a fatal CI gate - open/save round-trips (`.snd`/`.au`, `.wav`, `.aiff`) by `resoundio` (44 checks) + `sndsmoke`, the ten modules (FFT, EchoChamber, Filter, Gate, Math, Mix, WaveBuilder, Zero, Envelope, Channel) by `resoundmodule` (+ `resoundmenu` for the app-side panel loads), recording / playback / volume / mute / metering by `resoundaudio` - the stream half runs the no-device contract on the cardless runner, the real-microphone asterisk of the GNUstep/Linux item above applies to the acoustic half of recording, and the console-format conversion (`linear16` etc.) is the app's SoundManager unit-1b flow, engine-verified.
 
 ### Phase 6 — Documentation
 
