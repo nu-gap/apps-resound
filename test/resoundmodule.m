@@ -141,11 +141,11 @@ So are the EchoChamber's five value outlets, the Gate panel's
 three value outlets and panel window, and the Filter's eight
 outlets - its slider, position and amplitude matrices, its two
 progress fields, the recursive button, the two panel windows -
-whose WindowLoaded flag is a full int, so a plain pointer-sized
-object_setIvar is exact on it.  So are the WaveBuilder's fifteen
+whose WindowLoaded flag is a full int read and written through
+the sized ivar helpers.  So are the WaveBuilder's fifteen
 outlets - its six 16x1 matrices, its six text fields at their
 gorm values, its pull-down, its two panel windows - whose
-windowLoaded flag is a full int the same pointer-sized set is
+windowLoaded flag is a full int the same sized set is
 exact on; and the generator's hand-off partner, the app's
 ModuleController, stands in as the double that records the
 brandNewSound: the 1998 module finishes with.  So are the FFT
@@ -1660,7 +1660,7 @@ first one's writes, as in the real matrix.
 A stand-in for the WaveBuilder panel windows: records the
 makeKeyAndOrderFront: the 1998 load...Panel: methods send them.
 With the panels pre-set - and the 1998 full-int windowLoaded
-flag pre-set the pointer-sized way the Filter contract does -
+flag pre-set the sized way the Filter contract does -
 the methods skip the nib load the module performs for a real
 panel (that needs a display; the app-side half is the
 resoundmenu --perform probe, where the gorm panels come up for
@@ -4110,7 +4110,7 @@ static void runEcho (Class principal)
         snprintf (what, sizeof what, "%s ivar starts nil", outletNames[o]);
         check (readObjIvar (module, outletNames[o]) == nil, what);
     }
-    check (readIntIvar (module, "windowLoaded") == 0, "windowLoaded starts unset");
+    check (readSizedIvar (module, "windowLoaded") == 0, "windowLoaded starts unset");
 
     /* begin: with the panel outlet pre-set to a fake and
        windowLoaded pre-set (a real panel load needs a display - the
@@ -4121,7 +4121,7 @@ static void runEcho (Class principal)
     Ivar panelIvar = class_getInstanceVariable ([module class], "EchoChamberPanel");
     check (winIvar != NULL && panelIvar != NULL, "windowLoaded/panel ivars");
     FakeEchoPanel *panel = [[[FakeEchoPanel alloc] init] autorelease];
-    object_setIvar (module, winIvar, (id)(intptr_t)1);
+    writeSizedIvar (module, "windowLoaded", 1);
     object_setIvar (module, panelIvar, panel);
 
     id ret = [(EchoChamber *)module begin: nil];
@@ -4268,14 +4268,15 @@ static void runFilter (Class principal)
         snprintf (what, sizeof what, "%s ivar starts nil", outletNames[o]);
         check (readObjIvar (module, outletNames[o]) == nil, what);
         }
-    check (readIntIvar (module, "WindowLoaded") == 0, "WindowLoaded starts unset");
+    check (readSizedIvar (module, "WindowLoaded") == 0, "WindowLoaded starts unset");
 
     /* The two panel methods with the flag pre-set (a real panel
        load needs a display - the app-side half is the resoundmenu
        --perform probe, where the gorm panel comes up for real):
-       each then just orders its panel key and front.  The 1998
-       WindowLoaded is a full int (not the Gate's one-byte flag),
-       so a pointer-sized object_setIvar is exact on it. */
+       each then just orders its panel key and front.  The flag is
+       read and written through the sized helper: the 1998 int is
+       four bytes, and a pointer-sized span would reach past the
+       declared object on the exact-sizing GNU runtime. */
     Ivar winIvar = class_getInstanceVariable ([module class], "WindowLoaded");
     Ivar combPanelIvar = class_getInstanceVariable ([module class], "FilterPanel");
     Ivar echoPanelIvar = class_getInstanceVariable ([module class], "EchoFilterPanel");
@@ -4283,7 +4284,7 @@ static void runFilter (Class principal)
             "WindowLoaded/panel ivars");
     FakeFilterPanel *combPanel = [[[FakeFilterPanel alloc] init] autorelease];
     FakeFilterPanel *echoPanel = [[[FakeFilterPanel alloc] init] autorelease];
-    object_setIvar (module, winIvar, (id)(intptr_t)1);
+    writeSizedIvar (module, "WindowLoaded", 1);
     object_setIvar (module, combPanelIvar, combPanel);
     object_setIvar (module, echoPanelIvar, echoPanel);
 
@@ -4298,7 +4299,7 @@ static void runFilter (Class principal)
     check (ret == module, "LoadEchoFilterPanel: returns self");
     check ([echoPanel keyFrontCount] == 1, "LoadEchoFilterPanel: ordered the echo panel key and front");
     check ([combPanel keyFrontCount] == 2, "LoadEchoFilterPanel: left the comb panel alone");
-    check (readIntIvar (module, "WindowLoaded") == 1, "the flag reads back as set");
+    check (readSizedIvar (module, "WindowLoaded") == 1, "the flag reads back as set");
 
     /* The comb DSP: three shapes of the 65-tap curve (the uniform
        1/65, the edge-zero 1/54, the single center tap) x the
@@ -4577,13 +4578,13 @@ static void runWaveBuilder (Class principal)
         snprintf (what, sizeof what, "%s ivar starts nil", outletNames[o]);
         check (readObjIvar (module, outletNames[o]) == nil, what);
         }
-    /* whichToDo reads through the type-encoding-aware sized helper
-       (the pointer-sized readIntIvar would sweep in the bytes of
-       the windowLoaded int behind it).  windowLoaded is the last
-       ivar, so the pointer-sized read is exact on it, the Filter
-       way. */
+    /* Both ints read through the type-encoding-aware sized helper:
+       the pointer-sized readIntIvar would sweep in the four bytes
+       behind each int, and windowLoaded is the last ivar, so on a
+       runtime that allocates exactly the declared object size (the
+       GNU runtime does) those bytes lie outside the object. */
     check (readSizedIvar (module, "whichToDo") == 0, "whichToDo starts at DOSQUARE");
-    check (readIntIvar (module, "windowLoaded") == 0, "windowLoaded starts unset");
+    check (readSizedIvar (module, "windowLoaded") == 0, "windowLoaded starts unset");
 
     /* All fifteen outlets as fakes, plus the generator's one
        hand-off partner: the app's ModuleController - the 1998
@@ -4634,8 +4635,11 @@ static void runWaveBuilder (Class principal)
     object_setIvar (module, class_getInstanceVariable ([module class], "sinPopUpButton"), popUp);
     object_setIvar (module, class_getInstanceVariable ([module class], "sinPanel"), sinPanel);
     object_setIvar (module, class_getInstanceVariable ([module class], "othersPanel"), othersPanel);
-    object_setIvar (module, class_getInstanceVariable ([module class], "windowLoaded"),
-                    (id)(intptr_t)1);
+    /* The flag writes the sized way: a pointer-sized object_setIvar
+       would store eight bytes into a four-byte int, the trailing
+       four landing outside the declared object on the exact-sizing
+       GNU runtime (the over-wide twin of the read above). */
+    writeSizedIvar (module, "windowLoaded", 1);
 
     /* The two panel methods with the flag pre-set (a real panel
        load needs a display - the app-side half is the resoundmenu
@@ -4653,7 +4657,7 @@ static void runWaveBuilder (Class principal)
     check (ret == module, "loadOthersPanel: returns self");
     check ([othersPanel keyFrontCount] == 1, "loadOthersPanel: ordered the others panel key and front");
     check ([sinPanel keyFrontCount] == 2, "loadOthersPanel: left the sine panel alone");
-    check (readIntIvar (module, "windowLoaded") == 1, "the flag reads back as set");
+    check (readSizedIvar (module, "windowLoaded") == 1, "the flag reads back as set");
 
     /* The sine generator: the 1998 panel default - one active
        harmonic (440, amplitude 1, phase 0) over the gorm's full
