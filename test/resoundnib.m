@@ -387,10 +387,15 @@ static int runLoad(NSArray *roots)
 
 int main(int argc, const char *argv[])
 {
-    @autoreleasepool
-        {
+    /* The 1998 pool idiom; the @autoreleasepool syntax is clang-only
+       and would not build with GCC (the GNU runtime).  Named
+       mainPool: the inner dispatch pool below is 'pool'. */
+    NSAutoreleasePool *mainPool = [[NSAutoreleasePool alloc] init];
         int mode = 0;             /* 0 = check, 1 = load, 2 = load-one */
         NSMutableArray *roots = [NSMutableArray array];
+        int i;                    /* declared up front: GCC builds .m
+                                    in C89, where the for loop below
+                                    must not declare its own index */
 
         if (argc < 2)
             {
@@ -411,7 +416,7 @@ int main(int argc, const char *argv[])
                 fprintf(stderr, "unknown mode '%s'\n", argv[1]);
                 return 2;
             }
-        for (int i = 2; i < argc; i++)
+        for (i = 2; i < argc; i++)
             [roots addObject: [NSString stringWithUTF8String: argv[i]]];
         if ([roots count] == 0)
             [roots addObject: @"."];
@@ -434,9 +439,13 @@ int main(int argc, const char *argv[])
                         rc = 3;
                     }
                 else
-                    rc = runLoadOne(roots[0]);
+                    /* objectAtIndex:, not the 1998 C-style roots[0]
+                       subscript of the object pointer: clang accepts
+                       the subscript silently, GCC rejects it as an
+                       incomplete struct type. */
+                    rc = runLoadOne([roots objectAtIndex: 0]);
             }
         [pool release];
+        [mainPool drain];
         return rc;
-        }
 }

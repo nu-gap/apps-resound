@@ -74,7 +74,10 @@ static NSString *P(NSString *dir, NSString *name)
 
 int main(int argc, const char **argv)
 {
-    @autoreleasepool {
+    /* The 1998 pool idiom instead of the clang-only @autoreleasepool
+       syntax: the same source builds with clang (libobjc2) and with
+       GCC (the GNU runtime). */
+    NSAutoreleasePool *pool = [[NSAutoreleasePool alloc] init];
     if (argc < 3) {
         fprintf(stderr, "usage: %s input.wav workdir\n", argv[0]);
         return 2;
@@ -309,10 +312,10 @@ int main(int argc, const char **argv)
     /* ---------- summary ---------- */
 
     printf("%d checks, %d failures\n", nChecks, nFailures);
+    [pool drain];
     if (nFailures == 0) {
         printf("PASS\n");
         return 0;
     }
     return 1;
-    }
 }

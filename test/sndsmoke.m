@@ -11,7 +11,11 @@
 
 int main(int argc, const char **argv)
 {
-  @autoreleasepool {
+  /* The 1998 pool idiom instead of the clang-only @autoreleasepool
+     syntax: the same source builds with clang (libobjc2) and with
+     GCC (the GNU runtime).  Early returns skip the drain and the
+     objects leak until process exit, the way the 1998 code does. */
+  NSAutoreleasePool *pool = [[NSAutoreleasePool alloc] init];
     if (argc < 3) {
       fprintf(stderr, "usage: %s input.wav output.au\n", argv[0]);
       return 2;
@@ -72,6 +76,6 @@ int main(int argc, const char **argv)
     }
 
     printf("PASS\n");
+    [pool drain];
     return 0;
-  }
 }
