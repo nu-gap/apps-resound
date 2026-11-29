@@ -323,7 +323,13 @@ workaround until the module unit restored the shipped state).
 - `Source/MiscVolumeLight.{h,m}` — present in `Source/` but not in the
   original `CLASSES` list (a MiscKit helper, `ConsoleManager`'s dead
   `__BUILDING_RHAPSODY` block imports it): kept for reference, not ported.
-- `Source/streams/*` — NXStream patch (Phase 4).
+- `Source/streams/streams.h` — a five-line Rhapsody build hack
+  (a forward declaration of `NXStream` to copy into the system
+  framework's headers so the 1998 build compiles); nothing in the
+  tree references `NXStream`, the GNUstep build compiles none of
+  it, and the port links SndKit's own stream classes where the
+  1998 build patched the system header (plan, Phase 4): kept for
+  reference, not part of the build.
 - `Source/Modules/*` — the `.rmod` module frameworks (own build targets,
   Phase 3 — see the modules section below; `ResoundModules/*.rmod` are
   the 1998 built bundles, reference-only).
