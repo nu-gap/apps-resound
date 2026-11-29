@@ -30,7 +30,7 @@
             Extra.m
         ); 
         C_FILES = (); 
-        FRAMEWORKS = (AppKit.framework, Foundation.framework, SoundKit.framework); 
+        FRAMEWORKS = (AppKit.framework, Foundation.framework, SndKit.framework); 
         FRAMEWORKSEARCH = (/System/Library/PrivateFrameworks); 
         H_FILES = (
             AttributesInspector.h, 
@@ -154,7 +154,7 @@
     PROJECTNAME = Resound; 
     PROJECTTYPE = Application; 
     PROJECTVERSION = 2.8; 
-    SYSTEMEXTENSIONS = (snd); 
+    SYSTEMEXTENSIONS = (); 
     WINDOWS_COMPILEROPTIONS = ""; 
     WINDOWS_DOCUMENTEXTENSIONS = (); 
     WINDOWS_INSTALLDIR = "$(HOME)/Apps"; 

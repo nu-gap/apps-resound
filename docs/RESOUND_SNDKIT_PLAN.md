@@ -175,7 +175,12 @@ test-first:
 
 ### Phase 4 — Build system and packaging
 
-- [ ] Update `Source/PB.project`: replace `SoundKit.framework` with `SndKit.framework`; resolve `SYSTEMEXTENSIONS = (snd)` (SoundKit was a system extension in Rhapsody; SndKit is a regular framework → remove/adjust).
+- [x] **DONE (2026-11-29):** `Source/PB.project` updated for the SndKit
+  direction: the `FRAMEWORKS` entry is `SndKit.framework` in place of
+  `SoundKit.framework`, and `SYSTEMEXTENSIONS` is emptied - the Rhapsody
+  `snd` system extension backed the private SoundKit, while SndKit is a
+  regular framework that needs none.  (The file still parses as a
+  valid old-format plist, checked with the GNUstep `pl` tools.)
 - [x] **DONE (2026-11-02):** Bootstrap the GNUstep build system: root `GNUmakefile` (gnustep-make `application.make` rules) + `GNUmakefile.preamble/postamble` + `ResoundInfo.plist` added; legacy `Resound.app/Resources` moved to the canonical `Resources/` app-root location; in-tree `Resound.app` bundle now the build output (git-ignored); the old tracked Rhapsody binary untracked (kept on disk, in history and `original-archive/`). Verified on the Gershwin system: builds and the app launches. See `docs/GNUSTEP_BUILD.md` — sources are added step by step (currently ready: `Resound_main.m`, `Extra.m`, `ModuleMenuNode.m`, `fft.c`; 24 files blocked on the SoundKit→SndKit migration).
 - [ ] ~~Convert/adapt `Source/Makefile` …~~ **Superseded** by the root `GNUmakefile` bootstrap above; the Rhapsody `Source/Makefile` is kept for reference/history only.
 - [x] ~~Convert the module build scripts (`Source/BuildModules`, `BuildFatModules`, per-module `PB.project`) toward GNUstep makefiles (together with the module port, Phase 3).~~ **Superseded** by the per-module `GNUmakefile` twins: all ten module units (Phase 3, 2026-11-17 to 2026-11-28) landed a `GNUmakefile` building the `.rmod` (ADR 0020); the 1998 `BuildModules`/`BuildFatModules`/`PB.project`/`Makefile*` pairs are kept for reference/history only, the way the app's `Source/Makefile` above is.
