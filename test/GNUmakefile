@@ -13,6 +13,18 @@
 #     NIB migration section).  --check is headless and runs in CI;
 #     --load needs a display and runs locally (one child process per
 #     gorm).
+#   - resoundaudio: the Phase 5 device-dependent verification of the
+#     SndKit audio layer (docs/RESOUND_SNDKIT_PLAN.md, Phase 5): the
+#     playback path through SndPlayer / SndStreamManager (the
+#     [snd play:] the app's SndView play: reduces to), the global
+#     mute, the post-fader volume, a meter processor in the audio
+#     processor chain, and the SndStreamRecorder capture - with a
+#     bounded wait, so it cannot hang.  Like the app it needs a
+#     display (the NSApplication the stream manager's delegate
+#     messaging requires), but no audio device: with one it
+#     verifies the real performance (the meter must see the tone),
+#     without one (CI) it runs the no-device contract (no crash,
+#     no hang, no error delegate).
 #   - resoundmodule: the Phase 3 load contracts of the ported modules
 #     (docs/GNUSTEP_BUILD.md, modules): dispatches on the bundle's
 #     principal class, like the app's loadAModule: - ZeroModule runs
@@ -58,9 +70,11 @@
 #     runs (the Envelope, EchoChamber, Gate, Filter, WaveBuilder and
 #     FFT cases touch no pasteboard at all).
 #
-# sndsmoke, resoundio and resoundmodule run headless (no audio
-# device, no display) and are fatal in CI; resoundnib --check is
-# headless and fatal, --load needs a display.
+# sndsmoke, resoundio and resoundmodule run headless (no display)
+# and are fatal in CI; resoundaudio needs a display like the app
+# but no audio device (it degrades to the no-device contract) and
+# is fatal in CI; resoundnib --check is headless and fatal,
+# --load needs a display.
 #
 # Prerequisite: the SndKit chain installed into the active GNUstep
 # prefix (see ../third_party/build-sndkit.sh).
@@ -85,11 +99,18 @@ include $(GNUSTEP_MAKEFILES)/common.make
 
 GNUSTEP_INSTALLATION_DOMAIN =	SYSTEM
 
-TOOL_NAME = sndsmoke resoundio resoundnib resoundmodule resoundmenu
+TOOL_NAME = sndsmoke resoundio resoundnib resoundaudio resoundmodule resoundmenu
 
 sndsmoke_OBJC_FILES = sndsmoke.m
 
 resoundio_OBJC_FILES = resoundio.m ../Source/Sound-ResoundSound.m
+
+# resoundaudio probes portaudio directly, hence the extra library
+# (the system package the built MKPerformSndMIDI links against; no
+# new dependency for machines that can build the SndKit chain).  It
+# loads the tone through the app's Sound(ResoundSound) category, the
+# file-load path the app itself uses, compiled in as for resoundio.
+resoundaudio_OBJC_FILES = resoundaudio.m ../Source/Sound-ResoundSound.m
 
 # The NIB tests compile the ported app sources the way the app does
 # (minus Resound_main.m, whose NSApplicationMain the test replaces):
@@ -212,6 +233,9 @@ resoundio_TOOL_LIBS = -lSndKit -lMKPerformSndMIDI \
 
 resoundnib_TOOL_LIBS = -lSndKit -lMKPerformSndMIDI \
                        -lgnustep-gui -lgnustep-base -lstdc++ -lm
+
+resoundaudio_TOOL_LIBS = -lSndKit -lMKPerformSndMIDI -lportaudio \
+                         -lgnustep-gui -lgnustep-base -lstdc++ -lm
 
 resoundmodule_TOOL_LIBS = -lSndKit -lMKPerformSndMIDI \
                           -lgnustep-gui -lgnustep-base -lstdc++ -lm

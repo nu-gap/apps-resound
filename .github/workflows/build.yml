@@ -827,6 +827,63 @@ jobs:
             exit 1
           fi
 
+      - name: SndKit audio verification (Phase 5)
+        # The device-dependent half of the app's SoundManager flow,
+        # run for real (test/resoundaudio, fatal with per-run retry,
+        # below): playback through SndPlayer / SndStreamManager (the
+        # [snd play:] the app's SndView play: reduces to), the global
+        # mute, the post-fader volume, a meter processor in the audio
+        # processor chain, and the SndStreamRecorder capture - the
+        # paths the headless contracts (sndsmoke, resoundio,
+        # resoundmodule) cannot reach.  Like the app it needs a
+        # display (the NSApplication the stream manager's delegate
+        # messaging requires), so it runs under xvfb; no window
+        # manager is needed, no window is ever mapped.  It needs no
+        # audio device: the runner has none, so this runs the
+        # no-device contract - the PortAudio stream can never start,
+        # the tone never reaches a DAC, the performance never
+        # completes, and the capture is a header with zero frames;
+        # the assertions are no-crash, no-hang, no error delegate.
+        # On a machine with a real device the same run verifies the
+        # real performance instead (the meter must see the tone).
+        # Fatal, with per-run retry: a display environment can flake
+        # (the xvfb session), but a real regression in the SndKit
+        # audio layer must fail the build.  Each run goes up to 3
+        # times (a fresh process per attempt); the assertion is rc 0
+        # plus the tool's "0 failures" summary line.
+        run: |
+          set -ex
+          export GNUSTEP_CONFIG_FILE="$GNUSTEP_PREFIX/etc/GNUstep/GNUstep.conf"
+          . "$GNUSTEP_PREFIX/share/GNUstep/Makefiles/GNUstep.sh"
+          make -C test -j"$(nproc)"
+          TOOL=$(find test -type f -name resoundaudio | head -n 1)
+          test -n "$TOOL"
+          export LD_LIBRARY_PATH="$GNUSTEP_PREFIX/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+          ok=0
+          for attempt in 1 2 3; do
+            echo "== SndKit audio verification, attempt $attempt/3 =="
+            LOG=$(mktemp)
+            rc=0
+            timeout 90 xvfb-run -a "$TOOL" test/Tone.wav >"$LOG" 2>&1 || rc=$?
+            cat "$LOG"
+            if [ "$rc" -eq 0 ] \
+               && grep -q "0 failures" "$LOG"; then
+              ok=1
+            fi
+            rm -f "$LOG"
+            if [ "$ok" -eq 1 ]; then
+              break
+            fi
+            echo "resoundaudio attempt $attempt failed (rc=$rc)"
+            sleep 2
+          done
+          if [ "$ok" -eq 1 ]; then
+            echo "resoundaudio passed"
+          else
+            echo "LOUD: resoundaudio failed all 3 attempts"
+            exit 1
+          fi
+
       - name: NIB conversion format check
         # Every 1998 .nib in the tree has a converted .gorm twin
         # (gormtool, gnustep/apps-gorm branch OPENSTEP_nib_support); the
@@ -2065,6 +2122,63 @@ jobs:
             echo "probe Change Amplitude passed"
           else
             echo "LOUD: probe Change Amplitude failed all 3 attempts"
+            exit 1
+          fi
+
+      - name: SndKit audio verification (Phase 5)
+        # The device-dependent half of the app's SoundManager flow,
+        # run for real (test/resoundaudio, fatal with per-run retry,
+        # below): playback through SndPlayer / SndStreamManager (the
+        # [snd play:] the app's SndView play: reduces to), the global
+        # mute, the post-fader volume, a meter processor in the audio
+        # processor chain, and the SndStreamRecorder capture - the
+        # paths the headless contracts (sndsmoke, resoundio,
+        # resoundmodule) cannot reach.  Like the app it needs a
+        # display (the NSApplication the stream manager's delegate
+        # messaging requires), so it runs under xvfb; no window
+        # manager is needed, no window is ever mapped.  It needs no
+        # audio device: the runner has none, so this runs the
+        # no-device contract - the PortAudio stream can never start,
+        # the tone never reaches a DAC, the performance never
+        # completes, and the capture is a header with zero frames;
+        # the assertions are no-crash, no-hang, no error delegate.
+        # On a machine with a real device the same run verifies the
+        # real performance instead (the meter must see the tone).
+        # Fatal, with per-run retry: a display environment can flake
+        # (the xvfb session), but a real regression in the SndKit
+        # audio layer must fail the build.  Each run goes up to 3
+        # times (a fresh process per attempt); the assertion is rc 0
+        # plus the tool's "0 failures" summary line.
+        run: |
+          set -ex
+          export GNUSTEP_CONFIG_FILE="$GNUSTEP_PREFIX/etc/GNUstep/GNUstep.conf"
+          . "$GNUSTEP_PREFIX/share/GNUstep/Makefiles/GNUstep.sh"
+          make -C test -j"$(nproc)"
+          TOOL=$(find test -type f -name resoundaudio | head -n 1)
+          test -n "$TOOL"
+          export LD_LIBRARY_PATH="$GNUSTEP_PREFIX/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+          ok=0
+          for attempt in 1 2 3; do
+            echo "== SndKit audio verification, attempt $attempt/3 =="
+            LOG=$(mktemp)
+            rc=0
+            timeout 90 xvfb-run -a "$TOOL" test/Tone.wav >"$LOG" 2>&1 || rc=$?
+            cat "$LOG"
+            if [ "$rc" -eq 0 ] \
+               && grep -q "0 failures" "$LOG"; then
+              ok=1
+            fi
+            rm -f "$LOG"
+            if [ "$ok" -eq 1 ]; then
+              break
+            fi
+            echo "resoundaudio attempt $attempt failed (rc=$rc)"
+            sleep 2
+          done
+          if [ "$ok" -eq 1 ]; then
+            echo "resoundaudio passed"
+          else
+            echo "LOUD: resoundaudio failed all 3 attempts"
             exit 1
           fi
 
