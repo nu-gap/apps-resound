@@ -1,0 +1,4121 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 38;
+	objects = {
+		F56E307430BDE8D501A8401C = {
+			isa = PBXFileReference;
+			name = PerformSound.h;
+			path = ../third_party/MusicKit/MusicKit/Frameworks/PlatformDependent/MKPerformSndMIDI_MacOSX/PerformSound.h;
+			refType = 2;
+		};
+		F56E307530BDE8D501A8401C = {
+			fileRef = F56E307430BDE8D501A8401C;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F57DBDF630BDBECD01F109B3 = {
+			children = (
+				F57DBE0330BDBECD01F109B3,
+				F57DBE3830BDBECD01F109B3,
+				F57DBE7130BDBECD01F109B3,
+				F57DBE7630BDBECD01F109B3,
+				F57DBE9130BDBECD01F109B3,
+				F57DBECE30BDBECD01F109B3,
+				F57DBED130BDBECD01F109B3,
+				F57DBED530BDBECD01F109B3,
+				F57DBF4F30BDBECD01F109B3,
+				F57DBE0130BDBECD01F109B3,
+			);
+			isa = PBXGroup;
+			name = Resound;
+			refType = 4;
+		};
+		F57DBDF830BDBECD01F109B3 = {
+			buildRules = (
+			);
+			buildSettings = {
+				COPY_PHASE_STRIP = NO;
+			};
+			isa = PBXBuildStyle;
+			name = Development;
+		};
+		F57DBDF930BDBECD01F109B3 = {
+			buildRules = (
+			);
+			buildSettings = {
+				COPY_PHASE_STRIP = YES;
+			};
+			isa = PBXBuildStyle;
+			name = Deployment;
+		};
+		F57DBDFA30BDBECD01F109B3 = {
+			buildActionMask = 2147483647;
+			files = (
+				F57DBE3A30BDBECD01F109B3,
+				F57DBE3C30BDBECD01F109B3,
+				F57DBE3E30BDBECD01F109B3,
+				F57DBE4030BDBECD01F109B3,
+				F57DBE4230BDBECD01F109B3,
+				F57DBE4430BDBECD01F109B3,
+				F57DBE4630BDBECD01F109B3,
+				F57DBE4830BDBECD01F109B3,
+				F57DBE4A30BDBECD01F109B3,
+				F57DBE4C30BDBECD01F109B3,
+				F57DBE4E30BDBECD01F109B3,
+				F57DBE5030BDBECD01F109B3,
+				F57DBE5230BDBECD01F109B3,
+				F57DBE5430BDBECD01F109B3,
+				F57DBE5630BDBECD01F109B3,
+				F57DBE5830BDBECD01F109B3,
+				F57DBE5A30BDBECD01F109B3,
+				F57DBE5C30BDBECD01F109B3,
+				F57DBE5E30BDBECD01F109B3,
+				F57DBE6030BDBECD01F109B3,
+				F57DBE6230BDBECD01F109B3,
+				F57DBE6430BDBECD01F109B3,
+				F57DBE6630BDBECD01F109B3,
+				F57DBE6830BDBECD01F109B3,
+				F57DBE6A30BDBECD01F109B3,
+				F57DBE6C30BDBECD01F109B3,
+				F57DBE6E30BDBECD01F109B3,
+				F57DBE7030BDBECD01F109B3,
+				F57DBF0430BDBECD01F109B3,
+				F57DBF0630BDBECD01F109B3,
+				F57DBF0830BDBECD01F109B3,
+				F57DBF0A30BDBECD01F109B3,
+				F57DBF0C30BDBECD01F109B3,
+				F57DBF0E30BDBECD01F109B3,
+				F57DBF1030BDBECD01F109B3,
+				F57DBF1230BDBECD01F109B3,
+				F57DBF1430BDBECD01F109B3,
+				F57DBF1630BDBECD01F109B3,
+				F57DBF1830BDBECD01F109B3,
+				F57DBF1A30BDBECD01F109B3,
+				F57DBF1C30BDBECD01F109B3,
+				F57DBF1E30BDBECD01F109B3,
+				F57DBF2030BDBECD01F109B3,
+				F57DBF2230BDBECD01F109B3,
+				F57DBF2430BDBECD01F109B3,
+				F57DBF2630BDBECD01F109B3,
+				F57DBF2830BDBECD01F109B3,
+				F57DBF2A30BDBECD01F109B3,
+				F57DBF2C30BDBECD01F109B3,
+				F57DBF2E30BDBECD01F109B3,
+				F57DBF3030BDBECD01F109B3,
+				F57DBF3230BDBECD01F109B3,
+				F57DBF3430BDBECD01F109B3,
+				F57DBF3630BDBECD01F109B3,
+				F57DBF3830BDBECD01F109B3,
+				F57DBF3A30BDBECD01F109B3,
+			);
+			isa = PBXHeadersBuildPhase;
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F57DBDFB30BDBECD01F109B3 = {
+			buildActionMask = 2147483647;
+			files = (
+				F57DBE7830BDBECD01F109B3,
+				F57DBE7A30BDBECD01F109B3,
+				F57DBE7C30BDBECD01F109B3,
+				F57DBE7E30BDBECD01F109B3,
+				F57DBE8030BDBECD01F109B3,
+				F57DBE8230BDBECD01F109B3,
+				F57DBE8430BDBECD01F109B3,
+				F57DBE8630BDBECD01F109B3,
+				F57DBE8830BDBECD01F109B3,
+				F57DBE8A30BDBECD01F109B3,
+				F57DBE8C30BDBECD01F109B3,
+				F57DBE8E30BDBECD01F109B3,
+				F57DBE9030BDBECD01F109B3,
+				F57DBE9330BDBECD01F109B3,
+				F57DBE9530BDBECD01F109B3,
+				F57DBE9730BDBECD01F109B3,
+				F57DBE9930BDBECD01F109B3,
+				F57DBE9B30BDBECD01F109B3,
+				F57DBE9D30BDBECD01F109B3,
+				F57DBE9F30BDBECD01F109B3,
+				F57DBEA130BDBECD01F109B3,
+				F57DBEA330BDBECD01F109B3,
+				F57DBEA530BDBECD01F109B3,
+				F57DBEA730BDBECD01F109B3,
+				F57DBEA930BDBECD01F109B3,
+				F57DBEAB30BDBECD01F109B3,
+				F57DBEAD30BDBECD01F109B3,
+				F57DBEAF30BDBECD01F109B3,
+				F57DBEB130BDBECD01F109B3,
+				F57DBEB330BDBECD01F109B3,
+				F57DBEB530BDBECD01F109B3,
+				F57DBEB730BDBECD01F109B3,
+				F57DBEB930BDBECD01F109B3,
+				F57DBEBB30BDBECD01F109B3,
+				F57DBEBD30BDBECD01F109B3,
+				F57DBEBF30BDBECD01F109B3,
+				F57DBEC130BDBECD01F109B3,
+				F57DBEC330BDBECD01F109B3,
+				F57DBEC530BDBECD01F109B3,
+				F57DBEC730BDBECD01F109B3,
+				F57DBEC930BDBECD01F109B3,
+				F57DBECB30BDBECD01F109B3,
+				F57DBECD30BDBECD01F109B3,
+				F57DBED030BDBECD01F109B3,
+				F57DBF4A30BDBECD01F109B3,
+			);
+			isa = PBXResourcesBuildPhase;
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F57DBDFC30BDBECD01F109B3 = {
+			buildActionMask = 2147483647;
+			files = (
+				F57DBE0530BDBECD01F109B3,
+				F57DBE0730BDBECD01F109B3,
+				F57DBE0930BDBECD01F109B3,
+				F57DBE0B30BDBECD01F109B3,
+				F57DBE0D30BDBECD01F109B3,
+				F57DBE0F30BDBECD01F109B3,
+				F57DBE1130BDBECD01F109B3,
+				F57DBE1330BDBECD01F109B3,
+				F57DBE1530BDBECD01F109B3,
+				F57DBE1730BDBECD01F109B3,
+				F57DBE1930BDBECD01F109B3,
+				F57DBE1B30BDBECD01F109B3,
+				F57DBE1D30BDBECD01F109B3,
+				F57DBE1F30BDBECD01F109B3,
+				F57DBE2130BDBECD01F109B3,
+				F57DBE2330BDBECD01F109B3,
+				F57DBE2530BDBECD01F109B3,
+				F57DBE2730BDBECD01F109B3,
+				F57DBE2930BDBECD01F109B3,
+				F57DBE2B30BDBECD01F109B3,
+				F57DBE2D30BDBECD01F109B3,
+				F57DBE2F30BDBECD01F109B3,
+				F57DBE3130BDBECD01F109B3,
+				F57DBE3330BDBECD01F109B3,
+				F57DBE3530BDBECD01F109B3,
+				F57DBE3730BDBECD01F109B3,
+				F57DBE7330BDBECD01F109B3,
+				F57DBE7530BDBECD01F109B3,
+				F57DBED930BDBECD01F109B3,
+				F57DBEDB30BDBECD01F109B3,
+				F57DBEDD30BDBECD01F109B3,
+				F57DBEDF30BDBECD01F109B3,
+				F57DBEE130BDBECD01F109B3,
+				F57DBEE330BDBECD01F109B3,
+				F57DBEE530BDBECD01F109B3,
+				F57DBEE730BDBECD01F109B3,
+				F57DBEE930BDBECD01F109B3,
+				F57DBEEB30BDBECD01F109B3,
+				F57DBEED30BDBECD01F109B3,
+				F57DBEEF30BDBECD01F109B3,
+				F57DBEF130BDBECD01F109B3,
+				F57DBEF330BDBECD01F109B3,
+				F57DBEF530BDBECD01F109B3,
+				F57DBEF730BDBECD01F109B3,
+				F57DBEF930BDBECD01F109B3,
+				F57DBEFB30BDBECD01F109B3,
+				F57DBEFD30BDBECD01F109B3,
+				F57DBEFF30BDBECD01F109B3,
+				F57DBF0130BDBECD01F109B3,
+				F57DBF3D30BDBECD01F109B3,
+				F57DBF3F30BDBECD01F109B3,
+				F57DBF4130BDBECD01F109B3,
+				F57DBF4330BDBECD01F109B3,
+				F57DBF4530BDBECD01F109B3,
+				F57DBF4730BDBECD01F109B3,
+			);
+			isa = PBXSourcesBuildPhase;
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F57DBDFD30BDBECD01F109B3 = {
+			buildActionMask = 2147483647;
+			files = (
+				F57DBF5330BDBECD01F109B3,
+				F57DBF5530BDBECD01F109B3,
+			);
+			isa = PBXFrameworksBuildPhase;
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F57DBDFE30BDBECD01F109B3 = {
+			buildActionMask = 2147483647;
+			files = (
+			);
+			isa = PBXRezBuildPhase;
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F57DBDFF30BDBECD01F109B3 = {
+			buildPhases = (
+				F57DBDFA30BDBECD01F109B3,
+				F57DBDFB30BDBECD01F109B3,
+				F57DBDFC30BDBECD01F109B3,
+				F57DBDFD30BDBECD01F109B3,
+				F57DBDFE30BDBECD01F109B3,
+			);
+			buildSettings = {
+				FRAMEWORK_SEARCH_PATHS = "\"$(SYSTEM_LIBRARY_DIR)/PrivateFrameworks\"";
+				INSTALL_PATH = "$(HOME)/Apps";
+				LIBRARY_SEARCH_PATHS = "";
+				OPTIMIZATION_CFLAGS = "-O0";
+				OTHER_CFLAGS = "";
+				OTHER_LDFLAGS = "";
+				OTHER_REZFLAGS = "";
+				PRODUCT_NAME = Resound;
+				SECTORDER_FLAGS = "";
+				WARNING_CFLAGS = "-Wmost -Wno-four-char-constants -Wno-unknown-pragmas";
+				WRAPPER_EXTENSION = app;
+			};
+			dependencies = (
+				F57DC00D30BDC36801F109B3,
+			);
+			isa = PBXApplicationTarget;
+			name = "Resound (Application)";
+			productInstallPath = "$(HOME)/Apps";
+			productName = "Resound (Application)";
+			productReference = F57DBE0030BDBECD01F109B3;
+			productSettingsXML = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>
+<!DOCTYPE plist PUBLIC \"-//Apple Computer//DTD PLIST 1.0//EN\" \"http://www.apple.com/DTDs/PropertyList-1.0.dtd\">
+<plist version=\"1.0\">
+<dict>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>English</string>
+	<key>CFBundleExecutable</key>
+	<string>Resound</string>
+	<key>CFBundleGetInfoString</key>
+	<string></string>
+	<key>CFBundleIconFile</key>
+	<string>Resound.tiff</string>
+	<key>CFBundleIdentifier</key>
+	<string></string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundleName</key>
+	<string></string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>CFBundleShortVersionString</key>
+	<string></string>
+	<key>CFBundleSignature</key>
+	<string>????</string>
+	<key>CFBundleVersion</key>
+	<string>0.0.1d1</string>
+	<key>NSExtensions</key>
+	<dict>
+		<key>WAV</key>
+		<dict>
+			<key>NSIcon</key>
+			<string>wav.tiff</string>
+		</dict>
+		<key>aif</key>
+		<dict>
+			<key>NSIcon</key>
+			<string>aiff.tiff</string>
+		</dict>
+		<key>aiff</key>
+		<dict>
+			<key>NSIcon</key>
+			<string>aiff.tiff</string>
+		</dict>
+		<key>au</key>
+		<dict>
+			<key>NSIcon</key>
+			<string>au.tiff</string>
+		</dict>
+		<key>iff</key>
+		<dict>
+			<key>NSIcon</key>
+			<string>iff.tiff</string>
+		</dict>
+		<key>mp</key>
+		<dict>
+			<key>NSIcon</key>
+			<string>mp2.tiff</string>
+		</dict>
+		<key>mp1</key>
+		<dict>
+			<key>NSIcon</key>
+			<string>mp2.tiff</string>
+		</dict>
+		<key>mp2</key>
+		<dict>
+			<key>NSIcon</key>
+			<string>mp2.tiff</string>
+		</dict>
+		<key>rmod</key>
+		<dict>
+			<key>NSIcon</key>
+			<string>rmod.tiff</string>
+		</dict>
+		<key>snd</key>
+		<dict>
+			<key>NSIcon</key>
+			<string></string>
+		</dict>
+		<key>voc</key>
+		<dict>
+			<key>NSIcon</key>
+			<string>voc.tiff</string>
+		</dict>
+		<key>wav</key>
+		<dict>
+			<key>NSIcon</key>
+			<string>wav.tiff</string>
+		</dict>
+		<key>~snd</key>
+		<dict>
+			<key>NSIcon</key>
+			<string>backupsnd.tiff</string>
+		</dict>
+	</dict>
+	<key>NSMainNibFile</key>
+	<string>Resound</string>
+	<key>NSPrincipalClass</key>
+	<string>NSApplication</string>
+</dict>
+</plist>
+";
+			shouldUseHeadermap = 0;
+		};
+		F57DBE0030BDBECD01F109B3 = {
+			isa = PBXApplicationReference;
+			path = Resound.app;
+			refType = 3;
+		};
+		F57DBE0130BDBECD01F109B3 = {
+			children = (
+				F57DC00B30BDC2C401F109B3,
+				F57DBE0030BDBECD01F109B3,
+			);
+			isa = PBXGroup;
+			name = Products;
+			refType = 4;
+		};
+		F57DBE0330BDBECD01F109B3 = {
+			children = (
+				F57DBE0430BDBECD01F109B3,
+				F57DBE0630BDBECD01F109B3,
+				F57DBE0830BDBECD01F109B3,
+				F57DBE0A30BDBECD01F109B3,
+				F57DBE0C30BDBECD01F109B3,
+				F57DBE0E30BDBECD01F109B3,
+				F57DBE1030BDBECD01F109B3,
+				F57DBE1230BDBECD01F109B3,
+				F57DBE1430BDBECD01F109B3,
+				F57DBE1630BDBECD01F109B3,
+				F57DBE1830BDBECD01F109B3,
+				F57DBE1A30BDBECD01F109B3,
+				F57DBE1C30BDBECD01F109B3,
+				F57DBE1E30BDBECD01F109B3,
+				F57DBE2030BDBECD01F109B3,
+				F57DBE2230BDBECD01F109B3,
+				F57DBE2430BDBECD01F109B3,
+				F57DBE2630BDBECD01F109B3,
+				F57DBE2830BDBECD01F109B3,
+				F57DBE2A30BDBECD01F109B3,
+				F57DBE2C30BDBECD01F109B3,
+				F57DBE2E30BDBECD01F109B3,
+				F57DBE3030BDBECD01F109B3,
+				F57DBE3230BDBECD01F109B3,
+				F57DBE3430BDBECD01F109B3,
+				F57DBE3630BDBECD01F109B3,
+			);
+			isa = PBXGroup;
+			name = Classes;
+			refType = 4;
+		};
+		F57DBE0430BDBECD01F109B3 = {
+			isa = PBXFileReference;
+			path = AttributesInspector.m;
+			refType = 4;
+		};
+		F57DBE0530BDBECD01F109B3 = {
+			fileRef = F57DBE0430BDBECD01F109B3;
+			isa = PBXBuildFile;
+			settings = {
+				ATTRIBUTES = (
+				);
+			};
+		};
+		F57DBE0630BDBECD01F109B3 = {
+			isa = PBXFileReference;
+			path = ConsoleManager.m;
+			refType = 4;
+		};
+		F57DBE0730BDBECD01F109B3 = {
+			fileRef = F57DBE0630BDBECD01F109B3;
+			isa = PBXBuildFile;
+			settings = {
+				ATTRIBUTES = (
+				);
+			};
+		};
+		F57DBE0830BDBECD01F109B3 = {
+			isa = PBXFileReference;
+			path = EditController.m;
+			refType = 4;
+		};
+		F57DBE0930BDBECD01F109B3 = {
+			fileRef = F57DBE0830BDBECD01F109B3;
+			isa = PBXBuildFile;
+			settings = {
+				ATTRIBUTES = (
+				);
+			};
+		};
+		F57DBE0A30BDBECD01F109B3 = {
+			isa = PBXFileReference;
+			path = FileController.m;
+			refType = 4;
+		};
+		F57DBE0B30BDBECD01F109B3 = {
+			fileRef = F57DBE0A30BDBECD01F109B3;
+			isa = PBXBuildFile;
+			settings = {
+				ATTRIBUTES = (
+				);
+			};
+		};
+		F57DBE0C30BDBECD01F109B3 = {
+			isa = PBXFileReference;
+			path = InfoStringInspector.m;
+			refType = 4;
+		};
+		F57DBE0D30BDBECD01F109B3 = {
+			fileRef = F57DBE0C30BDBECD01F109B3;
+			isa = PBXBuildFile;
+			settings = {
+				ATTRIBUTES = (
+				);
+			};
+		};
+		F57DBE0E30BDBECD01F109B3 = {
+			isa = PBXFileReference;
+			path = InspectorManager.m;
+			refType = 4;
+		};
+		F57DBE0F30BDBECD01F109B3 = {
+			fileRef = F57DBE0E30BDBECD01F109B3;
+			isa = PBXBuildFile;
+			settings = {
+				ATTRIBUTES = (
+				);
+			};
+		};
+		F57DBE1030BDBECD01F109B3 = {
+			isa = PBXFileReference;
+			path = MarksInspector.m;
+			refType = 4;
+		};
+		F57DBE1130BDBECD01F109B3 = {
+			fileRef = F57DBE1030BDBECD01F109B3;
+			isa = PBXBuildFile;
+			settings = {
+				ATTRIBUTES = (
+				);
+			};
+		};
+		F57DBE1230BDBECD01F109B3 = {
+			isa = PBXFileReference;
+			path = MiscSoundTracker.m;
+			refType = 4;
+		};
+		F57DBE1330BDBECD01F109B3 = {
+			fileRef = F57DBE1230BDBECD01F109B3;
+			isa = PBXBuildFile;
+			settings = {
+				ATTRIBUTES = (
+				);
+			};
+		};
+		F57DBE1430BDBECD01F109B3 = {
+			isa = PBXFileReference;
+			path = MiscSoundView.m;
+			refType = 4;
+		};
+		F57DBE1530BDBECD01F109B3 = {
+			fileRef = F57DBE1430BDBECD01F109B3;
+			isa = PBXBuildFile;
+			settings = {
+				ATTRIBUTES = (
+				);
+			};
+		};
+		F57DBE1630BDBECD01F109B3 = {
+			isa = PBXFileReference;
+			path = MiscSoundViewRuler.m;
+			refType = 4;
+		};
+		F57DBE1730BDBECD01F109B3 = {
+			fileRef = F57DBE1630BDBECD01F109B3;
+			isa = PBXBuildFile;
+			settings = {
+				ATTRIBUTES = (
+				);
+			};
+		};
+		F57DBE1830BDBECD01F109B3 = {
+			isa = PBXFileReference;
+			path = MiscVolumeMeter.m;
+			refType = 4;
+		};
+		F57DBE1930BDBECD01F109B3 = {
+			fileRef = F57DBE1830BDBECD01F109B3;
+			isa = PBXBuildFile;
+			settings = {
+				ATTRIBUTES = (
+				);
+			};
+		};
+		F57DBE1A30BDBECD01F109B3 = {
+			isa = PBXFileReference;
+			path = Module.m;
+			refType = 4;
+		};
+		F57DBE1B30BDBECD01F109B3 = {
+			fileRef = F57DBE1A30BDBECD01F109B3;
+			isa = PBXBuildFile;
+			settings = {
+				ATTRIBUTES = (
+				);
+			};
+		};
+		F57DBE1C30BDBECD01F109B3 = {
+			isa = PBXFileReference;
+			path = ModuleController.m;
+			refType = 4;
+		};
+		F57DBE1D30BDBECD01F109B3 = {
+			fileRef = F57DBE1C30BDBECD01F109B3;
+			isa = PBXBuildFile;
+			settings = {
+				ATTRIBUTES = (
+				);
+			};
+		};
+		F57DBE1E30BDBECD01F109B3 = {
+			isa = PBXFileReference;
+			path = ModuleMenuNode.m;
+			refType = 4;
+		};
+		F57DBE1F30BDBECD01F109B3 = {
+			fileRef = F57DBE1E30BDBECD01F109B3;
+			isa = PBXBuildFile;
+			settings = {
+				ATTRIBUTES = (
+				);
+			};
+		};
+		F57DBE2030BDBECD01F109B3 = {
+			isa = PBXFileReference;
+			path = ModuleSound.m;
+			refType = 4;
+		};
+		F57DBE2130BDBECD01F109B3 = {
+			fileRef = F57DBE2030BDBECD01F109B3;
+			isa = PBXBuildFile;
+			settings = {
+				ATTRIBUTES = (
+				);
+			};
+		};
+		F57DBE2230BDBECD01F109B3 = {
+			isa = PBXFileReference;
+			path = ModuleSoundView.m;
+			refType = 4;
+		};
+		F57DBE2330BDBECD01F109B3 = {
+			fileRef = F57DBE2230BDBECD01F109B3;
+			isa = PBXBuildFile;
+			settings = {
+				ATTRIBUTES = (
+				);
+			};
+		};
+		F57DBE2430BDBECD01F109B3 = {
+			isa = PBXFileReference;
+			path = PreferencesManager.m;
+			refType = 4;
+		};
+		F57DBE2530BDBECD01F109B3 = {
+			fileRef = F57DBE2430BDBECD01F109B3;
+			isa = PBXBuildFile;
+			settings = {
+				ATTRIBUTES = (
+				);
+			};
+		};
+		F57DBE2630BDBECD01F109B3 = {
+			isa = PBXFileReference;
+			path = ResoundMiscSoundView.m;
+			refType = 4;
+		};
+		F57DBE2730BDBECD01F109B3 = {
+			fileRef = F57DBE2630BDBECD01F109B3;
+			isa = PBXBuildFile;
+			settings = {
+				ATTRIBUTES = (
+				);
+			};
+		};
+		F57DBE2830BDBECD01F109B3 = {
+			isa = PBXFileReference;
+			path = ResoundMiscVolumeMeter.m;
+			refType = 4;
+		};
+		F57DBE2930BDBECD01F109B3 = {
+			fileRef = F57DBE2830BDBECD01F109B3;
+			isa = PBXBuildFile;
+			settings = {
+				ATTRIBUTES = (
+				);
+			};
+		};
+		F57DBE2A30BDBECD01F109B3 = {
+			isa = PBXFileReference;
+			path = ResoundScrollView.m;
+			refType = 4;
+		};
+		F57DBE2B30BDBECD01F109B3 = {
+			fileRef = F57DBE2A30BDBECD01F109B3;
+			isa = PBXBuildFile;
+			settings = {
+				ATTRIBUTES = (
+				);
+			};
+		};
+		F57DBE2C30BDBECD01F109B3 = {
+			isa = PBXFileReference;
+			path = SelectionInspector.m;
+			refType = 4;
+		};
+		F57DBE2D30BDBECD01F109B3 = {
+			fileRef = F57DBE2C30BDBECD01F109B3;
+			isa = PBXBuildFile;
+			settings = {
+				ATTRIBUTES = (
+				);
+			};
+		};
+		F57DBE2E30BDBECD01F109B3 = {
+			isa = PBXFileReference;
+			path = SoundDocumentTable.m;
+			refType = 4;
+		};
+		F57DBE2F30BDBECD01F109B3 = {
+			fileRef = F57DBE2E30BDBECD01F109B3;
+			isa = PBXBuildFile;
+			settings = {
+				ATTRIBUTES = (
+				);
+			};
+		};
+		F57DBE3030BDBECD01F109B3 = {
+			isa = PBXFileReference;
+			path = SoundManager.m;
+			refType = 4;
+		};
+		F57DBE3130BDBECD01F109B3 = {
+			fileRef = F57DBE3030BDBECD01F109B3;
+			isa = PBXBuildFile;
+			settings = {
+				ATTRIBUTES = (
+				);
+			};
+		};
+		F57DBE3230BDBECD01F109B3 = {
+			isa = PBXFileReference;
+			path = VolumeController.m;
+			refType = 4;
+		};
+		F57DBE3330BDBECD01F109B3 = {
+			fileRef = F57DBE3230BDBECD01F109B3;
+			isa = PBXBuildFile;
+			settings = {
+				ATTRIBUTES = (
+				);
+			};
+		};
+		F57DBE3430BDBECD01F109B3 = {
+			isa = PBXFileReference;
+			path = ZoomInspector.m;
+			refType = 4;
+		};
+		F57DBE3530BDBECD01F109B3 = {
+			fileRef = F57DBE3430BDBECD01F109B3;
+			isa = PBXBuildFile;
+			settings = {
+				ATTRIBUTES = (
+				);
+			};
+		};
+		F57DBE3630BDBECD01F109B3 = {
+			isa = PBXFileReference;
+			path = Extra.m;
+			refType = 4;
+		};
+		F57DBE3730BDBECD01F109B3 = {
+			fileRef = F57DBE3630BDBECD01F109B3;
+			isa = PBXBuildFile;
+			settings = {
+				ATTRIBUTES = (
+				);
+			};
+		};
+		F57DBE3830BDBECD01F109B3 = {
+			children = (
+				F57DBE3930BDBECD01F109B3,
+				F57DBE3B30BDBECD01F109B3,
+				F57DBE3D30BDBECD01F109B3,
+				F57DBE3F30BDBECD01F109B3,
+				F57DBE4130BDBECD01F109B3,
+				F57DBE4330BDBECD01F109B3,
+				F57DBE4530BDBECD01F109B3,
+				F57DBE4730BDBECD01F109B3,
+				F57DBE4930BDBECD01F109B3,
+				F57DBE4B30BDBECD01F109B3,
+				F57DBE4D30BDBECD01F109B3,
+				F57DBE4F30BDBECD01F109B3,
+				F57DBE5130BDBECD01F109B3,
+				F57DBE5330BDBECD01F109B3,
+				F57DBE5530BDBECD01F109B3,
+				F57DBE5730BDBECD01F109B3,
+				F57DBE5930BDBECD01F109B3,
+				F57DBE5B30BDBECD01F109B3,
+				F57DBE5D30BDBECD01F109B3,
+				F57DBE5F30BDBECD01F109B3,
+				F57DBE6130BDBECD01F109B3,
+				F57DBE6330BDBECD01F109B3,
+				F57DBE6530BDBECD01F109B3,
+				F57DBE6730BDBECD01F109B3,
+				F57DBE6930BDBECD01F109B3,
+				F57DBE6B30BDBECD01F109B3,
+				F57DBE6D30BDBECD01F109B3,
+				F57DBE6F30BDBECD01F109B3,
+			);
+			isa = PBXGroup;
+			name = Headers;
+			refType = 4;
+		};
+		F57DBE3930BDBECD01F109B3 = {
+			isa = PBXFileReference;
+			path = AttributesInspector.h;
+			refType = 4;
+		};
+		F57DBE3A30BDBECD01F109B3 = {
+			fileRef = F57DBE3930BDBECD01F109B3;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F57DBE3B30BDBECD01F109B3 = {
+			isa = PBXFileReference;
+			path = ConsoleManager.h;
+			refType = 4;
+		};
+		F57DBE3C30BDBECD01F109B3 = {
+			fileRef = F57DBE3B30BDBECD01F109B3;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F57DBE3D30BDBECD01F109B3 = {
+			isa = PBXFileReference;
+			path = EditController.h;
+			refType = 4;
+		};
+		F57DBE3E30BDBECD01F109B3 = {
+			fileRef = F57DBE3D30BDBECD01F109B3;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F57DBE3F30BDBECD01F109B3 = {
+			isa = PBXFileReference;
+			path = fft.h;
+			refType = 4;
+		};
+		F57DBE4030BDBECD01F109B3 = {
+			fileRef = F57DBE3F30BDBECD01F109B3;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F57DBE4130BDBECD01F109B3 = {
+			isa = PBXFileReference;
+			path = FileController.h;
+			refType = 4;
+		};
+		F57DBE4230BDBECD01F109B3 = {
+			fileRef = F57DBE4130BDBECD01F109B3;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F57DBE4330BDBECD01F109B3 = {
+			isa = PBXFileReference;
+			path = InfoStringInspector.h;
+			refType = 4;
+		};
+		F57DBE4430BDBECD01F109B3 = {
+			fileRef = F57DBE4330BDBECD01F109B3;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F57DBE4530BDBECD01F109B3 = {
+			isa = PBXFileReference;
+			path = InspectorManager.h;
+			refType = 4;
+		};
+		F57DBE4630BDBECD01F109B3 = {
+			fileRef = F57DBE4530BDBECD01F109B3;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F57DBE4730BDBECD01F109B3 = {
+			isa = PBXFileReference;
+			path = MarksInspector.h;
+			refType = 4;
+		};
+		F57DBE4830BDBECD01F109B3 = {
+			fileRef = F57DBE4730BDBECD01F109B3;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F57DBE4930BDBECD01F109B3 = {
+			isa = PBXFileReference;
+			path = MiscSoundTracker.h;
+			refType = 4;
+		};
+		F57DBE4A30BDBECD01F109B3 = {
+			fileRef = F57DBE4930BDBECD01F109B3;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F57DBE4B30BDBECD01F109B3 = {
+			isa = PBXFileReference;
+			path = MiscSoundView.h;
+			refType = 4;
+		};
+		F57DBE4C30BDBECD01F109B3 = {
+			fileRef = F57DBE4B30BDBECD01F109B3;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F57DBE4D30BDBECD01F109B3 = {
+			isa = PBXFileReference;
+			path = MiscSoundViewRuler.h;
+			refType = 4;
+		};
+		F57DBE4E30BDBECD01F109B3 = {
+			fileRef = F57DBE4D30BDBECD01F109B3;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F57DBE4F30BDBECD01F109B3 = {
+			isa = PBXFileReference;
+			path = MiscVolumeMeter.h;
+			refType = 4;
+		};
+		F57DBE5030BDBECD01F109B3 = {
+			fileRef = F57DBE4F30BDBECD01F109B3;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F57DBE5130BDBECD01F109B3 = {
+			isa = PBXFileReference;
+			path = Module.h;
+			refType = 4;
+		};
+		F57DBE5230BDBECD01F109B3 = {
+			fileRef = F57DBE5130BDBECD01F109B3;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F57DBE5330BDBECD01F109B3 = {
+			isa = PBXFileReference;
+			path = ModuleController.h;
+			refType = 4;
+		};
+		F57DBE5430BDBECD01F109B3 = {
+			fileRef = F57DBE5330BDBECD01F109B3;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F57DBE5530BDBECD01F109B3 = {
+			isa = PBXFileReference;
+			path = ModuleMenuNode.h;
+			refType = 4;
+		};
+		F57DBE5630BDBECD01F109B3 = {
+			fileRef = F57DBE5530BDBECD01F109B3;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F57DBE5730BDBECD01F109B3 = {
+			isa = PBXFileReference;
+			path = ModuleProtocol.h;
+			refType = 4;
+		};
+		F57DBE5830BDBECD01F109B3 = {
+			fileRef = F57DBE5730BDBECD01F109B3;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F57DBE5930BDBECD01F109B3 = {
+			isa = PBXFileReference;
+			path = ModuleSound.h;
+			refType = 4;
+		};
+		F57DBE5A30BDBECD01F109B3 = {
+			fileRef = F57DBE5930BDBECD01F109B3;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F57DBE5B30BDBECD01F109B3 = {
+			isa = PBXFileReference;
+			path = ModuleSoundView.h;
+			refType = 4;
+		};
+		F57DBE5C30BDBECD01F109B3 = {
+			fileRef = F57DBE5B30BDBECD01F109B3;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F57DBE5D30BDBECD01F109B3 = {
+			isa = PBXFileReference;
+			path = PreferencesManager.h;
+			refType = 4;
+		};
+		F57DBE5E30BDBECD01F109B3 = {
+			fileRef = F57DBE5D30BDBECD01F109B3;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F57DBE5F30BDBECD01F109B3 = {
+			isa = PBXFileReference;
+			path = ResoundMiscSoundView.h;
+			refType = 4;
+		};
+		F57DBE6030BDBECD01F109B3 = {
+			fileRef = F57DBE5F30BDBECD01F109B3;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F57DBE6130BDBECD01F109B3 = {
+			isa = PBXFileReference;
+			path = ResoundMiscVolumeMeter.h;
+			refType = 4;
+		};
+		F57DBE6230BDBECD01F109B3 = {
+			fileRef = F57DBE6130BDBECD01F109B3;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F57DBE6330BDBECD01F109B3 = {
+			isa = PBXFileReference;
+			path = ResoundScrollView.h;
+			refType = 4;
+		};
+		F57DBE6430BDBECD01F109B3 = {
+			fileRef = F57DBE6330BDBECD01F109B3;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F57DBE6530BDBECD01F109B3 = {
+			isa = PBXFileReference;
+			path = SelectionInspector.h;
+			refType = 4;
+		};
+		F57DBE6630BDBECD01F109B3 = {
+			fileRef = F57DBE6530BDBECD01F109B3;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F57DBE6730BDBECD01F109B3 = {
+			isa = PBXFileReference;
+			path = SoundDocumentTable.h;
+			refType = 4;
+		};
+		F57DBE6830BDBECD01F109B3 = {
+			fileRef = F57DBE6730BDBECD01F109B3;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F57DBE6930BDBECD01F109B3 = {
+			isa = PBXFileReference;
+			path = SoundManager.h;
+			refType = 4;
+		};
+		F57DBE6A30BDBECD01F109B3 = {
+			fileRef = F57DBE6930BDBECD01F109B3;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F57DBE6B30BDBECD01F109B3 = {
+			isa = PBXFileReference;
+			path = VolumeController.h;
+			refType = 4;
+		};
+		F57DBE6C30BDBECD01F109B3 = {
+			fileRef = F57DBE6B30BDBECD01F109B3;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F57DBE6D30BDBECD01F109B3 = {
+			isa = PBXFileReference;
+			path = ZoomInspector.h;
+			refType = 4;
+		};
+		F57DBE6E30BDBECD01F109B3 = {
+			fileRef = F57DBE6D30BDBECD01F109B3;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F57DBE6F30BDBECD01F109B3 = {
+			isa = PBXFileReference;
+			path = Extra.h;
+			refType = 4;
+		};
+		F57DBE7030BDBECD01F109B3 = {
+			fileRef = F57DBE6F30BDBECD01F109B3;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F57DBE7130BDBECD01F109B3 = {
+			children = (
+				F57DBE7230BDBECD01F109B3,
+				F57DBE7430BDBECD01F109B3,
+			);
+			isa = PBXGroup;
+			name = "Other Sources";
+			refType = 4;
+		};
+		F57DBE7230BDBECD01F109B3 = {
+			isa = PBXFileReference;
+			path = fft.c;
+			refType = 4;
+		};
+		F57DBE7330BDBECD01F109B3 = {
+			fileRef = F57DBE7230BDBECD01F109B3;
+			isa = PBXBuildFile;
+			settings = {
+				ATTRIBUTES = (
+				);
+			};
+		};
+		F57DBE7430BDBECD01F109B3 = {
+			isa = PBXFileReference;
+			path = Resound_main.m;
+			refType = 4;
+		};
+		F57DBE7530BDBECD01F109B3 = {
+			fileRef = F57DBE7430BDBECD01F109B3;
+			isa = PBXBuildFile;
+			settings = {
+				ATTRIBUTES = (
+				);
+			};
+		};
+		F57DBE7630BDBECD01F109B3 = {
+			children = (
+				F57DBE7730BDBECD01F109B3,
+				F57DBE7930BDBECD01F109B3,
+				F57DBE7B30BDBECD01F109B3,
+				F57DBE7D30BDBECD01F109B3,
+				F57DBE7F30BDBECD01F109B3,
+				F57DBE8130BDBECD01F109B3,
+				F57DBE8330BDBECD01F109B3,
+				F57DBE8530BDBECD01F109B3,
+				F57DBE8730BDBECD01F109B3,
+				F57DBE8930BDBECD01F109B3,
+				F57DBE8B30BDBECD01F109B3,
+				F57DBE8D30BDBECD01F109B3,
+				F57DBE8F30BDBECD01F109B3,
+			);
+			isa = PBXGroup;
+			name = Interfaces;
+			refType = 4;
+		};
+		F57DBE7730BDBECD01F109B3 = {
+			isa = PBXFileReference;
+			path = InfoStringInspector.nib;
+			refType = 4;
+		};
+		F57DBE7830BDBECD01F109B3 = {
+			fileRef = F57DBE7730BDBECD01F109B3;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F57DBE7930BDBECD01F109B3 = {
+			isa = PBXFileReference;
+			path = AttributesInspector.nib;
+			refType = 4;
+		};
+		F57DBE7A30BDBECD01F109B3 = {
+			fileRef = F57DBE7930BDBECD01F109B3;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F57DBE7B30BDBECD01F109B3 = {
+			isa = PBXFileReference;
+			path = Preferences.nib;
+			refType = 4;
+		};
+		F57DBE7C30BDBECD01F109B3 = {
+			fileRef = F57DBE7B30BDBECD01F109B3;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F57DBE7D30BDBECD01F109B3 = {
+			isa = PBXFileReference;
+			path = Volume.nib;
+			refType = 4;
+		};
+		F57DBE7E30BDBECD01F109B3 = {
+			fileRef = F57DBE7D30BDBECD01F109B3;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F57DBE7F30BDBECD01F109B3 = {
+			isa = PBXFileReference;
+			path = Inspector.nib;
+			refType = 4;
+		};
+		F57DBE8030BDBECD01F109B3 = {
+			fileRef = F57DBE7F30BDBECD01F109B3;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F57DBE8130BDBECD01F109B3 = {
+			isa = PBXFileReference;
+			path = SelectionInspector.nib;
+			refType = 4;
+		};
+		F57DBE8230BDBECD01F109B3 = {
+			fileRef = F57DBE8130BDBECD01F109B3;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F57DBE8330BDBECD01F109B3 = {
+			isa = PBXFileReference;
+			path = ZoomInspector.nib;
+			refType = 4;
+		};
+		F57DBE8430BDBECD01F109B3 = {
+			fileRef = F57DBE8330BDBECD01F109B3;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F57DBE8530BDBECD01F109B3 = {
+			isa = PBXFileReference;
+			path = File.nib;
+			refType = 4;
+		};
+		F57DBE8630BDBECD01F109B3 = {
+			fileRef = F57DBE8530BDBECD01F109B3;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F57DBE8730BDBECD01F109B3 = {
+			isa = PBXFileReference;
+			path = Console.nib;
+			refType = 4;
+		};
+		F57DBE8830BDBECD01F109B3 = {
+			fileRef = F57DBE8730BDBECD01F109B3;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F57DBE8930BDBECD01F109B3 = {
+			isa = PBXFileReference;
+			path = Resound.nib;
+			refType = 4;
+		};
+		F57DBE8A30BDBECD01F109B3 = {
+			fileRef = F57DBE8930BDBECD01F109B3;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F57DBE8B30BDBECD01F109B3 = {
+			isa = PBXFileReference;
+			path = Edit.nib;
+			refType = 4;
+		};
+		F57DBE8C30BDBECD01F109B3 = {
+			fileRef = F57DBE8B30BDBECD01F109B3;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F57DBE8D30BDBECD01F109B3 = {
+			isa = PBXFileReference;
+			path = Module.nib;
+			refType = 4;
+		};
+		F57DBE8E30BDBECD01F109B3 = {
+			fileRef = F57DBE8D30BDBECD01F109B3;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F57DBE8F30BDBECD01F109B3 = {
+			isa = PBXFileReference;
+			path = MarksInspector.nib;
+			refType = 4;
+		};
+		F57DBE9030BDBECD01F109B3 = {
+			fileRef = F57DBE8F30BDBECD01F109B3;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F57DBE9130BDBECD01F109B3 = {
+			children = (
+				F57DBE9230BDBECD01F109B3,
+				F57DBE9430BDBECD01F109B3,
+				F57DBE9630BDBECD01F109B3,
+				F57DBE9830BDBECD01F109B3,
+				F57DBE9A30BDBECD01F109B3,
+				F57DBE9C30BDBECD01F109B3,
+				F57DBE9E30BDBECD01F109B3,
+				F57DBEA030BDBECD01F109B3,
+				F57DBEA230BDBECD01F109B3,
+				F57DBEA430BDBECD01F109B3,
+				F57DBEA630BDBECD01F109B3,
+				F57DBEA830BDBECD01F109B3,
+				F57DBEAA30BDBECD01F109B3,
+				F57DBEAC30BDBECD01F109B3,
+				F57DBEAE30BDBECD01F109B3,
+				F57DBEB030BDBECD01F109B3,
+				F57DBEB230BDBECD01F109B3,
+				F57DBEB430BDBECD01F109B3,
+				F57DBEB630BDBECD01F109B3,
+				F57DBEB830BDBECD01F109B3,
+				F57DBEBA30BDBECD01F109B3,
+				F57DBEBC30BDBECD01F109B3,
+				F57DBEBE30BDBECD01F109B3,
+				F57DBEC030BDBECD01F109B3,
+				F57DBEC230BDBECD01F109B3,
+				F57DBEC430BDBECD01F109B3,
+				F57DBEC630BDBECD01F109B3,
+				F57DBEC830BDBECD01F109B3,
+				F57DBECA30BDBECD01F109B3,
+				F57DBECC30BDBECD01F109B3,
+			);
+			isa = PBXGroup;
+			name = Images;
+			refType = 4;
+		};
+		F57DBE9230BDBECD01F109B3 = {
+			isa = PBXFileReference;
+			path = Recording.tiff;
+			refType = 4;
+		};
+		F57DBE9330BDBECD01F109B3 = {
+			fileRef = F57DBE9230BDBECD01F109B3;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F57DBE9430BDBECD01F109B3 = {
+			isa = PBXFileReference;
+			path = up.tiff;
+			refType = 4;
+		};
+		F57DBE9530BDBECD01F109B3 = {
+			fileRef = F57DBE9430BDBECD01F109B3;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F57DBE9630BDBECD01F109B3 = {
+			isa = PBXFileReference;
+			path = Stopped.tiff;
+			refType = 4;
+		};
+		F57DBE9730BDBECD01F109B3 = {
+			fileRef = F57DBE9630BDBECD01F109B3;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F57DBE9830BDBECD01F109B3 = {
+			isa = PBXFileReference;
+			path = OneUp.tiff;
+			refType = 4;
+		};
+		F57DBE9930BDBECD01F109B3 = {
+			fileRef = F57DBE9830BDBECD01F109B3;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F57DBE9A30BDBECD01F109B3 = {
+			isa = PBXFileReference;
+			path = Resound.tiff;
+			refType = 4;
+		};
+		F57DBE9B30BDBECD01F109B3 = {
+			fileRef = F57DBE9A30BDBECD01F109B3;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F57DBE9C30BDBECD01F109B3 = {
+			isa = PBXFileReference;
+			path = other.tiff;
+			refType = 4;
+		};
+		F57DBE9D30BDBECD01F109B3 = {
+			fileRef = F57DBE9C30BDBECD01F109B3;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F57DBE9E30BDBECD01F109B3 = {
+			isa = PBXFileReference;
+			path = rmod.tiff;
+			refType = 4;
+		};
+		F57DBE9F30BDBECD01F109B3 = {
+			fileRef = F57DBE9E30BDBECD01F109B3;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F57DBEA030BDBECD01F109B3 = {
+			isa = PBXFileReference;
+			path = ResoundInfo.tiff;
+			refType = 4;
+		};
+		F57DBEA130BDBECD01F109B3 = {
+			fileRef = F57DBEA030BDBECD01F109B3;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F57DBEA230BDBECD01F109B3 = {
+			isa = PBXFileReference;
+			path = iff.tiff;
+			refType = 4;
+		};
+		F57DBEA330BDBECD01F109B3 = {
+			fileRef = F57DBEA230BDBECD01F109B3;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F57DBEA430BDBECD01F109B3 = {
+			isa = PBXFileReference;
+			path = down.tiff;
+			refType = 4;
+		};
+		F57DBEA530BDBECD01F109B3 = {
+			fileRef = F57DBEA430BDBECD01F109B3;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F57DBEA630BDBECD01F109B3 = {
+			isa = PBXFileReference;
+			path = upin.tiff;
+			refType = 4;
+		};
+		F57DBEA730BDBECD01F109B3 = {
+			fileRef = F57DBEA630BDBECD01F109B3;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F57DBEA830BDBECD01F109B3 = {
+			isa = PBXFileReference;
+			path = OneDown.tiff;
+			refType = 4;
+		};
+		F57DBEA930BDBECD01F109B3 = {
+			fileRef = F57DBEA830BDBECD01F109B3;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F57DBEAA30BDBECD01F109B3 = {
+			isa = PBXFileReference;
+			path = PauseOn.tiff;
+			refType = 4;
+		};
+		F57DBEAB30BDBECD01F109B3 = {
+			fileRef = F57DBEAA30BDBECD01F109B3;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F57DBEAC30BDBECD01F109B3 = {
+			isa = PBXFileReference;
+			path = TwoUp.tiff;
+			refType = 4;
+		};
+		F57DBEAD30BDBECD01F109B3 = {
+			fileRef = F57DBEAC30BDBECD01F109B3;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F57DBEAE30BDBECD01F109B3 = {
+			isa = PBXFileReference;
+			path = backupsnd.tiff;
+			refType = 4;
+		};
+		F57DBEAF30BDBECD01F109B3 = {
+			fileRef = F57DBEAE30BDBECD01F109B3;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F57DBEB030BDBECD01F109B3 = {
+			isa = PBXFileReference;
+			path = aiff.tiff;
+			refType = 4;
+		};
+		F57DBEB130BDBECD01F109B3 = {
+			fileRef = F57DBEB030BDBECD01F109B3;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F57DBEB230BDBECD01F109B3 = {
+			isa = PBXFileReference;
+			path = Playing.tiff;
+			refType = 4;
+		};
+		F57DBEB330BDBECD01F109B3 = {
+			fileRef = F57DBEB230BDBECD01F109B3;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F57DBEB430BDBECD01F109B3 = {
+			isa = PBXFileReference;
+			path = voc.tiff;
+			refType = 4;
+		};
+		F57DBEB530BDBECD01F109B3 = {
+			fileRef = F57DBEB430BDBECD01F109B3;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F57DBEB630BDBECD01F109B3 = {
+			isa = PBXFileReference;
+			path = NotPlaying.tiff;
+			refType = 4;
+		};
+		F57DBEB730BDBECD01F109B3 = {
+			fileRef = F57DBEB630BDBECD01F109B3;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F57DBEB830BDBECD01F109B3 = {
+			isa = PBXFileReference;
+			path = SoundViewCursor.tiff;
+			refType = 4;
+		};
+		F57DBEB930BDBECD01F109B3 = {
+			fileRef = F57DBEB830BDBECD01F109B3;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F57DBEBA30BDBECD01F109B3 = {
+			isa = PBXFileReference;
+			path = wav.tiff;
+			refType = 4;
+		};
+		F57DBEBB30BDBECD01F109B3 = {
+			fileRef = F57DBEBA30BDBECD01F109B3;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F57DBEBC30BDBECD01F109B3 = {
+			isa = PBXFileReference;
+			path = mp2.tiff;
+			refType = 4;
+		};
+		F57DBEBD30BDBECD01F109B3 = {
+			fileRef = F57DBEBC30BDBECD01F109B3;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F57DBEBE30BDBECD01F109B3 = {
+			isa = PBXFileReference;
+			path = downin.tiff;
+			refType = 4;
+		};
+		F57DBEBF30BDBECD01F109B3 = {
+			fileRef = F57DBEBE30BDBECD01F109B3;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F57DBEC030BDBECD01F109B3 = {
+			isa = PBXFileReference;
+			path = au.tiff;
+			refType = 4;
+		};
+		F57DBEC130BDBECD01F109B3 = {
+			fileRef = F57DBEC030BDBECD01F109B3;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F57DBEC230BDBECD01F109B3 = {
+			isa = PBXFileReference;
+			path = TwoDown.tiff;
+			refType = 4;
+		};
+		F57DBEC330BDBECD01F109B3 = {
+			fileRef = F57DBEC230BDBECD01F109B3;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F57DBEC430BDBECD01F109B3 = {
+			isa = PBXFileReference;
+			path = NotStopped.tiff;
+			refType = 4;
+		};
+		F57DBEC530BDBECD01F109B3 = {
+			fileRef = F57DBEC430BDBECD01F109B3;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F57DBEC630BDBECD01F109B3 = {
+			isa = PBXFileReference;
+			path = NotRecording.tiff;
+			refType = 4;
+		};
+		F57DBEC730BDBECD01F109B3 = {
+			fileRef = F57DBEC630BDBECD01F109B3;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F57DBEC830BDBECD01F109B3 = {
+			isa = PBXFileReference;
+			path = Miniaturize.tiff;
+			refType = 4;
+		};
+		F57DBEC930BDBECD01F109B3 = {
+			fileRef = F57DBEC830BDBECD01F109B3;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F57DBECA30BDBECD01F109B3 = {
+			isa = PBXFileReference;
+			path = PauseOff.tiff;
+			refType = 4;
+		};
+		F57DBECB30BDBECD01F109B3 = {
+			fileRef = F57DBECA30BDBECD01F109B3;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F57DBECC30BDBECD01F109B3 = {
+			isa = PBXFileReference;
+			path = RecordFormat.tiff;
+			refType = 4;
+		};
+		F57DBECD30BDBECD01F109B3 = {
+			fileRef = F57DBECC30BDBECD01F109B3;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F57DBECE30BDBECD01F109B3 = {
+			children = (
+				F57DBECF30BDBECD01F109B3,
+			);
+			isa = PBXGroup;
+			name = Resources;
+			refType = 4;
+		};
+		F57DBECF30BDBECD01F109B3 = {
+			includeInIndex = 1;
+			isa = PBXFolderReference;
+			path = Documentation;
+			refType = 4;
+		};
+		F57DBED030BDBECD01F109B3 = {
+			fileRef = F57DBECF30BDBECD01F109B3;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F57DBED130BDBECD01F109B3 = {
+			children = (
+				F57DBED230BDBECD01F109B3,
+				F57DBED330BDBECD01F109B3,
+				F57DBED430BDBECD01F109B3,
+			);
+			isa = PBXGroup;
+			name = "Supporting Files";
+			refType = 4;
+		};
+		F57DBED230BDBECD01F109B3 = {
+			isa = PBXFileReference;
+			path = Makefile;
+			refType = 4;
+		};
+		F57DBED330BDBECD01F109B3 = {
+			isa = PBXFileReference;
+			path = Makefile.postamble;
+			refType = 4;
+		};
+		F57DBED430BDBECD01F109B3 = {
+			isa = PBXFileReference;
+			path = Makefile.preamble;
+			refType = 4;
+		};
+		F57DBED530BDBECD01F109B3 = {
+			children = (
+				F57DC0D930BDC6FD01F109B3,
+				F57DBED630BDBECD01F109B3,
+			);
+			isa = PBXGroup;
+			name = Subprojects;
+			refType = 4;
+		};
+		F57DBED630BDBECD01F109B3 = {
+			children = (
+				F57DBED730BDBECD01F109B3,
+				F57DBF0230BDBECD01F109B3,
+				F57DBF3B30BDBECD01F109B3,
+				F57DBF4830BDBECD01F109B3,
+				F57DBF4B30BDBECD01F109B3,
+			);
+			isa = PBXGroup;
+			name = FileType;
+			path = FileType.subproj;
+			refType = 4;
+		};
+		F57DBED730BDBECD01F109B3 = {
+			children = (
+				F57DBED830BDBECD01F109B3,
+				F57DBEDA30BDBECD01F109B3,
+				F57DBEDC30BDBECD01F109B3,
+				F57DBEDE30BDBECD01F109B3,
+				F57DBEE030BDBECD01F109B3,
+				F57DBEE230BDBECD01F109B3,
+				F57DBEE430BDBECD01F109B3,
+				F57DBEE630BDBECD01F109B3,
+				F57DBEE830BDBECD01F109B3,
+				F57DBEEA30BDBECD01F109B3,
+				F57DBEEC30BDBECD01F109B3,
+				F57DBEEE30BDBECD01F109B3,
+				F57DBEF030BDBECD01F109B3,
+				F57DBEF230BDBECD01F109B3,
+				F57DBEF430BDBECD01F109B3,
+				F57DBEF630BDBECD01F109B3,
+				F57DBEF830BDBECD01F109B3,
+				F57DBEFA30BDBECD01F109B3,
+				F57DBEFC30BDBECD01F109B3,
+				F57DBEFE30BDBECD01F109B3,
+				F57DBF0030BDBECD01F109B3,
+			);
+			isa = PBXGroup;
+			name = Classes;
+			refType = 4;
+		};
+		F57DBED830BDBECD01F109B3 = {
+			isa = PBXFileReference;
+			path = AiffReader.m;
+			refType = 4;
+		};
+		F57DBED930BDBECD01F109B3 = {
+			fileRef = F57DBED830BDBECD01F109B3;
+			isa = PBXBuildFile;
+			settings = {
+				ATTRIBUTES = (
+				);
+			};
+		};
+		F57DBEDA30BDBECD01F109B3 = {
+			isa = PBXFileReference;
+			path = AudioProcessor.m;
+			refType = 4;
+		};
+		F57DBEDB30BDBECD01F109B3 = {
+			fileRef = F57DBEDA30BDBECD01F109B3;
+			isa = PBXBuildFile;
+			settings = {
+				ATTRIBUTES = (
+				);
+			};
+		};
+		F57DBEDC30BDBECD01F109B3 = {
+			isa = PBXFileReference;
+			path = AuReader.m;
+			refType = 4;
+		};
+		F57DBEDD30BDBECD01F109B3 = {
+			fileRef = F57DBEDC30BDBECD01F109B3;
+			isa = PBXBuildFile;
+			settings = {
+				ATTRIBUTES = (
+				);
+			};
+		};
+		F57DBEDE30BDBECD01F109B3 = {
+			isa = PBXFileReference;
+			path = DpcmDecoders.m;
+			refType = 4;
+		};
+		F57DBEDF30BDBECD01F109B3 = {
+			fileRef = F57DBEDE30BDBECD01F109B3;
+			isa = PBXBuildFile;
+			settings = {
+				ATTRIBUTES = (
+				);
+			};
+		};
+		F57DBEE030BDBECD01F109B3 = {
+			isa = PBXFileReference;
+			path = ErrorHandler.m;
+			refType = 4;
+		};
+		F57DBEE130BDBECD01F109B3 = {
+			fileRef = F57DBEE030BDBECD01F109B3;
+			isa = PBXBuildFile;
+			settings = {
+				ATTRIBUTES = (
+				);
+			};
+		};
+		F57DBEE230BDBECD01F109B3 = {
+			isa = PBXFileReference;
+			path = FeedForwardDecoder.m;
+			refType = 4;
+		};
+		F57DBEE330BDBECD01F109B3 = {
+			fileRef = F57DBEE230BDBECD01F109B3;
+			isa = PBXBuildFile;
+			settings = {
+				ATTRIBUTES = (
+				);
+			};
+		};
+		F57DBEE430BDBECD01F109B3 = {
+			isa = PBXFileReference;
+			path = G711Decoders.m;
+			refType = 4;
+		};
+		F57DBEE530BDBECD01F109B3 = {
+			fileRef = F57DBEE430BDBECD01F109B3;
+			isa = PBXBuildFile;
+			settings = {
+				ATTRIBUTES = (
+				);
+			};
+		};
+		F57DBEE630BDBECD01F109B3 = {
+			isa = PBXFileReference;
+			path = G721Decoder.m;
+			refType = 4;
+		};
+		F57DBEE730BDBECD01F109B3 = {
+			fileRef = F57DBEE630BDBECD01F109B3;
+			isa = PBXBuildFile;
+			settings = {
+				ATTRIBUTES = (
+				);
+			};
+		};
+		F57DBEE830BDBECD01F109B3 = {
+			isa = PBXFileReference;
+			path = G723Decoders.m;
+			refType = 4;
+		};
+		F57DBEE930BDBECD01F109B3 = {
+			fileRef = F57DBEE830BDBECD01F109B3;
+			isa = PBXBuildFile;
+			settings = {
+				ATTRIBUTES = (
+				);
+			};
+		};
+		F57DBEEA30BDBECD01F109B3 = {
+			isa = PBXFileReference;
+			path = ImaadpcmDecoders.m;
+			refType = 4;
+		};
+		F57DBEEB30BDBECD01F109B3 = {
+			fileRef = F57DBEEA30BDBECD01F109B3;
+			isa = PBXBuildFile;
+			settings = {
+				ATTRIBUTES = (
+				);
+			};
+		};
+		F57DBEEC30BDBECD01F109B3 = {
+			isa = PBXFileReference;
+			path = LSB16BitsDecoder.m;
+			refType = 4;
+		};
+		F57DBEED30BDBECD01F109B3 = {
+			fileRef = F57DBEEC30BDBECD01F109B3;
+			isa = PBXBuildFile;
+			settings = {
+				ATTRIBUTES = (
+				);
+			};
+		};
+		F57DBEEE30BDBECD01F109B3 = {
+			isa = PBXFileReference;
+			path = MpegDecoder.m;
+			refType = 4;
+		};
+		F57DBEEF30BDBECD01F109B3 = {
+			fileRef = F57DBEEE30BDBECD01F109B3;
+			isa = PBXBuildFile;
+			settings = {
+				ATTRIBUTES = (
+				);
+			};
+		};
+		F57DBEF030BDBECD01F109B3 = {
+			isa = PBXFileReference;
+			path = MpegReader.m;
+			refType = 4;
+		};
+		F57DBEF130BDBECD01F109B3 = {
+			fileRef = F57DBEF030BDBECD01F109B3;
+			isa = PBXBuildFile;
+			settings = {
+				ATTRIBUTES = (
+				);
+			};
+		};
+		F57DBEF230BDBECD01F109B3 = {
+			isa = PBXFileReference;
+			path = SoundCategories.m;
+			refType = 4;
+		};
+		F57DBEF330BDBECD01F109B3 = {
+			fileRef = F57DBEF230BDBECD01F109B3;
+			isa = PBXBuildFile;
+			settings = {
+				ATTRIBUTES = (
+				);
+			};
+		};
+		F57DBEF430BDBECD01F109B3 = {
+			isa = PBXFileReference;
+			path = SoundFormats.m;
+			refType = 4;
+		};
+		F57DBEF530BDBECD01F109B3 = {
+			fileRef = F57DBEF430BDBECD01F109B3;
+			isa = PBXBuildFile;
+			settings = {
+				ATTRIBUTES = (
+				);
+			};
+		};
+		F57DBEF630BDBECD01F109B3 = {
+			isa = PBXFileReference;
+			path = UnsignedToSigned8BitsDecoder.m;
+			refType = 4;
+		};
+		F57DBEF730BDBECD01F109B3 = {
+			fileRef = F57DBEF630BDBECD01F109B3;
+			isa = PBXBuildFile;
+			settings = {
+				ATTRIBUTES = (
+				);
+			};
+		};
+		F57DBEF830BDBECD01F109B3 = {
+			isa = PBXFileReference;
+			path = VocReader.m;
+			refType = 4;
+		};
+		F57DBEF930BDBECD01F109B3 = {
+			fileRef = F57DBEF830BDBECD01F109B3;
+			isa = PBXBuildFile;
+			settings = {
+				ATTRIBUTES = (
+				);
+			};
+		};
+		F57DBEFA30BDBECD01F109B3 = {
+			isa = PBXFileReference;
+			path = WavReader.m;
+			refType = 4;
+		};
+		F57DBEFB30BDBECD01F109B3 = {
+			fileRef = F57DBEFA30BDBECD01F109B3;
+			isa = PBXBuildFile;
+			settings = {
+				ATTRIBUTES = (
+				);
+			};
+		};
+		F57DBEFC30BDBECD01F109B3 = {
+			isa = PBXFileReference;
+			path = AudioFileReader.m;
+			refType = 4;
+		};
+		F57DBEFD30BDBECD01F109B3 = {
+			fileRef = F57DBEFC30BDBECD01F109B3;
+			isa = PBXBuildFile;
+			settings = {
+				ATTRIBUTES = (
+				);
+			};
+		};
+		F57DBEFE30BDBECD01F109B3 = {
+			isa = PBXFileReference;
+			path = Iff8SvxReader.m;
+			refType = 4;
+		};
+		F57DBEFF30BDBECD01F109B3 = {
+			fileRef = F57DBEFE30BDBECD01F109B3;
+			isa = PBXBuildFile;
+			settings = {
+				ATTRIBUTES = (
+				);
+			};
+		};
+		F57DBF0030BDBECD01F109B3 = {
+			isa = PBXFileReference;
+			path = IffReader.m;
+			refType = 4;
+		};
+		F57DBF0130BDBECD01F109B3 = {
+			fileRef = F57DBF0030BDBECD01F109B3;
+			isa = PBXBuildFile;
+			settings = {
+				ATTRIBUTES = (
+				);
+			};
+		};
+		F57DBF0230BDBECD01F109B3 = {
+			children = (
+				F57DBF0330BDBECD01F109B3,
+				F57DBF0530BDBECD01F109B3,
+				F57DBF0730BDBECD01F109B3,
+				F57DBF0930BDBECD01F109B3,
+				F57DBF0B30BDBECD01F109B3,
+				F57DBF0D30BDBECD01F109B3,
+				F57DBF0F30BDBECD01F109B3,
+				F57DBF1130BDBECD01F109B3,
+				F57DBF1330BDBECD01F109B3,
+				F57DBF1530BDBECD01F109B3,
+				F57DBF1730BDBECD01F109B3,
+				F57DBF1930BDBECD01F109B3,
+				F57DBF1B30BDBECD01F109B3,
+				F57DBF1D30BDBECD01F109B3,
+				F57DBF1F30BDBECD01F109B3,
+				F57DBF2130BDBECD01F109B3,
+				F57DBF2330BDBECD01F109B3,
+				F57DBF2530BDBECD01F109B3,
+				F57DBF2730BDBECD01F109B3,
+				F57DBF2930BDBECD01F109B3,
+				F57DBF2B30BDBECD01F109B3,
+				F57DBF2D30BDBECD01F109B3,
+				F57DBF2F30BDBECD01F109B3,
+				F57DBF3130BDBECD01F109B3,
+				F57DBF3330BDBECD01F109B3,
+				F57DBF3530BDBECD01F109B3,
+				F57DBF3730BDBECD01F109B3,
+				F57DBF3930BDBECD01F109B3,
+			);
+			isa = PBXGroup;
+			name = Headers;
+			refType = 4;
+		};
+		F57DBF0330BDBECD01F109B3 = {
+			isa = PBXFileReference;
+			path = AiffReader.h;
+			refType = 4;
+		};
+		F57DBF0430BDBECD01F109B3 = {
+			fileRef = F57DBF0330BDBECD01F109B3;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F57DBF0530BDBECD01F109B3 = {
+			isa = PBXFileReference;
+			path = AudioProcessor.h;
+			refType = 4;
+		};
+		F57DBF0630BDBECD01F109B3 = {
+			fileRef = F57DBF0530BDBECD01F109B3;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F57DBF0730BDBECD01F109B3 = {
+			isa = PBXFileReference;
+			path = AuReader.h;
+			refType = 4;
+		};
+		F57DBF0830BDBECD01F109B3 = {
+			fileRef = F57DBF0730BDBECD01F109B3;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F57DBF0930BDBECD01F109B3 = {
+			isa = PBXFileReference;
+			path = DpcmDecoders.h;
+			refType = 4;
+		};
+		F57DBF0A30BDBECD01F109B3 = {
+			fileRef = F57DBF0930BDBECD01F109B3;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F57DBF0B30BDBECD01F109B3 = {
+			isa = PBXFileReference;
+			path = ErrorHandler.h;
+			refType = 4;
+		};
+		F57DBF0C30BDBECD01F109B3 = {
+			fileRef = F57DBF0B30BDBECD01F109B3;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F57DBF0D30BDBECD01F109B3 = {
+			isa = PBXFileReference;
+			path = FeedForwardDecoder.h;
+			refType = 4;
+		};
+		F57DBF0E30BDBECD01F109B3 = {
+			fileRef = F57DBF0D30BDBECD01F109B3;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F57DBF0F30BDBECD01F109B3 = {
+			isa = PBXFileReference;
+			path = g711.h;
+			refType = 4;
+		};
+		F57DBF1030BDBECD01F109B3 = {
+			fileRef = F57DBF0F30BDBECD01F109B3;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F57DBF1130BDBECD01F109B3 = {
+			isa = PBXFileReference;
+			path = G711Decoders.h;
+			refType = 4;
+		};
+		F57DBF1230BDBECD01F109B3 = {
+			fileRef = F57DBF1130BDBECD01F109B3;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F57DBF1330BDBECD01F109B3 = {
+			isa = PBXFileReference;
+			path = g721.h;
+			refType = 4;
+		};
+		F57DBF1430BDBECD01F109B3 = {
+			fileRef = F57DBF1330BDBECD01F109B3;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F57DBF1530BDBECD01F109B3 = {
+			isa = PBXFileReference;
+			path = G721Decoder.h;
+			refType = 4;
+		};
+		F57DBF1630BDBECD01F109B3 = {
+			fileRef = F57DBF1530BDBECD01F109B3;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F57DBF1730BDBECD01F109B3 = {
+			isa = PBXFileReference;
+			path = G723Decoders.h;
+			refType = 4;
+		};
+		F57DBF1830BDBECD01F109B3 = {
+			fileRef = F57DBF1730BDBECD01F109B3;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F57DBF1930BDBECD01F109B3 = {
+			isa = PBXFileReference;
+			path = g723_24.h;
+			refType = 4;
+		};
+		F57DBF1A30BDBECD01F109B3 = {
+			fileRef = F57DBF1930BDBECD01F109B3;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F57DBF1B30BDBECD01F109B3 = {
+			isa = PBXFileReference;
+			path = g723_40.h;
+			refType = 4;
+		};
+		F57DBF1C30BDBECD01F109B3 = {
+			fileRef = F57DBF1B30BDBECD01F109B3;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F57DBF1D30BDBECD01F109B3 = {
+			isa = PBXFileReference;
+			path = g72x.h;
+			refType = 4;
+		};
+		F57DBF1E30BDBECD01F109B3 = {
+			fileRef = F57DBF1D30BDBECD01F109B3;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F57DBF1F30BDBECD01F109B3 = {
+			isa = PBXFileReference;
+			path = ImaadpcmDecoders.h;
+			refType = 4;
+		};
+		F57DBF2030BDBECD01F109B3 = {
+			fileRef = F57DBF1F30BDBECD01F109B3;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F57DBF2130BDBECD01F109B3 = {
+			isa = PBXFileReference;
+			path = libst.h;
+			refType = 4;
+		};
+		F57DBF2230BDBECD01F109B3 = {
+			fileRef = F57DBF2130BDBECD01F109B3;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F57DBF2330BDBECD01F109B3 = {
+			isa = PBXFileReference;
+			path = LSB16BitsDecoder.h;
+			refType = 4;
+		};
+		F57DBF2430BDBECD01F109B3 = {
+			fileRef = F57DBF2330BDBECD01F109B3;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F57DBF2530BDBECD01F109B3 = {
+			isa = PBXFileReference;
+			path = MpegDecoder.h;
+			refType = 4;
+		};
+		F57DBF2630BDBECD01F109B3 = {
+			fileRef = F57DBF2530BDBECD01F109B3;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F57DBF2730BDBECD01F109B3 = {
+			isa = PBXFileReference;
+			path = MpegReader.h;
+			refType = 4;
+		};
+		F57DBF2830BDBECD01F109B3 = {
+			fileRef = F57DBF2730BDBECD01F109B3;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F57DBF2930BDBECD01F109B3 = {
+			isa = PBXFileReference;
+			path = SoundCategories.h;
+			refType = 4;
+		};
+		F57DBF2A30BDBECD01F109B3 = {
+			fileRef = F57DBF2930BDBECD01F109B3;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F57DBF2B30BDBECD01F109B3 = {
+			isa = PBXFileReference;
+			path = SoundFormats.h;
+			refType = 4;
+		};
+		F57DBF2C30BDBECD01F109B3 = {
+			fileRef = F57DBF2B30BDBECD01F109B3;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F57DBF2D30BDBECD01F109B3 = {
+			isa = PBXFileReference;
+			path = st.h;
+			refType = 4;
+		};
+		F57DBF2E30BDBECD01F109B3 = {
+			fileRef = F57DBF2D30BDBECD01F109B3;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F57DBF2F30BDBECD01F109B3 = {
+			isa = PBXFileReference;
+			path = UnsignedToSigned8BitsDecoder.h;
+			refType = 4;
+		};
+		F57DBF3030BDBECD01F109B3 = {
+			fileRef = F57DBF2F30BDBECD01F109B3;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F57DBF3130BDBECD01F109B3 = {
+			isa = PBXFileReference;
+			path = VocReader.h;
+			refType = 4;
+		};
+		F57DBF3230BDBECD01F109B3 = {
+			fileRef = F57DBF3130BDBECD01F109B3;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F57DBF3330BDBECD01F109B3 = {
+			isa = PBXFileReference;
+			path = WavReader.h;
+			refType = 4;
+		};
+		F57DBF3430BDBECD01F109B3 = {
+			fileRef = F57DBF3330BDBECD01F109B3;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F57DBF3530BDBECD01F109B3 = {
+			isa = PBXFileReference;
+			path = AudioFileReader.h;
+			refType = 4;
+		};
+		F57DBF3630BDBECD01F109B3 = {
+			fileRef = F57DBF3530BDBECD01F109B3;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F57DBF3730BDBECD01F109B3 = {
+			isa = PBXFileReference;
+			path = Iff8SvxReader.h;
+			refType = 4;
+		};
+		F57DBF3830BDBECD01F109B3 = {
+			fileRef = F57DBF3730BDBECD01F109B3;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F57DBF3930BDBECD01F109B3 = {
+			isa = PBXFileReference;
+			path = IffReader.h;
+			refType = 4;
+		};
+		F57DBF3A30BDBECD01F109B3 = {
+			fileRef = F57DBF3930BDBECD01F109B3;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F57DBF3B30BDBECD01F109B3 = {
+			children = (
+				F57DBF3C30BDBECD01F109B3,
+				F57DBF3E30BDBECD01F109B3,
+				F57DBF4030BDBECD01F109B3,
+				F57DBF4230BDBECD01F109B3,
+				F57DBF4430BDBECD01F109B3,
+				F57DBF4630BDBECD01F109B3,
+			);
+			isa = PBXGroup;
+			name = "Other Sources";
+			refType = 4;
+		};
+		F57DBF3C30BDBECD01F109B3 = {
+			isa = PBXFileReference;
+			path = g711.c;
+			refType = 4;
+		};
+		F57DBF3D30BDBECD01F109B3 = {
+			fileRef = F57DBF3C30BDBECD01F109B3;
+			isa = PBXBuildFile;
+			settings = {
+				ATTRIBUTES = (
+				);
+			};
+		};
+		F57DBF3E30BDBECD01F109B3 = {
+			isa = PBXFileReference;
+			path = g721.c;
+			refType = 4;
+		};
+		F57DBF3F30BDBECD01F109B3 = {
+			fileRef = F57DBF3E30BDBECD01F109B3;
+			isa = PBXBuildFile;
+			settings = {
+				ATTRIBUTES = (
+				);
+			};
+		};
+		F57DBF4030BDBECD01F109B3 = {
+			isa = PBXFileReference;
+			path = g723_24.c;
+			refType = 4;
+		};
+		F57DBF4130BDBECD01F109B3 = {
+			fileRef = F57DBF4030BDBECD01F109B3;
+			isa = PBXBuildFile;
+			settings = {
+				ATTRIBUTES = (
+				);
+			};
+		};
+		F57DBF4230BDBECD01F109B3 = {
+			isa = PBXFileReference;
+			path = g723_40.c;
+			refType = 4;
+		};
+		F57DBF4330BDBECD01F109B3 = {
+			fileRef = F57DBF4230BDBECD01F109B3;
+			isa = PBXBuildFile;
+			settings = {
+				ATTRIBUTES = (
+				);
+			};
+		};
+		F57DBF4430BDBECD01F109B3 = {
+			isa = PBXFileReference;
+			path = g72x.c;
+			refType = 4;
+		};
+		F57DBF4530BDBECD01F109B3 = {
+			fileRef = F57DBF4430BDBECD01F109B3;
+			isa = PBXBuildFile;
+			settings = {
+				ATTRIBUTES = (
+				);
+			};
+		};
+		F57DBF4630BDBECD01F109B3 = {
+			isa = PBXFileReference;
+			path = libst.c;
+			refType = 4;
+		};
+		F57DBF4730BDBECD01F109B3 = {
+			fileRef = F57DBF4630BDBECD01F109B3;
+			isa = PBXBuildFile;
+			settings = {
+				ATTRIBUTES = (
+				);
+			};
+		};
+		F57DBF4830BDBECD01F109B3 = {
+			children = (
+				F57DBF4930BDBECD01F109B3,
+			);
+			isa = PBXGroup;
+			name = Interfaces;
+			refType = 4;
+		};
+		F57DBF4930BDBECD01F109B3 = {
+			isa = PBXFileReference;
+			path = error.nib;
+			refType = 4;
+		};
+		F57DBF4A30BDBECD01F109B3 = {
+			fileRef = F57DBF4930BDBECD01F109B3;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F57DBF4B30BDBECD01F109B3 = {
+			children = (
+				F57DBF4C30BDBECD01F109B3,
+				F57DBF4D30BDBECD01F109B3,
+				F57DBF4E30BDBECD01F109B3,
+			);
+			isa = PBXGroup;
+			name = "Supporting Files";
+			refType = 4;
+		};
+		F57DBF4C30BDBECD01F109B3 = {
+			isa = PBXFileReference;
+			path = Makefile.preamble;
+			refType = 4;
+		};
+		F57DBF4D30BDBECD01F109B3 = {
+			isa = PBXFileReference;
+			path = Makefile;
+			refType = 4;
+		};
+		F57DBF4E30BDBECD01F109B3 = {
+			isa = PBXFileReference;
+			path = Makefile.postamble;
+			refType = 4;
+		};
+		F57DBF4F30BDBECD01F109B3 = {
+			children = (
+				F57DBF5230BDBECD01F109B3,
+				F57DBF5430BDBECD01F109B3,
+			);
+			isa = PBXGroup;
+			name = "External Frameworks and Libraries";
+			refType = 4;
+		};
+		F57DBF5230BDBECD01F109B3 = {
+			isa = PBXFrameworkReference;
+			name = AppKit.framework;
+			path = /System/Library/Frameworks/AppKit.framework;
+			refType = 0;
+		};
+		F57DBF5330BDBECD01F109B3 = {
+			fileRef = F57DBF5230BDBECD01F109B3;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F57DBF5430BDBECD01F109B3 = {
+			isa = PBXFrameworkReference;
+			name = Foundation.framework;
+			path = /System/Library/Frameworks/Foundation.framework;
+			refType = 0;
+		};
+		F57DBF5530BDBECD01F109B3 = {
+			fileRef = F57DBF5430BDBECD01F109B3;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F57DBF5730BDBECD01F109B3 = {
+			buildStyles = (
+				F57DBDF830BDBECD01F109B3,
+				F57DBDF930BDBECD01F109B3,
+			);
+			isa = PBXProject;
+			mainGroup = F57DBDF630BDBECD01F109B3;
+			productRefGroup = F57DBE0130BDBECD01F109B3;
+			projectDirPath = "";
+			targets = (
+				F57DBDFF30BDBECD01F109B3,
+				F57DC00A30BDC2C401F109B3,
+			);
+		};
+		F57DC00530BDC2C401F109B3 = {
+			buildActionMask = 2147483647;
+			files = (
+				F57DC07730BDC66101F109B3,
+				F57DC07830BDC66101F109B3,
+				F57DC07A30BDC66101F109B3,
+				F57DC07C30BDC66101F109B3,
+				F57DC07E30BDC66101F109B3,
+				F57DC08030BDC66101F109B3,
+				F57DC08230BDC66101F109B3,
+				F57DC08430BDC66101F109B3,
+				F57DC08630BDC66101F109B3,
+				F57DC08830BDC66101F109B3,
+				F57DC08A30BDC66101F109B3,
+				F57DC08C30BDC66101F109B3,
+				F57DC08E30BDC66101F109B3,
+				F57DC09030BDC66101F109B3,
+				F57DC09230BDC66101F109B3,
+				F57DC09430BDC66101F109B3,
+				F57DC09630BDC66101F109B3,
+				F57DC09830BDC66101F109B3,
+				F57DC09B30BDC66101F109B3,
+				F57DC09D30BDC66101F109B3,
+				F57DC0A130BDC66101F109B3,
+				F57DC0A230BDC66101F109B3,
+				F57DC0A430BDC66101F109B3,
+				F57DC0A730BDC66101F109B3,
+				F57DC0A930BDC66101F109B3,
+				F57DC0AA30BDC66101F109B3,
+				F57DC0AC30BDC66101F109B3,
+				F57DC0AD30BDC66101F109B3,
+				F57DC0AE30BDC66101F109B3,
+				F57DC0B030BDC66101F109B3,
+				F57DC0B230BDC66101F109B3,
+				F57DC0B430BDC66101F109B3,
+				F57DC0B630BDC66101F109B3,
+				F57DC0B830BDC66101F109B3,
+				F57DC0BA30BDC66101F109B3,
+				F57DC0BD30BDC66101F109B3,
+				F57DC0BF30BDC66101F109B3,
+				F57DC0C130BDC66101F109B3,
+				F57DC0C330BDC66101F109B3,
+				F57DC0C430BDC66101F109B3,
+				F57DC0C630BDC66101F109B3,
+				F57DC0C830BDC66101F109B3,
+				F57DC0CA30BDC66101F109B3,
+				F57DC0CC30BDC66101F109B3,
+				F57DC0CE30BDC66101F109B3,
+				F57DC0D030BDC66101F109B3,
+				F57DC0D230BDC66101F109B3,
+				F57DC0D430BDC66101F109B3,
+				F57DC0D630BDC66101F109B3,
+				F57DC0D830BDC66101F109B3,
+				F56E307530BDE8D501A8401C,
+			);
+			isa = PBXHeadersBuildPhase;
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F57DC00630BDC2C401F109B3 = {
+			buildActionMask = 2147483647;
+			files = (
+				F57DC0E130BDC99201F109B3,
+			);
+			isa = PBXResourcesBuildPhase;
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F57DC00730BDC2C401F109B3 = {
+			buildActionMask = 2147483647;
+			files = (
+				F57DC07930BDC66101F109B3,
+				F57DC07B30BDC66101F109B3,
+				F57DC07D30BDC66101F109B3,
+				F57DC07F30BDC66101F109B3,
+				F57DC08130BDC66101F109B3,
+				F57DC08330BDC66101F109B3,
+				F57DC08530BDC66101F109B3,
+				F57DC08730BDC66101F109B3,
+				F57DC08930BDC66101F109B3,
+				F57DC08B30BDC66101F109B3,
+				F57DC08D30BDC66101F109B3,
+				F57DC08F30BDC66101F109B3,
+				F57DC09130BDC66101F109B3,
+				F57DC09330BDC66101F109B3,
+				F57DC09530BDC66101F109B3,
+				F57DC09730BDC66101F109B3,
+				F57DC09930BDC66101F109B3,
+				F57DC09A30BDC66101F109B3,
+				F57DC09C30BDC66101F109B3,
+				F57DC09E30BDC66101F109B3,
+				F57DC09F30BDC66101F109B3,
+				F57DC0A030BDC66101F109B3,
+				F57DC0A330BDC66101F109B3,
+				F57DC0A530BDC66101F109B3,
+				F57DC0A630BDC66101F109B3,
+				F57DC0A830BDC66101F109B3,
+				F57DC0AB30BDC66101F109B3,
+				F57DC0AF30BDC66101F109B3,
+				F57DC0B130BDC66101F109B3,
+				F57DC0B330BDC66101F109B3,
+				F57DC0B530BDC66101F109B3,
+				F57DC0B730BDC66101F109B3,
+				F57DC0B930BDC66101F109B3,
+				F57DC0BB30BDC66101F109B3,
+				F57DC0BC30BDC66101F109B3,
+				F57DC0BE30BDC66101F109B3,
+				F57DC0C030BDC66101F109B3,
+				F57DC0C230BDC66101F109B3,
+				F57DC0C530BDC66101F109B3,
+				F57DC0C730BDC66101F109B3,
+				F57DC0C930BDC66101F109B3,
+				F57DC0CB30BDC66101F109B3,
+				F57DC0CD30BDC66101F109B3,
+				F57DC0CF30BDC66101F109B3,
+				F57DC0D130BDC66101F109B3,
+				F57DC0D330BDC66101F109B3,
+				F57DC0D530BDC66101F109B3,
+				F57DC0D730BDC66101F109B3,
+			);
+			isa = PBXSourcesBuildPhase;
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F57DC00830BDC2C401F109B3 = {
+			buildActionMask = 2147483647;
+			files = (
+			);
+			isa = PBXFrameworksBuildPhase;
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F57DC00930BDC2C401F109B3 = {
+			buildActionMask = 2147483647;
+			files = (
+			);
+			isa = PBXRezBuildPhase;
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F57DC00A30BDC2C401F109B3 = {
+			buildPhases = (
+				F57DC00530BDC2C401F109B3,
+				F57DC00630BDC2C401F109B3,
+				F57DC00730BDC2C401F109B3,
+				F57DC00830BDC2C401F109B3,
+				F57DC00930BDC2C401F109B3,
+			);
+			buildSettings = {
+				DYLIB_COMPATIBILITY_VERSION = 1;
+				DYLIB_CURRENT_VERSION = 1;
+				FRAMEWORK_VERSION = A;
+				OTHER_CFLAGS = "";
+				OTHER_LDFLAGS = "";
+				OTHER_LIBTOOL_FLAGS = "";
+				OTHER_REZFLAGS = "";
+				PRINCIPAL_CLASS = "";
+				PRODUCT_NAME = SndKit;
+				SECTORDER_FLAGS = "";
+				WARNING_CFLAGS = "-Wmost -Wno-four-char-constants -Wno-unknown-pragmas";
+				WRAPPER_EXTENSION = framework;
+			};
+			dependencies = (
+			);
+			isa = PBXFrameworkTarget;
+			name = SndKit;
+			productInstallPath = "$(LOCAL_LIBRARY_DIR)/Frameworks";
+			productName = SndKit;
+			productReference = F57DC00B30BDC2C401F109B3;
+			productSettingsXML = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>
+<!DOCTYPE plist PUBLIC \"-//Apple Computer//DTD PLIST 1.0//EN\" \"http://www.apple.com/DTDs/PropertyList-1.0.dtd\">
+<plist version=\"1.0\">
+<dict>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>English</string>
+	<key>CFBundleExecutable</key>
+	<string></string>
+	<key>CFBundleGetInfoString</key>
+	<string></string>
+	<key>CFBundleIconFile</key>
+	<string></string>
+	<key>CFBundleIdentifier</key>
+	<string></string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundleName</key>
+	<string></string>
+	<key>CFBundlePackageType</key>
+	<string>FMWK</string>
+	<key>CFBundleShortVersionString</key>
+	<string></string>
+	<key>CFBundleSignature</key>
+	<string>????</string>
+	<key>CFBundleVersion</key>
+	<string>0.0.1d1</string>
+</dict>
+</plist>
+";
+			shouldUseHeadermap = 0;
+		};
+		F57DC00B30BDC2C401F109B3 = {
+			isa = PBXFrameworkReference;
+			path = SndKit.framework;
+			refType = 3;
+		};
+		F57DC00D30BDC36801F109B3 = {
+			isa = PBXTargetDependency;
+			target = F57DC00A30BDC2C401F109B3;
+		};
+		F57DC01530BDC66101F109B3 = {
+			isa = PBXFileReference;
+			name = denormals.h;
+			path = ../third_party/MusicKit/MusicKit/Frameworks/SndKit/denormals.h;
+			refType = 2;
+		};
+		F57DC01630BDC66101F109B3 = {
+			isa = PBXFileReference;
+			name = Snd.h;
+			path = ../third_party/MusicKit/MusicKit/Frameworks/SndKit/Snd.h;
+			refType = 2;
+		};
+		F57DC01730BDC66101F109B3 = {
+			isa = PBXFileReference;
+			name = Snd.m;
+			path = ../third_party/MusicKit/MusicKit/Frameworks/SndKit/Snd.m;
+			refType = 2;
+		};
+		F57DC01830BDC66101F109B3 = {
+			isa = PBXFileReference;
+			name = SndAudioBuffer.h;
+			path = ../third_party/MusicKit/MusicKit/Frameworks/SndKit/SndAudioBuffer.h;
+			refType = 2;
+		};
+		F57DC01930BDC66101F109B3 = {
+			isa = PBXFileReference;
+			name = SndAudioBuffer.m;
+			path = ../third_party/MusicKit/MusicKit/Frameworks/SndKit/SndAudioBuffer.m;
+			refType = 2;
+		};
+		F57DC01A30BDC66101F109B3 = {
+			isa = PBXFileReference;
+			name = SndAudioBufferQueue.h;
+			path = ../third_party/MusicKit/MusicKit/Frameworks/SndKit/SndAudioBufferQueue.h;
+			refType = 2;
+		};
+		F57DC01B30BDC66101F109B3 = {
+			isa = PBXFileReference;
+			name = SndAudioBufferQueue.m;
+			path = ../third_party/MusicKit/MusicKit/Frameworks/SndKit/SndAudioBufferQueue.m;
+			refType = 2;
+		};
+		F57DC01C30BDC66101F109B3 = {
+			isa = PBXFileReference;
+			name = SndAudioFader.h;
+			path = ../third_party/MusicKit/MusicKit/Frameworks/SndKit/SndAudioFader.h;
+			refType = 2;
+		};
+		F57DC01D30BDC66101F109B3 = {
+			isa = PBXFileReference;
+			name = SndAudioFader.m;
+			path = ../third_party/MusicKit/MusicKit/Frameworks/SndKit/SndAudioFader.m;
+			refType = 2;
+		};
+		F57DC01E30BDC66101F109B3 = {
+			isa = PBXFileReference;
+			name = SndAudioProcessor.h;
+			path = ../third_party/MusicKit/MusicKit/Frameworks/SndKit/SndAudioProcessor.h;
+			refType = 2;
+		};
+		F57DC01F30BDC66101F109B3 = {
+			isa = PBXFileReference;
+			name = SndAudioProcessor.m;
+			path = ../third_party/MusicKit/MusicKit/Frameworks/SndKit/SndAudioProcessor.m;
+			refType = 2;
+		};
+		F57DC02030BDC66101F109B3 = {
+			isa = PBXFileReference;
+			name = SndAudioProcessorChain.h;
+			path = ../third_party/MusicKit/MusicKit/Frameworks/SndKit/SndAudioProcessorChain.h;
+			refType = 2;
+		};
+		F57DC02130BDC66101F109B3 = {
+			isa = PBXFileReference;
+			name = SndAudioProcessorChain.m;
+			path = ../third_party/MusicKit/MusicKit/Frameworks/SndKit/SndAudioProcessorChain.m;
+			refType = 2;
+		};
+		F57DC02230BDC66101F109B3 = {
+			isa = PBXFileReference;
+			name = SndAudioProcessorDelay.h;
+			path = ../third_party/MusicKit/MusicKit/Frameworks/SndKit/SndAudioProcessorDelay.h;
+			refType = 2;
+		};
+		F57DC02330BDC66101F109B3 = {
+			isa = PBXFileReference;
+			name = SndAudioProcessorDelay.m;
+			path = ../third_party/MusicKit/MusicKit/Frameworks/SndKit/SndAudioProcessorDelay.m;
+			refType = 2;
+		};
+		F57DC02430BDC66101F109B3 = {
+			isa = PBXFileReference;
+			name = SndAudioProcessorDistortion.h;
+			path = ../third_party/MusicKit/MusicKit/Frameworks/SndKit/SndAudioProcessorDistortion.h;
+			refType = 2;
+		};
+		F57DC02530BDC66101F109B3 = {
+			isa = PBXFileReference;
+			name = SndAudioProcessorDistortion.m;
+			path = ../third_party/MusicKit/MusicKit/Frameworks/SndKit/SndAudioProcessorDistortion.m;
+			refType = 2;
+		};
+		F57DC02630BDC66101F109B3 = {
+			isa = PBXFileReference;
+			name = SndAudioProcessorFlanger.h;
+			path = ../third_party/MusicKit/MusicKit/Frameworks/SndKit/SndAudioProcessorFlanger.h;
+			refType = 2;
+		};
+		F57DC02730BDC66101F109B3 = {
+			isa = PBXFileReference;
+			name = SndAudioProcessorFlanger.m;
+			path = ../third_party/MusicKit/MusicKit/Frameworks/SndKit/SndAudioProcessorFlanger.m;
+			refType = 2;
+		};
+		F57DC02830BDC66101F109B3 = {
+			isa = PBXFileReference;
+			name = SndAudioProcessorInspector.h;
+			path = ../third_party/MusicKit/MusicKit/Frameworks/SndKit/SndAudioProcessorInspector.h;
+			refType = 2;
+		};
+		F57DC02930BDC66101F109B3 = {
+			isa = PBXFileReference;
+			name = SndAudioProcessorInspector.m;
+			path = ../third_party/MusicKit/MusicKit/Frameworks/SndKit/SndAudioProcessorInspector.m;
+			refType = 2;
+		};
+		F57DC02A30BDC66101F109B3 = {
+			isa = PBXFileReference;
+			name = SndAudioProcessorMP3Encoder.h;
+			path = ../third_party/MusicKit/MusicKit/Frameworks/SndKit/SndAudioProcessorMP3Encoder.h;
+			refType = 2;
+		};
+		F57DC02B30BDC66101F109B3 = {
+			isa = PBXFileReference;
+			name = SndAudioProcessorMP3Encoder.m;
+			path = ../third_party/MusicKit/MusicKit/Frameworks/SndKit/SndAudioProcessorMP3Encoder.m;
+			refType = 2;
+		};
+		F57DC02C30BDC66101F109B3 = {
+			isa = PBXFileReference;
+			name = SndAudioProcessorNoiseGate.h;
+			path = ../third_party/MusicKit/MusicKit/Frameworks/SndKit/SndAudioProcessorNoiseGate.h;
+			refType = 2;
+		};
+		F57DC02D30BDC66101F109B3 = {
+			isa = PBXFileReference;
+			name = SndAudioProcessorNoiseGate.m;
+			path = ../third_party/MusicKit/MusicKit/Frameworks/SndKit/SndAudioProcessorNoiseGate.m;
+			refType = 2;
+		};
+		F57DC02E30BDC66101F109B3 = {
+			isa = PBXFileReference;
+			name = SndAudioProcessorRecorder.h;
+			path = ../third_party/MusicKit/MusicKit/Frameworks/SndKit/SndAudioProcessorRecorder.h;
+			refType = 2;
+		};
+		F57DC02F30BDC66101F109B3 = {
+			isa = PBXFileReference;
+			name = SndAudioProcessorRecorder.m;
+			path = ../third_party/MusicKit/MusicKit/Frameworks/SndKit/SndAudioProcessorRecorder.m;
+			refType = 2;
+		};
+		F57DC03030BDC66101F109B3 = {
+			isa = PBXFileReference;
+			name = SndAudioProcessorReverb.h;
+			path = ../third_party/MusicKit/MusicKit/Frameworks/SndKit/SndAudioProcessorReverb.h;
+			refType = 2;
+		};
+		F57DC03130BDC66101F109B3 = {
+			isa = PBXFileReference;
+			name = SndAudioProcessorReverb.m;
+			path = ../third_party/MusicKit/MusicKit/Frameworks/SndKit/SndAudioProcessorReverb.m;
+			refType = 2;
+		};
+		F57DC03230BDC66101F109B3 = {
+			isa = PBXFileReference;
+			name = SndAudioProcessorToneGenerator.h;
+			path = ../third_party/MusicKit/MusicKit/Frameworks/SndKit/SndAudioProcessorToneGenerator.h;
+			refType = 2;
+		};
+		F57DC03330BDC66101F109B3 = {
+			isa = PBXFileReference;
+			name = SndAudioProcessorToneGenerator.m;
+			path = ../third_party/MusicKit/MusicKit/Frameworks/SndKit/SndAudioProcessorToneGenerator.m;
+			refType = 2;
+		};
+		F57DC03430BDC66101F109B3 = {
+			isa = PBXFileReference;
+			name = SndBreakpoint.h;
+			path = ../third_party/MusicKit/MusicKit/Frameworks/SndKit/SndBreakpoint.h;
+			refType = 2;
+		};
+		F57DC03530BDC66101F109B3 = {
+			isa = PBXFileReference;
+			name = SndBreakpoint.m;
+			path = ../third_party/MusicKit/MusicKit/Frameworks/SndKit/SndBreakpoint.m;
+			refType = 2;
+		};
+		F57DC03630BDC66101F109B3 = {
+			isa = PBXFileReference;
+			name = SndConditionLock.h;
+			path = ../third_party/MusicKit/MusicKit/Frameworks/SndKit/SndConditionLock.h;
+			refType = 2;
+		};
+		F57DC03730BDC66101F109B3 = {
+			isa = PBXFileReference;
+			name = SndConditionLock.m;
+			path = ../third_party/MusicKit/MusicKit/Frameworks/SndKit/SndConditionLock.m;
+			refType = 2;
+		};
+		F57DC03830BDC66101F109B3 = {
+			isa = PBXFileReference;
+			name = SndConvert.m;
+			path = ../third_party/MusicKit/MusicKit/Frameworks/SndKit/SndConvert.m;
+			refType = 2;
+		};
+		F57DC03930BDC66101F109B3 = {
+			isa = PBXFileReference;
+			name = SndDisplayData.h;
+			path = ../third_party/MusicKit/MusicKit/Frameworks/SndKit/SndDisplayData.h;
+			refType = 2;
+		};
+		F57DC03A30BDC66101F109B3 = {
+			isa = PBXFileReference;
+			name = SndDisplayData.m;
+			path = ../third_party/MusicKit/MusicKit/Frameworks/SndKit/SndDisplayData.m;
+			refType = 2;
+		};
+		F57DC03B30BDC66101F109B3 = {
+			isa = PBXFileReference;
+			name = SndDisplayDataList.h;
+			path = ../third_party/MusicKit/MusicKit/Frameworks/SndKit/SndDisplayDataList.h;
+			refType = 2;
+		};
+		F57DC03C30BDC66101F109B3 = {
+			isa = PBXFileReference;
+			name = SndDisplayDataList.m;
+			path = ../third_party/MusicKit/MusicKit/Frameworks/SndKit/SndDisplayDataList.m;
+			refType = 2;
+		};
+		F57DC03D30BDC66101F109B3 = {
+			isa = PBXFileReference;
+			name = SndEditing.m;
+			path = ../third_party/MusicKit/MusicKit/Frameworks/SndKit/SndEditing.m;
+			refType = 2;
+		};
+		F57DC03E30BDC66101F109B3 = {
+			isa = PBXFileReference;
+			name = SndEndianFunctions.c;
+			path = ../third_party/MusicKit/MusicKit/Frameworks/SndKit/SndEndianFunctions.c;
+			refType = 2;
+		};
+		F57DC03F30BDC66101F109B3 = {
+			isa = PBXFileReference;
+			name = SndEndianFunctions.h;
+			path = ../third_party/MusicKit/MusicKit/Frameworks/SndKit/SndEndianFunctions.h;
+			refType = 2;
+		};
+		F57DC04030BDC66101F109B3 = {
+			isa = PBXFileReference;
+			name = SndEnvelope.h;
+			path = ../third_party/MusicKit/MusicKit/Frameworks/SndKit/SndEnvelope.h;
+			refType = 2;
+		};
+		F57DC04130BDC66101F109B3 = {
+			isa = PBXFileReference;
+			name = SndEnvelope.m;
+			path = ../third_party/MusicKit/MusicKit/Frameworks/SndKit/SndEnvelope.m;
+			refType = 2;
+		};
+		F57DC04230BDC66101F109B3 = {
+			isa = PBXFileReference;
+			name = SndError.h;
+			path = ../third_party/MusicKit/MusicKit/Frameworks/SndKit/SndError.h;
+			refType = 2;
+		};
+		F57DC04330BDC66101F109B3 = {
+			isa = PBXFileReference;
+			name = SndError.m;
+			path = ../third_party/MusicKit/MusicKit/Frameworks/SndKit/SndError.m;
+			refType = 2;
+		};
+		F57DC04430BDC66101F109B3 = {
+			isa = PBXFileReference;
+			name = SndFileIO.m;
+			path = ../third_party/MusicKit/MusicKit/Frameworks/SndKit/SndFileIO.m;
+			refType = 2;
+		};
+		F57DC04530BDC66101F109B3 = {
+			isa = PBXFileReference;
+			name = Sndfilterkit.h;
+			path = ../third_party/MusicKit/MusicKit/Frameworks/SndKit/Sndfilterkit.h;
+			refType = 2;
+		};
+		F57DC04630BDC66101F109B3 = {
+			isa = PBXFileReference;
+			name = Sndfilterkit.m;
+			path = ../third_party/MusicKit/MusicKit/Frameworks/SndKit/Sndfilterkit.m;
+			refType = 2;
+		};
+		F57DC04730BDC66101F109B3 = {
+			isa = PBXFileReference;
+			name = SndFormat.h;
+			path = ../third_party/MusicKit/MusicKit/Frameworks/SndKit/SndFormat.h;
+			refType = 2;
+		};
+		F57DC04830BDC66101F109B3 = {
+			isa = PBXFileReference;
+			name = SndFunctions.h;
+			path = ../third_party/MusicKit/MusicKit/Frameworks/SndKit/SndFunctions.h;
+			refType = 2;
+		};
+		F57DC04930BDC66101F109B3 = {
+			isa = PBXFileReference;
+			name = SndFunctions.m;
+			path = ../third_party/MusicKit/MusicKit/Frameworks/SndKit/SndFunctions.m;
+			refType = 2;
+		};
+		F57DC04A30BDC66101F109B3 = {
+			isa = PBXFileReference;
+			name = SndKit.h;
+			path = ../third_party/MusicKit/MusicKit/Frameworks/SndKit/SndKit.h;
+			refType = 2;
+		};
+		F57DC04B30BDC66101F109B3 = {
+			isa = PBXFileReference;
+			name = Sndlargefilter.h;
+			path = ../third_party/MusicKit/MusicKit/Frameworks/SndKit/Sndlargefilter.h;
+			refType = 2;
+		};
+		F57DC04C30BDC66101F109B3 = {
+			isa = PBXFileReference;
+			name = SndMeter.h;
+			path = ../third_party/MusicKit/MusicKit/Frameworks/SndKit/SndMeter.h;
+			refType = 2;
+		};
+		F57DC04D30BDC66101F109B3 = {
+			isa = PBXFileReference;
+			name = SndMeter.m;
+			path = ../third_party/MusicKit/MusicKit/Frameworks/SndKit/SndMeter.m;
+			refType = 2;
+		};
+		F57DC04E30BDC66101F109B3 = {
+			isa = PBXFileReference;
+			name = SndMP3.h;
+			path = ../third_party/MusicKit/MusicKit/Frameworks/SndKit/SndMP3.h;
+			refType = 2;
+		};
+		F57DC04F30BDC66101F109B3 = {
+			isa = PBXFileReference;
+			name = SndMP3.m;
+			path = ../third_party/MusicKit/MusicKit/Frameworks/SndKit/SndMP3.m;
+			refType = 2;
+		};
+		F57DC05030BDC66101F109B3 = {
+			isa = PBXFileReference;
+			name = SndMuLaw.h;
+			path = ../third_party/MusicKit/MusicKit/Frameworks/SndKit/SndMuLaw.h;
+			refType = 2;
+		};
+		F57DC05130BDC66101F109B3 = {
+			isa = PBXFileReference;
+			name = SndMuLaw.m;
+			path = ../third_party/MusicKit/MusicKit/Frameworks/SndKit/SndMuLaw.m;
+			refType = 2;
+		};
+		F57DC05230BDC66101F109B3 = {
+			isa = PBXFileReference;
+			name = SndOnDisk.h;
+			path = ../third_party/MusicKit/MusicKit/Frameworks/SndKit/SndOnDisk.h;
+			refType = 2;
+		};
+		F57DC05330BDC66101F109B3 = {
+			isa = PBXFileReference;
+			name = SndOnDisk.m;
+			path = ../third_party/MusicKit/MusicKit/Frameworks/SndKit/SndOnDisk.m;
+			refType = 2;
+		};
+		F57DC05430BDC66101F109B3 = {
+			isa = PBXFileReference;
+			name = SndPasteboard.h;
+			path = ../third_party/MusicKit/MusicKit/Frameworks/SndKit/SndPasteboard.h;
+			refType = 2;
+		};
+		F57DC05530BDC66101F109B3 = {
+			isa = PBXFileReference;
+			name = SndPasteboard.m;
+			path = ../third_party/MusicKit/MusicKit/Frameworks/SndKit/SndPasteboard.m;
+			refType = 2;
+		};
+		F57DC05630BDC66101F109B3 = {
+			isa = PBXFileReference;
+			name = SndPerformance.h;
+			path = ../third_party/MusicKit/MusicKit/Frameworks/SndKit/SndPerformance.h;
+			refType = 2;
+		};
+		F57DC05730BDC66101F109B3 = {
+			isa = PBXFileReference;
+			name = SndPerformance.m;
+			path = ../third_party/MusicKit/MusicKit/Frameworks/SndKit/SndPerformance.m;
+			refType = 2;
+		};
+		F57DC05830BDC66101F109B3 = {
+			isa = PBXFileReference;
+			name = SndPlayer.h;
+			path = ../third_party/MusicKit/MusicKit/Frameworks/SndKit/SndPlayer.h;
+			refType = 2;
+		};
+		F57DC05930BDC66101F109B3 = {
+			isa = PBXFileReference;
+			name = SndPlayer.m;
+			path = ../third_party/MusicKit/MusicKit/Frameworks/SndKit/SndPlayer.m;
+			refType = 2;
+		};
+		F57DC05A30BDC66101F109B3 = {
+			isa = PBXFileReference;
+			name = SndPlaying.m;
+			path = ../third_party/MusicKit/MusicKit/Frameworks/SndKit/SndPlaying.m;
+			refType = 2;
+		};
+		F57DC05B30BDC66101F109B3 = {
+			isa = PBXFileReference;
+			name = SndResample.h;
+			path = ../third_party/MusicKit/MusicKit/Frameworks/SndKit/SndResample.h;
+			refType = 2;
+		};
+		F57DC05C30BDC66101F109B3 = {
+			isa = PBXFileReference;
+			name = SndResample.m;
+			path = ../third_party/MusicKit/MusicKit/Frameworks/SndKit/SndResample.m;
+			refType = 2;
+		};
+		F57DC05D30BDC66101F109B3 = {
+			isa = PBXFileReference;
+			name = SndReverbAllpassFilter.h;
+			path = ../third_party/MusicKit/MusicKit/Frameworks/SndKit/SndReverbAllpassFilter.h;
+			refType = 2;
+		};
+		F57DC05E30BDC66101F109B3 = {
+			isa = PBXFileReference;
+			name = SndReverbAllpassFilter.m;
+			path = ../third_party/MusicKit/MusicKit/Frameworks/SndKit/SndReverbAllpassFilter.m;
+			refType = 2;
+		};
+		F57DC05F30BDC66101F109B3 = {
+			isa = PBXFileReference;
+			name = SndReverbCombFilter.h;
+			path = ../third_party/MusicKit/MusicKit/Frameworks/SndKit/SndReverbCombFilter.h;
+			refType = 2;
+		};
+		F57DC06030BDC66101F109B3 = {
+			isa = PBXFileReference;
+			name = SndReverbCombFilter.m;
+			path = ../third_party/MusicKit/MusicKit/Frameworks/SndKit/SndReverbCombFilter.m;
+			refType = 2;
+		};
+		F57DC06130BDC66101F109B3 = {
+			isa = PBXFileReference;
+			name = Sndsmallfilter.h;
+			path = ../third_party/MusicKit/MusicKit/Frameworks/SndKit/Sndsmallfilter.h;
+			refType = 2;
+		};
+		F57DC06230BDC66101F109B3 = {
+			isa = PBXFileReference;
+			name = SndStreamArchitectureView.h;
+			path = ../third_party/MusicKit/MusicKit/Frameworks/SndKit/SndStreamArchitectureView.h;
+			refType = 2;
+		};
+		F57DC06330BDC66101F109B3 = {
+			isa = PBXFileReference;
+			name = SndStreamArchitectureView.m;
+			path = ../third_party/MusicKit/MusicKit/Frameworks/SndKit/SndStreamArchitectureView.m;
+			refType = 2;
+		};
+		F57DC06430BDC66101F109B3 = {
+			isa = PBXFileReference;
+			name = SndStreamClient.h;
+			path = ../third_party/MusicKit/MusicKit/Frameworks/SndKit/SndStreamClient.h;
+			refType = 2;
+		};
+		F57DC06530BDC66101F109B3 = {
+			isa = PBXFileReference;
+			name = SndStreamClient.m;
+			path = ../third_party/MusicKit/MusicKit/Frameworks/SndKit/SndStreamClient.m;
+			refType = 2;
+		};
+		F57DC06630BDC66101F109B3 = {
+			isa = PBXFileReference;
+			name = SndStreamInput.h;
+			path = ../third_party/MusicKit/MusicKit/Frameworks/SndKit/SndStreamInput.h;
+			refType = 2;
+		};
+		F57DC06730BDC66101F109B3 = {
+			isa = PBXFileReference;
+			name = SndStreamInput.m;
+			path = ../third_party/MusicKit/MusicKit/Frameworks/SndKit/SndStreamInput.m;
+			refType = 2;
+		};
+		F57DC06830BDC66101F109B3 = {
+			isa = PBXFileReference;
+			name = SndStreamManager.h;
+			path = ../third_party/MusicKit/MusicKit/Frameworks/SndKit/SndStreamManager.h;
+			refType = 2;
+		};
+		F57DC06930BDC66101F109B3 = {
+			isa = PBXFileReference;
+			name = SndStreamManager.m;
+			path = ../third_party/MusicKit/MusicKit/Frameworks/SndKit/SndStreamManager.m;
+			refType = 2;
+		};
+		F57DC06A30BDC66101F109B3 = {
+			isa = PBXFileReference;
+			name = SndStreamMixer.h;
+			path = ../third_party/MusicKit/MusicKit/Frameworks/SndKit/SndStreamMixer.h;
+			refType = 2;
+		};
+		F57DC06B30BDC66101F109B3 = {
+			isa = PBXFileReference;
+			name = SndStreamMixer.m;
+			path = ../third_party/MusicKit/MusicKit/Frameworks/SndKit/SndStreamMixer.m;
+			refType = 2;
+		};
+		F57DC06C30BDC66101F109B3 = {
+			isa = PBXFileReference;
+			name = SndStreamRecorder.h;
+			path = ../third_party/MusicKit/MusicKit/Frameworks/SndKit/SndStreamRecorder.h;
+			refType = 2;
+		};
+		F57DC06D30BDC66101F109B3 = {
+			isa = PBXFileReference;
+			name = SndStreamRecorder.m;
+			path = ../third_party/MusicKit/MusicKit/Frameworks/SndKit/SndStreamRecorder.m;
+			refType = 2;
+		};
+		F57DC06E30BDC66101F109B3 = {
+			isa = PBXFileReference;
+			name = SndStretchableScroller.h;
+			path = ../third_party/MusicKit/MusicKit/Frameworks/SndKit/SndStretchableScroller.h;
+			refType = 2;
+		};
+		F57DC06F30BDC66101F109B3 = {
+			isa = PBXFileReference;
+			name = SndStretchableScroller.m;
+			path = ../third_party/MusicKit/MusicKit/Frameworks/SndKit/SndStretchableScroller.m;
+			refType = 2;
+		};
+		F57DC07030BDC66101F109B3 = {
+			isa = PBXFileReference;
+			name = SndTable.h;
+			path = ../third_party/MusicKit/MusicKit/Frameworks/SndKit/SndTable.h;
+			refType = 2;
+		};
+		F57DC07130BDC66101F109B3 = {
+			isa = PBXFileReference;
+			name = SndTable.m;
+			path = ../third_party/MusicKit/MusicKit/Frameworks/SndKit/SndTable.m;
+			refType = 2;
+		};
+		F57DC07230BDC66101F109B3 = {
+			isa = PBXFileReference;
+			name = SndView.h;
+			path = ../third_party/MusicKit/MusicKit/Frameworks/SndKit/SndView.h;
+			refType = 2;
+		};
+		F57DC07330BDC66101F109B3 = {
+			isa = PBXFileReference;
+			name = SndView.m;
+			path = ../third_party/MusicKit/MusicKit/Frameworks/SndKit/SndView.m;
+			refType = 2;
+		};
+		F57DC07430BDC66101F109B3 = {
+			isa = PBXFileReference;
+			name = tuning.h;
+			path = ../third_party/MusicKit/MusicKit/Frameworks/SndKit/tuning.h;
+			refType = 2;
+		};
+		F57DC07530BDC66101F109B3 = {
+			isa = PBXFileReference;
+			name = vDSP.c;
+			path = ../third_party/MusicKit/MusicKit/Frameworks/SndKit/vDSP.c;
+			refType = 2;
+		};
+		F57DC07630BDC66101F109B3 = {
+			isa = PBXFileReference;
+			name = vDSP.h;
+			path = ../third_party/MusicKit/MusicKit/Frameworks/SndKit/vDSP.h;
+			refType = 2;
+		};
+		F57DC07730BDC66101F109B3 = {
+			fileRef = F57DC01530BDC66101F109B3;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F57DC07830BDC66101F109B3 = {
+			fileRef = F57DC01630BDC66101F109B3;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F57DC07930BDC66101F109B3 = {
+			fileRef = F57DC01730BDC66101F109B3;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F57DC07A30BDC66101F109B3 = {
+			fileRef = F57DC01830BDC66101F109B3;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F57DC07B30BDC66101F109B3 = {
+			fileRef = F57DC01930BDC66101F109B3;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F57DC07C30BDC66101F109B3 = {
+			fileRef = F57DC01A30BDC66101F109B3;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F57DC07D30BDC66101F109B3 = {
+			fileRef = F57DC01B30BDC66101F109B3;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F57DC07E30BDC66101F109B3 = {
+			fileRef = F57DC01C30BDC66101F109B3;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F57DC07F30BDC66101F109B3 = {
+			fileRef = F57DC01D30BDC66101F109B3;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F57DC08030BDC66101F109B3 = {
+			fileRef = F57DC01E30BDC66101F109B3;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F57DC08130BDC66101F109B3 = {
+			fileRef = F57DC01F30BDC66101F109B3;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F57DC08230BDC66101F109B3 = {
+			fileRef = F57DC02030BDC66101F109B3;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F57DC08330BDC66101F109B3 = {
+			fileRef = F57DC02130BDC66101F109B3;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F57DC08430BDC66101F109B3 = {
+			fileRef = F57DC02230BDC66101F109B3;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F57DC08530BDC66101F109B3 = {
+			fileRef = F57DC02330BDC66101F109B3;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F57DC08630BDC66101F109B3 = {
+			fileRef = F57DC02430BDC66101F109B3;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F57DC08730BDC66101F109B3 = {
+			fileRef = F57DC02530BDC66101F109B3;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F57DC08830BDC66101F109B3 = {
+			fileRef = F57DC02630BDC66101F109B3;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F57DC08930BDC66101F109B3 = {
+			fileRef = F57DC02730BDC66101F109B3;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F57DC08A30BDC66101F109B3 = {
+			fileRef = F57DC02830BDC66101F109B3;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F57DC08B30BDC66101F109B3 = {
+			fileRef = F57DC02930BDC66101F109B3;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F57DC08C30BDC66101F109B3 = {
+			fileRef = F57DC02A30BDC66101F109B3;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F57DC08D30BDC66101F109B3 = {
+			fileRef = F57DC02B30BDC66101F109B3;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F57DC08E30BDC66101F109B3 = {
+			fileRef = F57DC02C30BDC66101F109B3;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F57DC08F30BDC66101F109B3 = {
+			fileRef = F57DC02D30BDC66101F109B3;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F57DC09030BDC66101F109B3 = {
+			fileRef = F57DC02E30BDC66101F109B3;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F57DC09130BDC66101F109B3 = {
+			fileRef = F57DC02F30BDC66101F109B3;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F57DC09230BDC66101F109B3 = {
+			fileRef = F57DC03030BDC66101F109B3;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F57DC09330BDC66101F109B3 = {
+			fileRef = F57DC03130BDC66101F109B3;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F57DC09430BDC66101F109B3 = {
+			fileRef = F57DC03230BDC66101F109B3;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F57DC09530BDC66101F109B3 = {
+			fileRef = F57DC03330BDC66101F109B3;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F57DC09630BDC66101F109B3 = {
+			fileRef = F57DC03430BDC66101F109B3;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F57DC09730BDC66101F109B3 = {
+			fileRef = F57DC03530BDC66101F109B3;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F57DC09830BDC66101F109B3 = {
+			fileRef = F57DC03630BDC66101F109B3;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F57DC09930BDC66101F109B3 = {
+			fileRef = F57DC03730BDC66101F109B3;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F57DC09A30BDC66101F109B3 = {
+			fileRef = F57DC03830BDC66101F109B3;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F57DC09B30BDC66101F109B3 = {
+			fileRef = F57DC03930BDC66101F109B3;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F57DC09C30BDC66101F109B3 = {
+			fileRef = F57DC03A30BDC66101F109B3;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F57DC09D30BDC66101F109B3 = {
+			fileRef = F57DC03B30BDC66101F109B3;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F57DC09E30BDC66101F109B3 = {
+			fileRef = F57DC03C30BDC66101F109B3;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F57DC09F30BDC66101F109B3 = {
+			fileRef = F57DC03D30BDC66101F109B3;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F57DC0A030BDC66101F109B3 = {
+			fileRef = F57DC03E30BDC66101F109B3;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F57DC0A130BDC66101F109B3 = {
+			fileRef = F57DC03F30BDC66101F109B3;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F57DC0A230BDC66101F109B3 = {
+			fileRef = F57DC04030BDC66101F109B3;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F57DC0A330BDC66101F109B3 = {
+			fileRef = F57DC04130BDC66101F109B3;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F57DC0A430BDC66101F109B3 = {
+			fileRef = F57DC04230BDC66101F109B3;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F57DC0A530BDC66101F109B3 = {
+			fileRef = F57DC04330BDC66101F109B3;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F57DC0A630BDC66101F109B3 = {
+			fileRef = F57DC04430BDC66101F109B3;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F57DC0A730BDC66101F109B3 = {
+			fileRef = F57DC04530BDC66101F109B3;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F57DC0A830BDC66101F109B3 = {
+			fileRef = F57DC04630BDC66101F109B3;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F57DC0A930BDC66101F109B3 = {
+			fileRef = F57DC04730BDC66101F109B3;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F57DC0AA30BDC66101F109B3 = {
+			fileRef = F57DC04830BDC66101F109B3;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F57DC0AB30BDC66101F109B3 = {
+			fileRef = F57DC04930BDC66101F109B3;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F57DC0AC30BDC66101F109B3 = {
+			fileRef = F57DC04A30BDC66101F109B3;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F57DC0AD30BDC66101F109B3 = {
+			fileRef = F57DC04B30BDC66101F109B3;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F57DC0AE30BDC66101F109B3 = {
+			fileRef = F57DC04C30BDC66101F109B3;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F57DC0AF30BDC66101F109B3 = {
+			fileRef = F57DC04D30BDC66101F109B3;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F57DC0B030BDC66101F109B3 = {
+			fileRef = F57DC04E30BDC66101F109B3;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F57DC0B130BDC66101F109B3 = {
+			fileRef = F57DC04F30BDC66101F109B3;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F57DC0B230BDC66101F109B3 = {
+			fileRef = F57DC05030BDC66101F109B3;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F57DC0B330BDC66101F109B3 = {
+			fileRef = F57DC05130BDC66101F109B3;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F57DC0B430BDC66101F109B3 = {
+			fileRef = F57DC05230BDC66101F109B3;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F57DC0B530BDC66101F109B3 = {
+			fileRef = F57DC05330BDC66101F109B3;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F57DC0B630BDC66101F109B3 = {
+			fileRef = F57DC05430BDC66101F109B3;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F57DC0B730BDC66101F109B3 = {
+			fileRef = F57DC05530BDC66101F109B3;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F57DC0B830BDC66101F109B3 = {
+			fileRef = F57DC05630BDC66101F109B3;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F57DC0B930BDC66101F109B3 = {
+			fileRef = F57DC05730BDC66101F109B3;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F57DC0BA30BDC66101F109B3 = {
+			fileRef = F57DC05830BDC66101F109B3;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F57DC0BB30BDC66101F109B3 = {
+			fileRef = F57DC05930BDC66101F109B3;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F57DC0BC30BDC66101F109B3 = {
+			fileRef = F57DC05A30BDC66101F109B3;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F57DC0BD30BDC66101F109B3 = {
+			fileRef = F57DC05B30BDC66101F109B3;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F57DC0BE30BDC66101F109B3 = {
+			fileRef = F57DC05C30BDC66101F109B3;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F57DC0BF30BDC66101F109B3 = {
+			fileRef = F57DC05D30BDC66101F109B3;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F57DC0C030BDC66101F109B3 = {
+			fileRef = F57DC05E30BDC66101F109B3;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F57DC0C130BDC66101F109B3 = {
+			fileRef = F57DC05F30BDC66101F109B3;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F57DC0C230BDC66101F109B3 = {
+			fileRef = F57DC06030BDC66101F109B3;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F57DC0C330BDC66101F109B3 = {
+			fileRef = F57DC06130BDC66101F109B3;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F57DC0C430BDC66101F109B3 = {
+			fileRef = F57DC06230BDC66101F109B3;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F57DC0C530BDC66101F109B3 = {
+			fileRef = F57DC06330BDC66101F109B3;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F57DC0C630BDC66101F109B3 = {
+			fileRef = F57DC06430BDC66101F109B3;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F57DC0C730BDC66101F109B3 = {
+			fileRef = F57DC06530BDC66101F109B3;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F57DC0C830BDC66101F109B3 = {
+			fileRef = F57DC06630BDC66101F109B3;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F57DC0C930BDC66101F109B3 = {
+			fileRef = F57DC06730BDC66101F109B3;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F57DC0CA30BDC66101F109B3 = {
+			fileRef = F57DC06830BDC66101F109B3;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F57DC0CB30BDC66101F109B3 = {
+			fileRef = F57DC06930BDC66101F109B3;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F57DC0CC30BDC66101F109B3 = {
+			fileRef = F57DC06A30BDC66101F109B3;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F57DC0CD30BDC66101F109B3 = {
+			fileRef = F57DC06B30BDC66101F109B3;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F57DC0CE30BDC66101F109B3 = {
+			fileRef = F57DC06C30BDC66101F109B3;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F57DC0CF30BDC66101F109B3 = {
+			fileRef = F57DC06D30BDC66101F109B3;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F57DC0D030BDC66101F109B3 = {
+			fileRef = F57DC06E30BDC66101F109B3;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F57DC0D130BDC66101F109B3 = {
+			fileRef = F57DC06F30BDC66101F109B3;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F57DC0D230BDC66101F109B3 = {
+			fileRef = F57DC07030BDC66101F109B3;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F57DC0D330BDC66101F109B3 = {
+			fileRef = F57DC07130BDC66101F109B3;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F57DC0D430BDC66101F109B3 = {
+			fileRef = F57DC07230BDC66101F109B3;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F57DC0D530BDC66101F109B3 = {
+			fileRef = F57DC07330BDC66101F109B3;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F57DC0D630BDC66101F109B3 = {
+			fileRef = F57DC07430BDC66101F109B3;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F57DC0D730BDC66101F109B3 = {
+			fileRef = F57DC07530BDC66101F109B3;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F57DC0D830BDC66101F109B3 = {
+			fileRef = F57DC07630BDC66101F109B3;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F57DC0D930BDC6FD01F109B3 = {
+			children = (
+				F57DC0DA30BDC71201F109B3,
+			);
+			isa = PBXGroup;
+			name = "third party";
+			path = "";
+			refType = 4;
+		};
+		F57DC0DA30BDC71201F109B3 = {
+			children = (
+				F57DC0DB30BDC72301F109B3,
+				F57DC0DC30BDC7C201F109B3,
+				F57DC0DD30BDC82601F109B3,
+				F57DC0E230BDC9AD01F109B3,
+			);
+			isa = PBXGroup;
+			name = SndKit;
+			path = "";
+			refType = 4;
+		};
+		F57DC0DB30BDC72301F109B3 = {
+			children = (
+				F57DC01730BDC66101F109B3,
+				F57DC01930BDC66101F109B3,
+				F57DC01B30BDC66101F109B3,
+				F57DC01D30BDC66101F109B3,
+				F57DC01F30BDC66101F109B3,
+				F57DC02130BDC66101F109B3,
+				F57DC02330BDC66101F109B3,
+				F57DC02530BDC66101F109B3,
+				F57DC02730BDC66101F109B3,
+				F57DC02930BDC66101F109B3,
+				F57DC02B30BDC66101F109B3,
+				F57DC02D30BDC66101F109B3,
+				F57DC02F30BDC66101F109B3,
+				F57DC03130BDC66101F109B3,
+				F57DC03330BDC66101F109B3,
+				F57DC03530BDC66101F109B3,
+				F57DC03730BDC66101F109B3,
+				F57DC03830BDC66101F109B3,
+				F57DC03A30BDC66101F109B3,
+				F57DC03C30BDC66101F109B3,
+				F57DC03D30BDC66101F109B3,
+				F57DC04130BDC66101F109B3,
+				F57DC04330BDC66101F109B3,
+				F57DC04430BDC66101F109B3,
+				F57DC04630BDC66101F109B3,
+				F57DC04930BDC66101F109B3,
+				F57DC04D30BDC66101F109B3,
+				F57DC04F30BDC66101F109B3,
+				F57DC05130BDC66101F109B3,
+				F57DC05330BDC66101F109B3,
+				F57DC05530BDC66101F109B3,
+				F57DC05730BDC66101F109B3,
+				F57DC05930BDC66101F109B3,
+				F57DC05A30BDC66101F109B3,
+				F57DC05C30BDC66101F109B3,
+				F57DC05E30BDC66101F109B3,
+				F57DC06030BDC66101F109B3,
+				F57DC06330BDC66101F109B3,
+				F57DC06530BDC66101F109B3,
+				F57DC06730BDC66101F109B3,
+				F57DC06930BDC66101F109B3,
+				F57DC06B30BDC66101F109B3,
+				F57DC06D30BDC66101F109B3,
+				F57DC06F30BDC66101F109B3,
+				F57DC07130BDC66101F109B3,
+				F57DC07330BDC66101F109B3,
+			);
+			isa = PBXGroup;
+			name = Classes;
+			refType = 4;
+		};
+		F57DC0DC30BDC7C201F109B3 = {
+			children = (
+				F57DC01530BDC66101F109B3,
+				F57DC01630BDC66101F109B3,
+				F57DC01830BDC66101F109B3,
+				F57DC01A30BDC66101F109B3,
+				F57DC01C30BDC66101F109B3,
+				F57DC01E30BDC66101F109B3,
+				F57DC02030BDC66101F109B3,
+				F57DC02230BDC66101F109B3,
+				F57DC02430BDC66101F109B3,
+				F57DC02630BDC66101F109B3,
+				F57DC02830BDC66101F109B3,
+				F57DC02A30BDC66101F109B3,
+				F57DC02C30BDC66101F109B3,
+				F57DC02E30BDC66101F109B3,
+				F57DC03030BDC66101F109B3,
+				F57DC03230BDC66101F109B3,
+				F57DC03430BDC66101F109B3,
+				F57DC03630BDC66101F109B3,
+				F57DC03930BDC66101F109B3,
+				F57DC03B30BDC66101F109B3,
+				F57DC03E30BDC66101F109B3,
+				F57DC03F30BDC66101F109B3,
+				F57DC04030BDC66101F109B3,
+				F57DC04230BDC66101F109B3,
+				F57DC04530BDC66101F109B3,
+				F57DC04730BDC66101F109B3,
+				F57DC04830BDC66101F109B3,
+				F57DC04A30BDC66101F109B3,
+				F57DC04B30BDC66101F109B3,
+				F57DC04C30BDC66101F109B3,
+				F57DC04E30BDC66101F109B3,
+				F57DC05030BDC66101F109B3,
+				F57DC05230BDC66101F109B3,
+				F57DC05430BDC66101F109B3,
+				F57DC05630BDC66101F109B3,
+				F57DC05830BDC66101F109B3,
+				F57DC05B30BDC66101F109B3,
+				F57DC05D30BDC66101F109B3,
+				F57DC05F30BDC66101F109B3,
+				F57DC06130BDC66101F109B3,
+				F57DC06230BDC66101F109B3,
+				F57DC06430BDC66101F109B3,
+				F57DC06630BDC66101F109B3,
+				F57DC06830BDC66101F109B3,
+				F57DC06A30BDC66101F109B3,
+				F57DC06C30BDC66101F109B3,
+				F57DC06E30BDC66101F109B3,
+				F57DC07030BDC66101F109B3,
+				F57DC07230BDC66101F109B3,
+				F57DC07430BDC66101F109B3,
+				F56E307430BDE8D501A8401C,
+			);
+			isa = PBXGroup;
+			name = Headers;
+			path = "";
+			refType = 4;
+		};
+		F57DC0DD30BDC82601F109B3 = {
+			children = (
+				F57DC07530BDC66101F109B3,
+				F57DC07630BDC66101F109B3,
+			);
+			isa = PBXGroup;
+			name = "Other Sources";
+			path = "";
+			refType = 4;
+		};
+		F57DC0DF30BDC99201F109B3 = {
+			children = (
+				F57DC0E030BDC99201F109B3,
+			);
+			isa = PBXVariantGroup;
+			name = SndAudioProcessorInspector.nib;
+			path = "";
+			refType = 2;
+		};
+		F57DC0E030BDC99201F109B3 = {
+			isa = PBXFileReference;
+			name = English;
+			path = ../third_party/MusicKit/MusicKit/Frameworks/SndKit/English.lproj/SndAudioProcessorInspector.nib;
+			refType = 0;
+		};
+		F57DC0E130BDC99201F109B3 = {
+			fileRef = F57DC0DF30BDC99201F109B3;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F57DC0E230BDC9AD01F109B3 = {
+			children = (
+				F57DC0DF30BDC99201F109B3,
+			);
+			isa = PBXGroup;
+			name = Interfaces;
+			path = "";
+			refType = 4;
+		};
+	};
+	rootObject = F57DBF5730BDBECD01F109B3;
+}
