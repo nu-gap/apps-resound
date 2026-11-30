@@ -544,22 +544,131 @@ index 7cba3571..7e57e4a8 100644
 
 ---
 
-## 7. `MusicKit.xcodeproj`: stale VST plugin references (patch 0007)
+## 7. `MusicKit.xcodeproj`: the SndKit target references the deleted VST plugin sources (patch 0007)
 
-**Submitted upstream:** not yet (a build-file cleanup, candidate for the next MusicKit issue; the GNUstep build never reads the project file, so the patch exists solely for the macOS build path, `docs/GNUSTEP_BUILD.md` § macOS).
+**Submitted upstream:** not yet (build-file cleanup; a candidate
+for the next leighsmith/MusicKit issue).  Once filed, record it
+here; once it lands, drop the patch on the submodule bump.  The
+GNUstep build never reads the project file, so the patch exists
+purely for the macOS build path (`docs/GNUSTEP_BUILD.md` § macOS).
 
-The SndKit framework target of `MusicKit/MusicKit.xcodeproj/project.pbxproj`
-references three files under `Frameworks/PlatformDependent/VSTPlugins/`
-(`SndVSTController.m`, `SndVSTProcessor.mm`, `SndVSTProcessor.h`) that do not
-exist in the pinned snapshot — upstream deleted the VST plugin sources (the
-directory is gone from the tree) but the project file still carries their
-`PBXBuildFile` and `PBXFileReference` entries, the "VST Plugins" group block,
-its parent-group reference, and the sources / headers build-phase references.
-The GNUstep build cannot hit this (the GNUmakefiles carry no VST references),
-so it surfaced on the first `xcodebuild` run of the Phase 5 macOS
-verification: three "No such file or directory" compile steps and one header
-copy, all in the VST code Resound does not use.  The patch strips the 24
-lines; `plutil -lint` passes before and after, and no VST reference remains.
+**Suggested issue title:** *SndKit Xcode target fails to build: project file still references the deleted VST plugin sources*
+
+**Symptom.** Building the `SndKit (Framework)` target of
+`MusicKit/MusicKit.xcodeproj` with `xcodebuild` fails on the target's
+three VST plugin steps - three "No such file or directory" failures,
+and nothing else:
+
+```
+CompileC ... SndVSTController.o
+    Frameworks/PlatformDependent/VSTPlugins/SndVSTController.m
+    .../VSTPlugins/SndVSTController.m: No such file or directory
+CompileC ... SndVSTProcessor.o
+    Frameworks/PlatformDependent/VSTPlugins/SndVSTProcessor.mm
+    .../VSTPlugins/SndVSTProcessor.mm: No such file or directory
+CpHeader ... SndKit.framework/.../Headers/SndVSTProcessor.h
+    Frameworks/PlatformDependent/VSTPlugins/SndVSTProcessor.h
+    .../VSTPlugins/SndVSTProcessor.h: No such file or directory
+(3 failures)
+```
+
+(All the other files in the target compile; the failure was found on
+Mac OS X 10.6.8, Xcode 3.2.6, GCC 4.2, the `Deployment`
+configuration, while building SndKit for a downstream audio
+verification run - the Resound project, `nu-gap/apps-resound`,
+vendors MusicKit as a pinned submodule).  The stale entries live in
+the target's build phases, which are shared by all five build
+configurations, so every `xcodebuild` of the SndKit target fails, on
+any macOS, with any Xcode version.
+
+**Explanation.** The `VSTPlugins/` directory is gone from the tree -
+the VST plugin sources were deleted from the repository (and the
+GNUmakefile-based build carries no VST references at all, which is
+why the autotools path never hits this) - but the project file still
+lists the three files: four `PBXBuildFile` entries, four
+`PBXFileReference` entries, the whole "VST Plugins" group block and
+its reference in the parent `AudioProcessors` group, plus the
+corresponding references in the Sources and Headers build phases - 24
+lines in total.
+
+**Proposed fix** - remove the 24 stale lines (the diff below; it
+applies with `patch -p1` from the MusicKit root).  `plutil -lint`
+passes before and after, and no VST reference remains in the project
+file; nothing else in the target or the project references the files,
+so the removal is complete.
+
+```diff
+diff --git a/MusicKit/MusicKit.xcodeproj/project.pbxproj b/MusicKit/MusicKit.xcodeproj/project.pbxproj
+index a6d3e6cf..4ff196eb 100644
+--- a/MusicKit/MusicKit.xcodeproj/project.pbxproj
++++ b/MusicKit/MusicKit.xcodeproj/project.pbxproj
+@@ -213,10 +213,6 @@
+ 		D80151DF0FA64D47002FB882 /* MKUnitGenerators.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = D85F905207DFE7D4009DC57B /* MKUnitGenerators.framework */; };
+ 		D80151E00FA64D47002FB882 /* MusicKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = D825564A05A211B400B0192B /* MusicKit.framework */; };
+ 		D80151E10FA64D47002FB882 /* SndKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = D82AC3B905A0F6DA00780F57 /* SndKit.framework */; };
+-		D80246EE122EB60F00A88264 /* SndVSTController.h in Headers */ = {isa = PBXBuildFile; fileRef = D80246EA122EB60F00A88264 /* SndVSTController.h */; };
+-		D80246EF122EB60F00A88264 /* SndVSTController.m in Sources */ = {isa = PBXBuildFile; fileRef = D80246EB122EB60F00A88264 /* SndVSTController.m */; };
+-		D80246F0122EB60F00A88264 /* SndVSTProcessor.h in Headers */ = {isa = PBXBuildFile; fileRef = D80246EC122EB60F00A88264 /* SndVSTProcessor.h */; settings = {ATTRIBUTES = (Public, ); }; };
+-		D80246F1122EB60F00A88264 /* SndVSTProcessor.mm in Sources */ = {isa = PBXBuildFile; fileRef = D80246ED122EB60F00A88264 /* SndVSTProcessor.mm */; };
+ 		D804E064063DB32C0098E73C /* SndPlaying.m in Sources */ = {isa = PBXBuildFile; fileRef = D804E063063DB32C0098E73C /* SndPlaying.m */; };
+ 		D80DA57D0764C8A20052DFAF /* MKPerformSndMIDI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = D84395E9059FAA450054BEEE /* MKPerformSndMIDI.framework */; };
+ 		D80DA57E0764C8A20052DFAF /* SndKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = D82AC3B905A0F6DA00780F57 /* SndKit.framework */; };
+@@ -1513,10 +1509,6 @@
+ 		D80151CD0FA64B77002FB882 /* playpart.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = playpart.m; path = Examples/playpart/playpart.m; sourceTree = "<group>"; };
+ 		D80151CE0FA64B77002FB882 /* playpart_main.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = playpart_main.m; path = Examples/playpart/playpart_main.m; sourceTree = "<group>"; };
+ 		D80151D50FA64BAD002FB882 /* README.txt */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; name = README.txt; path = Examples/playpart/README.txt; sourceTree = "<group>"; };
+-		D80246EA122EB60F00A88264 /* SndVSTController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = SndVSTController.h; path = Frameworks/PlatformDependent/VSTPlugins/SndVSTController.h; sourceTree = "<group>"; };
+-		D80246EB122EB60F00A88264 /* SndVSTController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = SndVSTController.m; path = Frameworks/PlatformDependent/VSTPlugins/SndVSTController.m; sourceTree = "<group>"; };
+-		D80246EC122EB60F00A88264 /* SndVSTProcessor.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = SndVSTProcessor.h; path = Frameworks/PlatformDependent/VSTPlugins/SndVSTProcessor.h; sourceTree = "<group>"; };
+-		D80246ED122EB60F00A88264 /* SndVSTProcessor.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; name = SndVSTProcessor.mm; path = Frameworks/PlatformDependent/VSTPlugins/SndVSTProcessor.mm; sourceTree = "<group>"; };
+ 		D804E063063DB32C0098E73C /* SndPlaying.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = SndPlaying.m; path = Frameworks/SndKit/SndPlaying.m; sourceTree = "<group>"; };
+ 		D8050BEF0CDFB48B00D73356 /* DevToolsSupport.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = DevToolsSupport.framework; path = Library/PrivateFrameworks/DevToolsSupport.framework; sourceTree = DEVELOPER_DIR; };
+ 		D815897A0F90964D00E38A7D /* david.tiff */ = {isa = PBXFileReference; lastKnownFileType = image.tiff; name = david.tiff; path = Examples/MidiLoop/david.tiff; sourceTree = "<group>"; };
+@@ -2880,17 +2872,6 @@
+ 			name = "Other Sources";
+ 			sourceTree = "<group>";
+ 		};
+-		D80246E7122EB5CC00A88264 /* VST Plugins */ = {
+-			isa = PBXGroup;
+-			children = (
+-				D80246EA122EB60F00A88264 /* SndVSTController.h */,
+-				D80246EB122EB60F00A88264 /* SndVSTController.m */,
+-				D80246EC122EB60F00A88264 /* SndVSTProcessor.h */,
+-				D80246ED122EB60F00A88264 /* SndVSTProcessor.mm */,
+-			);
+-			name = "VST Plugins";
+-			sourceTree = "<group>";
+-		};
+ 		D80D48720B5D6523002E9A64 /* Classes */ = {
+ 			isa = PBXGroup;
+ 			children = (
+@@ -5259,7 +5240,6 @@
+ 				D88FE36A05A0FD100024FD88 /* Classes */,
+ 				D88FE35905A0FCE80024FD88 /* FreeVerb */,
+ 				D8A441EE10777A2C00E12376 /* AudioUnits */,
+-				D80246E7122EB5CC00A88264 /* VST Plugins */,
+ 			);
+ 			name = AudioProcessors;
+ 			sourceTree = "<group>";
+@@ -6054,8 +6034,6 @@
+ 				D81B13010628D9FF009058DB /* SndStretchableScroller.h in Headers */,
+ 				D8227E750F8B343100681ED5 /* SndReverbAllpassFilter.h in Headers */,
+ 				D8227E770F8B343100681ED5 /* SndReverbCombFilter.h in Headers */,
+-				D80246EE122EB60F00A88264 /* SndVSTController.h in Headers */,
+-				D80246F0122EB60F00A88264 /* SndVSTProcessor.h in Headers */,
+ 			);
+ 			runOnlyForDeploymentPostprocessing = 0;
+ 		};
+@@ -7714,8 +7692,6 @@
+ 				D8227E780F8B343100681ED5 /* SndReverbCombFilter.m in Sources */,
+ 				D8A441F610777A7300E12376 /* SndAudioUnitController.m in Sources */,
+ 				D8A441F810777A7300E12376 /* SndAudioUnitProcessor.m in Sources */,
+-				D80246EF122EB60F00A88264 /* SndVSTController.m in Sources */,
+-				D80246F1122EB60F00A88264 /* SndVSTProcessor.mm in Sources */,
+ 				D82D42F213AE616700F6CE50 /* SndStreamInput.m in Sources */,
+ 			);
+ 			runOnlyForDeploymentPostprocessing = 0;
+```
 
 ---
 
