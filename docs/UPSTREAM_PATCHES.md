@@ -546,11 +546,7 @@ index 7cba3571..7e57e4a8 100644
 
 ## 7. `MusicKit.xcodeproj`: the SndKit target references the deleted VST plugin sources (patch 0007)
 
-**Submitted upstream:** not yet (build-file cleanup; a candidate
-for the next leighsmith/MusicKit issue).  Once filed, record it
-here; once it lands, drop the patch on the submodule bump.  The
-GNUstep build never reads the project file, so the patch exists
-purely for the macOS build path (`docs/GNUSTEP_BUILD.md` § macOS).
+**Submitted upstream:** leighsmith/MusicKit issue [#8](https://github.com/leighsmith/MusicKit/issues/8) (2026-11-30).  When it lands, drop `patches/MusicKit-0007-xcodeproj-vst-stale-refs.diff` on the submodule bump.  The GNUstep build never reads the project file, so the patch exists purely for the macOS build path (`docs/GNUSTEP_BUILD.md` § macOS).
 
 **Suggested issue title:** *SndKit Xcode target fails to build: project file still references the deleted VST plugin sources*
 
@@ -754,14 +750,15 @@ retrieveDriverList hang); 0004 and 0005 followed the same day as issue
 [#5](https://github.com/leighsmith/MusicKit/issues/5) (the recorder
 threshold) and issue
 [#6](https://github.com/leighsmith/MusicKit/issues/6) (the resample
-temp-buffer overflow); 0006 is ready for filing as issue
+temp-buffer overflow); 0006 was filed on 2026-11-19 as issue
 [#7](https://github.com/leighsmith/MusicKit/issues/7) (the pasteboard
-decode).  The Resound project (nu-gap/apps-resound, branch
-`gnustep-port`) vendors MusicKit as a pinned submodule and carries the
-fixes in the meantime as `patches/MusicKit-0001-…` through
-`MusicKit-0007-…`; each of the six with an upstream issue is dropped on
-the submodule bump once it lands, the project-file cleanup (0007) rides
-until the next bump.
+decode); 0007 followed on 2026-11-30 as issue
+[#8](https://github.com/leighsmith/MusicKit/issues/8) (the stale VST
+project references).  The Resound project (nu-gap/apps-resound,
+branch `gnustep-port`) vendors MusicKit as a pinned submodule and
+carries the fixes in the meantime as `patches/MusicKit-0001-…` through
+`MusicKit-0007-…`; each is dropped on the submodule bump once its
+issue lands.
 
 ---
 
