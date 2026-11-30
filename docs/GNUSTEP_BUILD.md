@@ -150,6 +150,12 @@ Port patches (see `patches/`):
   locals: on a 64-bit host the original 64-bit `long` swap
   zero-extends, so every pasteboard sound read decodes to nil (or to
   a 0-frame sound). Full diagnosis in `docs/UPSTREAM_PATCHES.md` §6.
+- `MusicKit-0007-xcodeproj-vst-stale-refs.diff` strips the Xcode
+  project file's stale VST plugin references (the `SndVSTController` /
+  `SndVSTProcessor` entries whose files upstream deleted): dead weight
+  only on the macOS build path (`xcodebuild`, below), inert on the
+  GNUstep build, which never reads the project file.  Full diagnosis
+  in `docs/UPSTREAM_PATCHES.md` §7.
 
 The test tools (`test/`, `make -C test` builds `test/obj/`):
 
@@ -192,7 +198,10 @@ The test tools (`test/`, `make -C test` builds `test/obj/`):
   messaging requires), no audio device: with one it verifies the
   real performance (the meter must see the tone), without one it
   runs the no-device contract; CI runs it under `xvfb`, fatal with
-  per-run retry.
+  per-run retry.  On macOS the same tool runs the twin flow (the
+  `#ifdef __APPLE__` branch: the CoreAudio probe, the in-memory
+  tone, the fileless capture through the SndStreamInput tap) - see
+  the macOS section below.
 
 ```sh
 make -C test                                   # builds the six tools
@@ -253,6 +262,103 @@ confirmed by disassembly of the installed framework).
   processor ahead of the fader measures the pre-fader level; the
   global mute zeroes the buffer after the client processing, so
   the meter still sees the tone while the output is silent.
+
+### macOS (Mac OS X 10.6, Xcode 3.2)
+
+The macOS build uses the canonical `MusicKit.xcodeproj` via
+`xcodebuild` (the path the MusicKit `Makefile.in` header designates)
+rather than the GNUstep build system; the verified environment is a
+late-2011 Intel MacBook on Mac OS X 10.6.8 with Xcode 3.2.6.  The
+framework sources build with zero source changes; what the build
+needed:
+
+- **The `Deployment` configuration** (10.6 SDK).  `Legacy
+  Deployment` pins `SDKROOT=$(DEVELOPER_SDK_DIR)/MacOSX10.4u.sdk`,
+  and GCC 4.2 refuses it ("GCC 4.2 is not compatible with the Mac
+  OS X 10.4 SDK"), so 10.6.8 is the effective floor on this
+  toolchain.  The 10.4u-SDK attempt with a clang toolchain is the
+  open follow-up of the plan's MacOS X item.
+- **`SndKitConfig.h` = the template, verbatim** (`cp
+  SndKitConfig.h.in SndKitConfig.h`): all `#undef` (no libsndfile /
+  vorbis / ogg / mp3lame / shout / portaudio; the CoreAudio backend
+  needs none of them).  The template is *self-guarded* (`#ifndef` /
+  `#define` at the top, `#endif` at the bottom): wrapping it in a
+  second guard excludes the whole body (`SNDKIT_API`, `PI`,
+  `INLINE`, … all undefined) - that is how a first attempt failed
+  with 38 parse errors before the `cp` fixed it.
+- **`CONFIGURED_LIBS=` on the build line** (a pbxproj override, not
+  a source change): the SndKit target consumes `$(CONFIGURED_LIBS)`
+  in `OTHER_LDFLAGS`, and every configuration carries `-lmp3lame
+  -lsndfile -lvorbis -logg -lshout`, none of which exist on a bare
+  10.6 without the external audio libraries.
+- **Patch 0007** (the stale VST references, above), applied with
+  `patch -p1` from the MusicKit root.
+- **Build order**: `MKPerformSndMIDI (Framework)` first, then
+  `SndKit (Framework)` - the SndKit link needs the MKPerformSndMIDI
+  product in `build/Deployment`, with no declared build dependency
+  upstream; the "Frameworks Only" aggregate drags in the
+  synthesizer half (MKDSP, MusicKit), so the two targets are built
+  individually.
+
+```sh
+cd third_party/MusicKit/MusicKit
+xcodebuild -project MusicKit.xcodeproj \
+  -target "MKPerformSndMIDI (Framework)" -configuration Deployment build
+xcodebuild -project MusicKit.xcodeproj \
+  -target "SndKit (Framework)" -configuration Deployment build \
+  CONFIGURED_LIBS=
+```
+
+Both products come out **i386-only** (the project's architecture
+list); a client of them must be compiled `-arch i386` and run with
+`DYLD_FRAMEWORK_PATH=…/build/Deployment` (the install names point
+at `/Library/Frameworks/…`, the location an installed copy would
+have).  No external audio library is needed - CoreAudio is a system
+framework on 10.6.
+
+**The tool runs from a plain SSH session.**  The `NSApplication`
+the stream manager's delegate-messaging branch needs (SndStreamManager
+`-init`: `currentRunLoop currentMode != nil || NSApp`) can be
+created without an Aqua session: the WindowServer connection failure
+it logs is harmless for a tool that never opens a window, so the
+verification needs only the SSH access.  In a GUI session the same
+run is audible - the tone plays, the muted run stays silent, the
+faded run plays quieter.
+
+**`resoundaudio` on macOS** is the same tool with the platform half
+swapped (the `#ifdef __APPLE__` branch of `test/resoundaudio.m`):
+the portaudio probe becomes the CoreAudio device queries the backend
+itself runs, the WAV fixture becomes an in-memory tone (a two-second
+440 Hz sine; the all-`#undef` SndKitConfig compiles Snd's sound
+file I/O out - `SndFileIO.m`'s `#warning Disabled sound file I/O`),
+and the capture runs **fileless**: the recorder's file setup needs
+libsndfile (`SndAudioProcessorRecorder setUpRecordFile:withFormat:`
+is `#if HAVE_LIBSNDFILE`-gated), so on this build the recorder joins
+the stream for the `didStartRecording` delivery, and a bare
+`SndStreamInput` client taps the hardware input - the base-class
+synth thread runs the client's `audioProcessorChain` on every buffer
+it produces (`SndStreamClient processingThread`), so the meter in
+that chain measures the live microphone.  The capture window mutes
+the device, because the tap's output is mixed into the stream output
+(the level is measured client-side, ahead of the muted render).
+Two upstream quirks reported, not patched: the recorder's own
+`processReplacingInputBuffer:outputBuffer:` never runs a chain (it
+goes straight to the write queue - a meter on the recorder's chain
+would count 0), and the `didStartReceivingInput:` send is guarded on
+the client's `synthesisTime == 0`, which the late-welcome tap
+misses, so it is reported, not checked.  The app-level consequence
+of the same libsndfile gate: the app's `record:` flow fails at the
+file setup on a macOS all-`#undef` build; the playback path stays
+intact.  The verified run (2026-11-30, 10.6.8): 173 playback
+buffers, meter peak 0.2500, the fader round trip,
+`didStartRecording` on the real microphone, 130 captured buffers at
+a non-zero level, 0 failures.
+
+One portability gotcha of the tool on 10.6: CoreFoundation's
+`AssertMacros.h` (in through Foundation) defines a one-argument
+`check(assertion)` macro that shadows the tool's two-argument result
+helper; the `#undef check` after the includes releases it (a no-op
+on the GNUstep headers, which never define it).
 
 ## Continuous integration (GitHub Actions)
 

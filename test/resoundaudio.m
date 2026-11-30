@@ -12,15 +12,22 @@
  * 1. Creates the NSApplication object (never run): SndStreamManager
  *    enables its delegate messaging only when the main thread's run
  *    loop is in a mode, or an NSApp exists.  The tool spins the run
- *    loop manually, and GNUstep restores currentMode to nil the
- *    moment a mode run ends, so the mode half can never hold here;
- *    the NSApp half is the branch the real app satisfies.  The
- *    creation connects the window server backend, so the tool needs
- *    a display like the app does (CI runs it under xvfb).
- * 2. Probes portaudio (the backend the built MKPerformSndMIDI is
- *    linked against) directly: host APIs, device count, the
- *    default output and input.
- * 3. Loads the tone as an Snd and plays it ([snd play:], the SndKit
+ *    loop manually, and the condition is evaluated when the stream
+ *    manager is created, before the first spin, so the mode half
+ *    can never hold here; the NSApp half is the branch the real
+ *    app satisfies.  The creation connects the window server
+ *    backend: on GNUstep the tool needs a display like the app does
+ *    (CI runs it under xvfb); on macOS the creation succeeds from a
+ *    non-GUI session, where the WindowServer connection failure is
+ *    harmless for a tool that never opens a window.
+ * 2. Probes the device layer the built MKPerformSndMIDI is linked
+ *    against directly - portaudio in the GNUstep build, CoreAudio
+ *    in the macOS build: the device count, the default output and
+ *    input.
+ * 3. Plays the tone as an Snd (the GNUstep build loads the WAV
+ *    fixture; the macOS build has no libsndfile, so its sound file
+ *    I/O is compiled out of Snd and the tone is synthesized in
+ *    memory instead) and plays it ([snd play:], the SndKit
  *    SndPlayer path the app's SndView play: reduces to) with the
  *    app's SoundManager delegate contract (willPlay / didPlay with
  *    the SndPerformance, hadError) and an audio processor chain
@@ -61,10 +68,18 @@
  *    never opens, the didStart does not fire (reported, not
  *    asserted), and the capture reloads as a header with zero
  *    frames.  didFinishRecording is documented by SndKit but
- *    never sent in this snapshot, so it is not checked.
+ *    never sent in this snapshot, so it is not checked.  On macOS
+ *    the file setup needs libsndfile, which the all-#undef
+ *    SndKitConfig leaves out, so step 6 records without a file
+ *    instead: the recorder joins the stream for the didStart
+ *    delivery, and a bare SndStreamInput client taps the hardware
+ *    input - the meter sits in that client's chain, and the stream
+ *    is muted for the window because the tap's output is mixed
+ *    into the output stream - so the captured buffers and the level
+ *    are the checks; the file verdict of the app's record: flow is
+ *    not in play in that build.
  *
- * Needs a display (the NSApplication of step 1, as the app does);
- * no audio device is required - without one it runs the
+ * An audio device is not required - without one it runs the
  * no-device contract.  Exit 0 = every assertion of the applicable
  * branch passed.
  */
@@ -73,12 +88,23 @@
 #import <AppKit/AppKit.h>
 #import <SndKit/SndKit.h>
 #import "Sound-ResoundSound.h"
+#ifdef __APPLE__
+#include <CoreAudio/CoreAudio.h>
+#else
 #include <portaudio.h>
+#endif
 #import <stdlib.h>
 #import <string.h>
 #import <math.h>
 #import <stdio.h>
 #import <unistd.h>
+
+/* The 10.6 CoreFoundation header (AssertMacros.h, in through
+   Foundation) defines a one-argument check(assertion) macro; the
+   result-check helper below takes two arguments, so the name must
+   be released first.  The GNUstep Foundation does not define it,
+   and a #undef of an undefined macro is a no-op. */
+#undef check
 
 static int failures = 0;
 
@@ -103,14 +129,15 @@ static double nowTime (void)
 
 /* The performance delegate: the app's SoundManager contract
    (willPlay / didPlay with the SndPerformance argument, the
-   SndKit form; hadError on failure) plus the SndStreamRecorder
-   pair (didStartRecording, the one-argument form; the zero-
-   argument canary for the upstream guard).  The performance
+   SndKit form; hadError on failure), the SndStreamRecorder pair
+   (didStartRecording, the one-argument form; the zero-argument
+   canary for the upstream guard), and the SndStreamInput
+   didStartReceivingInput of the macOS input tap.  The performance
    messages land on the main thread, delivered through the stream
-   manager's main-thread connection; the recorder messages are
-   sent directly from the stream (synth) thread.  main reads the
-   counts only after the respective run has been allowed to
-   settle, like the meter. */
+   manager's main-thread connection; the recorder and the tap
+   messages are sent directly from the stream (synth) thread.
+   main reads the counts only after the respective run has been
+   allowed to settle, like the meter. */
 @interface AudioDelegate : NSObject
 {
 @public
@@ -119,10 +146,12 @@ static double nowTime (void)
     int errorCount;
     int recordStartCount;
     int recordFinishCount;
+    int inputStartCount;
     double willPlayTime;
     double didPlayTime;
 }
 - (void) didStartRecording;
+- (void) didStartReceivingInput: (id) sender;
 @end
 
 @implementation AudioDelegate
@@ -134,6 +163,7 @@ static double nowTime (void)
 	errorCount = 0;
 	recordStartCount = 0;
 	recordFinishCount = 0;
+	inputStartCount = 0;
 	willPlayTime = 0.0;
 	didPlayTime = 0.0;
     }
@@ -181,6 +211,11 @@ static double nowTime (void)
 - (void) didStartRecording: (id) sender
 {
     recordStartCount++;
+}
+
+- (void) didStartReceivingInput: (id) sender
+{
+    inputStartCount++;
 }
 
 - (void) didFinishRecording: (id) sender
@@ -254,6 +289,94 @@ static double nowTime (void)
 }
 @end
 
+#ifdef __APPLE__
+/* The device probe, through CoreAudio directly (the backend the
+   built MKPerformSndMIDI is linked against on macOS): the same
+   system-object property queries the backend's SNDInit runs. */
+
+/* YES when the system has a default output/input device. */
+static BOOL hasDefaultDevice (BOOL forOutput)
+{
+    AudioObjectPropertyAddress a;
+    AudioDeviceID id = kAudioObjectUnknown;
+    UInt32 size = sizeof (id);
+
+    a.mSelector = forOutput
+	? kAudioHardwarePropertyDefaultOutputDevice
+	: kAudioHardwarePropertyDefaultInputDevice;
+    a.mScope = kAudioObjectPropertyScopeGlobal;
+    a.mElement = kAudioObjectPropertyElementMaster;
+    return AudioObjectGetPropertyData (kAudioObjectSystemObject,
+				       &a, 0, NULL, &size, &id) == noErr
+	&& id != kAudioObjectUnknown;
+}
+
+static void defaultDeviceName (BOOL forOutput, char *buffer, size_t length)
+{
+    AudioObjectPropertyAddress a;
+    AudioDeviceID id = kAudioObjectUnknown;
+    UInt32 size = sizeof (id);
+    CFStringRef name = NULL;
+    UInt32 nameSize = sizeof (name);
+
+    buffer[0] = 0;
+    a.mSelector = forOutput
+	? kAudioHardwarePropertyDefaultOutputDevice
+	: kAudioHardwarePropertyDefaultInputDevice;
+    a.mScope = kAudioObjectPropertyScopeGlobal;
+    a.mElement = kAudioObjectPropertyElementMaster;
+    if (AudioObjectGetPropertyData (kAudioObjectSystemObject, &a,
+				    0, NULL, &size, &id) != noErr
+	|| id == kAudioObjectUnknown)
+	return;
+    /* The 10.6 CoreAudio has no AudioObjectCopyPropertyStringArray;
+       the name is the scalar CFString property kAudioObjectPropertyName. */
+    a.mSelector = kAudioObjectPropertyName;
+    a.mScope = kAudioObjectPropertyScopeGlobal;
+    a.mElement = kAudioObjectPropertyElementMaster;
+    if (AudioObjectGetPropertyData (id, &a, 0, NULL, &nameSize, &name) != noErr
+	|| name == NULL)
+	return;
+    if (!CFStringGetCString (name, buffer, length, kCFStringEncodingUTF8))
+	buffer[0] = 0;
+    CFRelease (name);
+}
+
+static int probeHostApis (void)
+{
+    AudioObjectPropertyAddress a;
+    UInt32 size = 0;
+    int count;
+
+    a.mSelector = kAudioHardwarePropertyDevices;
+    a.mScope = kAudioObjectPropertyScopeGlobal;
+    a.mElement = kAudioObjectPropertyElementMaster;
+    count = (AudioObjectGetPropertyDataSize (kAudioObjectSystemObject,
+					     &a, 0, NULL, &size) == noErr)
+	? (int) (size / sizeof (AudioDeviceID))
+	: 0;
+    printf ("  device list: %d device%s\n", count, count == 1 ? "" : "s");
+    return count;
+}
+
+static void probeDevices (void)
+{
+    char outName [256];
+    char inName [256];
+
+    defaultDeviceName (YES, outName, sizeof (outName));
+    defaultDeviceName (NO, inName, sizeof (inName));
+    if (outName[0] != 0)
+	printf ("  default output: %s", outName);
+    else
+	printf ("  default output: none");
+    if (inName[0] != 0)
+	printf ("; default input: %s", inName);
+    else
+	printf ("; default input: none");
+    printf ("\n");
+}
+#else
 /* The device probe, through portaudio directly (the exact backend
    the built MKPerformSndMIDI is linked against; the tool links it
    itself rather than digging into the framework's C API). */
@@ -291,6 +414,7 @@ static void probeDevices (void)
 	printf ("; default input: %s", Pa_GetDeviceInfo (inDev)->name);
     printf ("\n");
 }
+#endif
 
 /* One bounded playback: primes mute/fader, plays, spins the run
    loop until the delegate says done or the deadline passes.
@@ -359,6 +483,11 @@ int main (int argc, char **argv)
 
     pool = [[NSAutoreleasePool alloc] init];
 
+#ifdef __APPLE__
+    /* The macOS build has no sound file I/O (see step 3); the file
+       argument and the fixture play no part. */
+    tonePath = @"(in-memory tone)";
+#else
     tonePath = (argc > 1)
 	? [NSString stringWithUTF8String: argv[1]]
 	: nil;
@@ -367,6 +496,7 @@ int main (int argc, char **argv)
 	    ? @"test/Tone.wav"
 	    : @"Tone.wav";
     }
+#endif
     printf ("resoundaudio: %s\n", [tonePath UTF8String]);
 
     /* 1. The application object, created but never run - the same
@@ -387,17 +517,66 @@ int main (int argc, char **argv)
     if (probeHostApis () < 0)
 	return 1;
     probeDevices ();
+#ifdef __APPLE__
+    outDev = hasDefaultDevice (YES) ? 0 : -1;
+    inDev = hasDefaultDevice (NO) ? 0 : -1;
+    hasInput = inDev >= 0;
+#else
     outDev = Pa_GetDefaultOutputDevice ();
     inDev = Pa_GetDefaultInputDevice ();
     hasInput = !(inDev == paNoDevice || inDev < 0);
+#endif
 
-    /* 3. The tone, loaded the way resoundio loads its fixtures. */
+    /* 3. The tone. */
+#ifdef __APPLE__
+    {
+	/* The macOS SndKitConfig leaves HAVE_LIBSNDFILE undefined, so
+	   Snd's sound file I/O is compiled out (SndFileIO.m); the
+	   tone is synthesized in memory instead - a two-second 440 Hz
+	   sine at 44.1 kHz stereo, the fixture's shape without the
+	   file. */
+	SndFormat toneFormat;
+	SndAudioBuffer *toneBuffer;
+	float *samples;
+	long f;
+
+	toneFormat.dataFormat = SND_FORMAT_FLOAT;
+	toneFormat.frameCount = 2 * 44100;
+	toneFormat.channelCount = 2;
+	toneFormat.sampleRate = 44100.0;
+	toneBuffer = [SndAudioBuffer audioBufferWithFormat: toneFormat];
+	samples = (float *) malloc (toneFormat.frameCount *
+				    toneFormat.channelCount *
+				    sizeof (float));
+	for (f = 0; f < toneFormat.frameCount; f++) {
+	    float v = 0.25f * (float) sin (2.0 * M_PI * 440.0 *
+					   (double) f / 44100.0);
+	    samples[f * toneFormat.channelCount + 0] = v;
+	    samples[f * toneFormat.channelCount + 1] = v;
+	}
+	/* count is in bytes: the range of the underlying
+	   replaceBytesInRange. */
+	[toneBuffer copyBytes: samples
+			count: (unsigned int) (toneFormat.frameCount *
+					       toneFormat.channelCount *
+					       sizeof (float))
+			format: toneFormat];
+	free (samples);
+	tone = [[Snd alloc] initWithAudioBuffer: toneBuffer];
+    }
+    check (tone != nil, "tone synthesized in memory as an Snd");
+    if (tone == nil) {
+	return 1;
+    }
+#else
+    /* The tone, loaded the way resoundio loads its fixtures. */
     tone = [[Snd alloc] initFromForeignSoundFile: tonePath convert: NO];
     check (tone != nil, "tone loads as an Snd");
     if (tone == nil) {
 	Pa_Terminate ();
 	return 1;
     }
+#endif
     check ([tone lengthInSampleFrames] > 0, "tone has frames");
     duration = [tone duration];
     printf ("  tone: %lu frames, %d ch, %.1f Hz, %.3f s\n",
@@ -412,9 +591,14 @@ int main (int argc, char **argv)
     [tone setAudioProcessorChain: chain];
     del = [[AudioDelegate alloc] init];
 
+#ifdef __APPLE__
+    if (outDev < 0) {
+#else
     if (outDev == paNoDevice || outDev < 0) {
-	/* No output: the CI contract.  The PortAudio stream can never
-	   start (Pa_OpenStream fails with no device), so the SndKit
+#endif
+	/* No output: the CI contract.  The backend stream can never
+	   start (portaudio's Pa_OpenStream fails with no device; the
+	   CoreAudio SNDInit fails the same way), so the SndKit
 	   client is welcomed and seeded with its initial buffers, its
 	   synthesis thread runs them through the chain (the meter
 	   sees the tone) and then blocks, because the dead stream
@@ -479,11 +663,77 @@ int main (int argc, char **argv)
        with zero frames.  The assertions branch on the input device;
        the content verdict is a report in both cases. */
     printf ("== recording ==\n");
-    recPath = [NSString stringWithFormat:
-	       @"resoundaudio-record-%d.wav", (int) getpid ()];
     recorder = [[SndStreamRecorder alloc] init];
     [recorder setDelegate: del];
     [recorder setStartTriggerThreshold: -1.0f];
+#ifdef __APPLE__
+    /* The file setup of startRecordingToFile needs libsndfile, which
+       the all-#undef macOS SndKitConfig leaves out, so the capture
+       runs without a file.  The level tap is a bare SndStreamInput
+       client: the base-class synth thread runs the client's
+       audioProcessorChain on every buffer it produces
+       (SndStreamClient processingThread), and the input client's
+       processBuffers fills that buffer from the hardware input, so
+       the meter in the chain measures the live microphone.  The
+       meter is a second instance - a processor belongs to one
+       chain, and the tone's chain already carries the first.  The
+       tap's output is mixed into the stream output, so the capture
+       window mutes the device; the level is measured client-side,
+       ahead of the muted render.  The recorder joins the stream
+       for the didStartRecording delivery only; its own
+       processReplacing never runs a chain (it goes straight to the
+       file write queue). */
+    {
+	BufferMeter *recMeter;
+	SndAudioProcessorChain *recChain;
+	SndStreamInput *tap;
+
+	recMeter = [[BufferMeter alloc] init];
+	recChain = [[SndAudioProcessorChain alloc] init];
+	[recChain addAudioProcessor: recMeter];
+	[[SndStreamManager defaultStreamManager] addClient: recorder];
+	if (!hasInput)
+	    printf ("  (no input device)\n");
+	ok = [recorder startRecording];
+	check (ok, "startRecording (the recorder state)");
+	if (hasInput) {
+	    [Snd setMute: YES];
+	    tap = [[SndStreamInput alloc] init];
+	    [tap setDelegate: del];
+	    [tap setAudioProcessorChain: recChain];
+	    /* Before the add: the synth thread starts on the
+	       welcome, and the first processBuffers must already
+	       see the receiving flag and the delegate. */
+	    [tap startReceivingInput];
+	    [[SndStreamManager defaultStreamManager] addClient: tap];
+	    /* Capture half a second, stop the tap, un-mute. */
+	    [[NSRunLoop currentRunLoop] runUntilDate:
+		[NSDate dateWithTimeIntervalSinceNow: 0.5]];
+	    check (del->recordStartCount >= 1, "didStartRecording arrived");
+	    if (del->inputStartCount >= 1)
+		printf ("  didStartReceivingInput arrived\n");
+	    else
+		printf ("  didStartReceivingInput: not delivered (reported)\n");
+	    [tap stopReceivingInput];
+	    [Snd setMute: NO];
+	    /* Let the last captured buffers settle. */
+	    [[NSRunLoop currentRunLoop] runUntilDate:
+		[NSDate dateWithTimeIntervalSinceNow: 1.0]];
+	    check (recMeter->bufferCount > 0,
+		   "the input client saw captured buffers");
+	    printf ("  capture: %ld buffers, peak %.6f - %s\n",
+		    recMeter->bufferCount, (double) recMeter->peak,
+		    recMeter->peak > 0.0f
+			? "sound present"
+			: "digital silence (quiet room?)");
+	}
+	else
+	    printf ("  no input: the input tap never joins\n");
+	[recorder stopRecording];
+    }
+#else
+    recPath = [NSString stringWithFormat:
+	       @"resoundaudio-record-%d.wav", (int) getpid ()];
     if (!hasInput)
 	printf ("  (no input device)\n");
     ok = [recorder startRecordingToFile: recPath];
@@ -551,8 +801,11 @@ int main (int argc, char **argv)
 	}
 	[[NSFileManager defaultManager] removeItemAtPath: recPath error: nil];
     }
+#endif
 
+#ifndef __APPLE__
     Pa_Terminate ();
+#endif
     printf ("resoundaudio: %d failure%s\n", failures, failures == 1 ? "" : "s");
     [pool drain];
     return failures == 0 ? 0 : 1;

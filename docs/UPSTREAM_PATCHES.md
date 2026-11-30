@@ -4,11 +4,13 @@ This project carries small port patches for three pinned third-party
 codebases, all kept in `patches/`:
 
 - **leighsmith/MusicKit** (the SndKit source, vendored as the pinned
-  `third_party/MusicKit` submodule): six fixes, three to build on modern
+  `third_party/MusicKit` submodule): seven fixes, three to build on modern
   toolchains and non-x86 architectures and to run on machines with half-duplex
-  audio devices, and three for runtime correctness of the recording, conversion
-  and pasteboard paths that the port exercises.  Applied by
-  `third_party/build-sndkit.sh` so the submodule stays pristine.
+  audio devices, three for runtime correctness of the recording, conversion
+  and pasteboard paths that the port exercises, and one that strips the
+  Xcode project file's stale VST plugin references (the macOS build path;
+  inert on the GNUstep build, which never reads the project file).  Applied
+  by `third_party/build-sndkit.sh` so the submodule stays pristine.
 - **the hermetic GNUstep stack** (pinned source commits, built into the CI
   prefix by `.github/workflows/build.yml`; there is no submodule — the CI
   fetches the trees, and the stack build step applies the patches to the fetch):
@@ -32,6 +34,7 @@ patch -p1 < patches/MusicKit-0003-retrievedriverlist-advance.diff
 patch -p1 < patches/MusicKit-0004-streamrecorder-threshold.diff
 patch -p1 < patches/MusicKit-0005-sndconvert-resample-buffer.diff
 patch -p1 < patches/MusicKit-0006-snd-initwithdata-64bit-swap.diff
+patch -p1 < patches/MusicKit-0007-xcodeproj-vst-stale-refs.diff
 ```
 
 The GNUstep patches apply from the root of the fetched libs-gui tree
@@ -541,6 +544,25 @@ index 7cba3571..7e57e4a8 100644
 
 ---
 
+## 7. `MusicKit.xcodeproj`: stale VST plugin references (patch 0007)
+
+**Submitted upstream:** not yet (a build-file cleanup, candidate for the next MusicKit issue; the GNUstep build never reads the project file, so the patch exists solely for the macOS build path, `docs/GNUSTEP_BUILD.md` § macOS).
+
+The SndKit framework target of `MusicKit/MusicKit.xcodeproj/project.pbxproj`
+references three files under `Frameworks/PlatformDependent/VSTPlugins/`
+(`SndVSTController.m`, `SndVSTProcessor.mm`, `SndVSTProcessor.h`) that do not
+exist in the pinned snapshot — upstream deleted the VST plugin sources (the
+directory is gone from the tree) but the project file still carries their
+`PBXBuildFile` and `PBXFileReference` entries, the "VST Plugins" group block,
+its parent-group reference, and the sources / headers build-phase references.
+The GNUstep build cannot hit this (the GNUmakefiles carry no VST references),
+so it surfaced on the first `xcodebuild` run of the Phase 5 macOS
+verification: three "No such file or directory" compile steps and one header
+copy, all in the VST code Resound does not use.  The patch strips the 24
+lines; `plutil -lint` passes before and after, and no VST reference remains.
+
+---
+
 ## Verified
 
 The build-fix patches (0001, 0002) were developed against the pinned
@@ -606,6 +628,14 @@ buffer, so a paste into a fresh sound leaves a two-buffer sound whose first
 buffer is empty — `-[Snd bytes]` reads buffer 0) which this patch does not
 address; the Mix port works around it in the app (`compactSamples`).
 
+0007 was developed against the same snapshot during the Phase 5 macOS
+verification (2026-11-30, a 10.6.8 machine with Xcode 3.2.6): the SndKit
+framework target failed its three VST compile steps and a header copy
+(the files absent from the snapshot, the project references stale); with
+the patch applied the same target builds, and the full `resoundaudio` run
+on real hardware passes (playback, mute, fader, the microphone capture;
+`docs/GNUSTEP_BUILD.md` § macOS).
+
 0001 and 0002 were submitted upstream on 2026-11-03 as issue
 [#2](https://github.com/leighsmith/MusicKit/issues/2) (vDSP arch guard) and
 issue [#3](https://github.com/leighsmith/MusicKit/issues/3) (TIME_PROC cast);
@@ -620,8 +650,9 @@ temp-buffer overflow); 0006 is ready for filing as issue
 decode).  The Resound project (nu-gap/apps-resound, branch
 `gnustep-port`) vendors MusicKit as a pinned submodule and carries the
 fixes in the meantime as `patches/MusicKit-0001-…` through
-`MusicKit-0006-…`; each is dropped on the submodule bump once its issue
-lands.
+`MusicKit-0007-…`; each of the six with an upstream issue is dropped on
+the submodule bump once it lands, the project-file cleanup (0007) rides
+until the next bump.
 
 ---
 
