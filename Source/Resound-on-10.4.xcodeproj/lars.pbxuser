@@ -1,0 +1,400 @@
+// !$*UTF8*$!
+{
+	460EE7CF30BE36E8004E485B /* XCBuildMessageTextBookmark */ = {
+		isa = PBXTextBookmark;
+		comments = "Return makes pointer from integer without a cast";
+		fRef = F57DC01730BDC66101F109B3 /* Snd.m */;
+		fallbackIsa = XCBuildMessageTextBookmark;
+		rLen = 1;
+		rLoc = 310;
+		rType = 1;
+	};
+	460EE7D030BE36E8004E485B /* PBXTextBookmark */ = {
+		isa = PBXTextBookmark;
+		fRef = F57DC01730BDC66101F109B3 /* Snd.m */;
+		name = "Snd.m: 311";
+		rLen = 0;
+		rLoc = 10242;
+		rType = 0;
+		vrLen = 399;
+		vrLoc = 10242;
+	};
+	460EE7D630BE372E004E485B /* XCBuildMessageTextBookmark */ = {
+		isa = PBXTextBookmark;
+		comments = "Expected identifier or '(' before '@' token";
+		fRef = 460EE7D730BE372E004E485B /* NSObjCRuntime.h */;
+		fallbackIsa = XCBuildMessageTextBookmark;
+		rLen = 1;
+		rLoc = 188;
+		rType = 1;
+	};
+	460EE7D730BE372E004E485B /* NSObjCRuntime.h */ = {
+		isa = PBXFileReference;
+		name = NSObjCRuntime.h;
+		path = /System/Library/Frameworks/Foundation.framework/Headers/NSObjCRuntime.h;
+		sourceTree = "<absolute>";
+	};
+	460EE7D830BE372E004E485B /* PBXTextBookmark */ = {
+		isa = PBXTextBookmark;
+		fRef = 460EE7D930BE372E004E485B /* NSObjCRuntime.h */;
+		name = "NSObjCRuntime.h: 189";
+		rLen = 0;
+		rLoc = 6624;
+		rType = 0;
+		vrLen = 399;
+		vrLoc = 6624;
+	};
+	460EE7D930BE372E004E485B /* NSObjCRuntime.h */ = {
+		isa = PBXFileReference;
+		lastKnownFileType = sourcecode.c.h;
+		name = NSObjCRuntime.h;
+		path = /System/Library/Frameworks/Foundation.framework/Headers/NSObjCRuntime.h;
+		sourceTree = "<absolute>";
+		uiCtxt = {
+			sepNavIntBoundsRect = "{{0, 0}, {782, 3536}}";
+			sepNavSelRange = "{6624, 0}";
+			sepNavVisRange = "{6624, 399}";
+		};
+	};
+	460EE7E430BE37BD004E485B /* XCBuildMessageTextBookmark */ = {
+		isa = PBXTextBookmark;
+		comments = "Expected identifier or '(' before '@' token";
+		fRef = 460EE7D930BE372E004E485B /* NSObjCRuntime.h */;
+		fallbackIsa = XCBuildMessageTextBookmark;
+		rLen = 1;
+		rLoc = 188;
+		rType = 1;
+	};
+	460EE7E530BE37BD004E485B /* PBXTextBookmark */ = {
+		isa = PBXTextBookmark;
+		fRef = 460EE7D930BE372E004E485B /* NSObjCRuntime.h */;
+		name = "NSObjCRuntime.h: 189";
+		rLen = 0;
+		rLoc = 6624;
+		rType = 0;
+		vrLen = 399;
+		vrLoc = 6624;
+	};
+	460EE7F030BE37DB004E485B /* Resound */ = {
+		isa = PBXExecutable;
+		activeArgIndices = (
+		);
+		argumentStrings = (
+		);
+		autoAttachOnCrash = 1;
+		breakpointsEnabled = 0;
+		configStateDict = {
+		};
+		customDataFormattersEnabled = 1;
+		dataTipCustomDataFormattersEnabled = 1;
+		dataTipShowTypeColumn = 1;
+		dataTipSortType = 0;
+		debuggerPlugin = GDBDebugging;
+		disassemblyDisplayState = 0;
+		enableDebugStr = 1;
+		environmentEntries = (
+		);
+		executableSystemSymbolLevel = 0;
+		executableUserSymbolLevel = 0;
+		libgmallocEnabled = 0;
+		name = Resound;
+		showTypeColumn = 0;
+		sourceDirectories = (
+		);
+	};
+	4668E09830BE26F30002C2A0 /* Source Control */ = {
+		isa = PBXSourceControlManager;
+		fallbackIsa = XCSourceControlManager;
+		isSCMEnabled = 0;
+		scmConfiguration = {
+			repositoryNamesForRoots = {
+				"" = "";
+			};
+		};
+		scmType = "";
+	};
+	4668E09930BE26F30002C2A0 /* Code sense */ = {
+		isa = PBXCodeSenseManager;
+		indexTemplatePath = "";
+	};
+	4668E13E30BE29F70002C2A0 /* Snd.h */ = {
+		uiCtxt = {
+			sepNavIntBoundsRect = "{{0, 0}, {894, 17043}}";
+			sepNavSelRange = "{44245, 0}";
+			sepNavVisRange = "{43936, 932}";
+		};
+	};
+	4668E1AD30BE2AF10002C2A0 /* Resound */ = {
+		activeExec = 0;
+		executables = (
+			460EE7F030BE37DB004E485B /* Resound */,
+		);
+	};
+	46E8877030BE2D6B00DBBCE9 /* Aggregate */ = {
+		activeExec = 0;
+	};
+	46E887A930BE2EDF00DBBCE9 /* SndKit */ = {
+		activeExec = 0;
+	};
+	F57DBF5730BDBECD01F109B3 /* Project object */ = {
+		activeBuildConfigurationName = Development;
+		activeExecutable = 460EE7F030BE37DB004E485B /* Resound */;
+		activeTarget = 4668E1AD30BE2AF10002C2A0 /* Resound */;
+		addToTargets = (
+		);
+		codeSenseManager = 4668E09930BE26F30002C2A0 /* Code sense */;
+		executables = (
+			460EE7F030BE37DB004E485B /* Resound */,
+		);
+		perUserDictionary = {
+			PBXConfiguration.PBXFileTableDataSource3.PBXFileTableDataSource = {
+				PBXFileTableDataSourceColumnSortingDirectionKey = "-1";
+				PBXFileTableDataSourceColumnSortingKey = PBXFileDataSource_Filename_ColumnID;
+				PBXFileTableDataSourceColumnWidthsKey = (
+					20,
+					1029,
+					20,
+					48,
+					43,
+					43,
+					20,
+				);
+				PBXFileTableDataSourceColumnsKey = (
+					PBXFileDataSource_FiletypeID,
+					PBXFileDataSource_Filename_ColumnID,
+					PBXFileDataSource_Built_ColumnID,
+					PBXFileDataSource_ObjectSize_ColumnID,
+					PBXFileDataSource_Errors_ColumnID,
+					PBXFileDataSource_Warnings_ColumnID,
+					PBXFileDataSource_Target_ColumnID,
+				);
+			};
+			PBXConfiguration.PBXTargetDataSource.PBXTargetDataSource = {
+				PBXFileTableDataSourceColumnSortingDirectionKey = "-1";
+				PBXFileTableDataSourceColumnSortingKey = PBXFileDataSource_Filename_ColumnID;
+				PBXFileTableDataSourceColumnWidthsKey = (
+					20,
+					989,
+					60,
+					20,
+					48,
+					43,
+					43,
+				);
+				PBXFileTableDataSourceColumnsKey = (
+					PBXFileDataSource_FiletypeID,
+					PBXFileDataSource_Filename_ColumnID,
+					PBXTargetDataSource_PrimaryAttribute,
+					PBXFileDataSource_Built_ColumnID,
+					PBXFileDataSource_ObjectSize_ColumnID,
+					PBXFileDataSource_Errors_ColumnID,
+					PBXFileDataSource_Warnings_ColumnID,
+				);
+			};
+			PBXPerProjectTemplateStateSaveDate = 817772231;
+			PBXWorkspaceContents = (
+				{
+					LeftSlideOut = {
+						Split0 = {
+							Split0 = {
+								NavContent0 = {
+									bookmark = F56E312830BDE9DB01A8401C;
+									history = (
+										F57DC0F130BDCDB301F109B3,
+										F56E312530BDE9DB01A8401C,
+										F56E312630BDE9DB01A8401C,
+									);
+									prevStack = (
+										F57DC0F330BDCDB301F109B3,
+										F57DC0F430BDCDB301F109B3,
+										F57DC0F530BDCDB301F109B3,
+										F57DC0F630BDCDB301F109B3,
+										F57DC0F730BDCDB301F109B3,
+										F57DC0F830BDCDB301F109B3,
+										F57DC0F930BDCDB301F109B3,
+										F57DC0FA30BDCDB301F109B3,
+										F57DC0FE30BDCDB301F109B3,
+										F57DC0FF30BDCDB301F109B3,
+										F57DC10030BDCDB301F109B3,
+										F56E312730BDE9DB01A8401C,
+									);
+								};
+								NavCount = 1;
+								NavGeometry0 = {
+									Frame = "{{0, 0}, {1275, 792}}";
+									NavBarVisible = YES;
+								};
+							};
+							SplitCount = 1;
+							Tab0 = {
+								Debugger = {
+									Split0 = {
+										SplitCount = 2;
+									};
+									SplitCount = 1;
+									TabCount = 2;
+								};
+								LauncherConfigVersion = 7;
+							};
+							Tab1 = {
+								LauncherConfigVersion = 3;
+								Runner = {
+								};
+							};
+							TabCount = 4;
+						};
+						SplitCount = 1;
+						Tab1 = {
+							OptionsSetName = "Hierarchy, all classes";
+						};
+						TabCount = 5;
+					};
+				},
+			);
+			PBXWorkspaceGeometries = (
+				{
+					ContentSize = "{1559, 966}";
+					LeftSlideOut = {
+						ActiveTab = 0;
+						Collapsed = NO;
+						Frame = "{{0, 23}, {1559, 943}}";
+						Split0 = {
+							ActiveTab = 2;
+							Collapsed = NO;
+							Frame = "{{284, 0}, {1275, 943}}";
+							Split0 = {
+								Frame = "{{0, 151}, {1275, 792}}";
+							};
+							SplitCount = 1;
+							Tab0 = {
+								Debugger = {
+									Collapsed = NO;
+									Frame = "{{0, 0}, {572, 214}}";
+									Split0 = {
+										Frame = "{{0, 24}, {572, 190}}";
+										Split0 = {
+											Frame = "{{0, 0}, {279, 190}}";
+										};
+										Split1 = {
+											DebugVariablesTableConfiguration = (
+												Name,
+												123,
+												Value,
+												85,
+												Summary,
+												62.123,
+											);
+											Frame = "{{288, 0}, {284, 190}}";
+										};
+										SplitCount = 2;
+									};
+									SplitCount = 1;
+									Tab0 = {
+										Frame = "{{0, 0}, {100, 50}}";
+									};
+									Tab1 = {
+										Frame = "{{0, 0}, {100, 50}}";
+									};
+									TabCount = 2;
+									TabsVisible = YES;
+								};
+								Frame = "{{0, 0}, {572, 214}}";
+								LauncherConfigVersion = 7;
+							};
+							Tab1 = {
+								Frame = "{{0, 0}, {572, 125}}";
+								LauncherConfigVersion = 3;
+								Runner = {
+									Frame = "{{0, 0}, {572, 125}}";
+								};
+							};
+							Tab2 = {
+								BuildMessageFrame = "{{0, 0}, {1277, 120}}";
+								BuildTranscriptFrame = "{{0, 129}, {1277, 0}}";
+								Frame = "{{0, 0}, {1275, 127}}";
+							};
+							Tab3 = {
+								Frame = "{{0, 0}, {572, 265}}";
+							};
+							TabCount = 4;
+							TabsVisible = YES;
+						};
+						SplitCount = 1;
+						Tab0 = {
+							Frame = "{{0, 0}, {260, 943}}";
+							GroupTreeTableConfiguration = (
+								TargetStatusColumn,
+								18,
+								MainColumn,
+								227,
+							);
+						};
+						Tab1 = {
+							ClassesFrame = "{{0, 0}, {247, 330}}";
+							ClassesTreeTableConfiguration = (
+								PBXBookColumnIdentifier,
+								20,
+								PBXClassColumnIdentifier,
+								204,
+							);
+							Frame = "{{0, 0}, {245, 549}}";
+							MembersFrame = "{{0, 339}, {247, 210}}";
+							MembersTreeTableConfiguration = (
+								PBXBookColumnIdentifier,
+								20,
+								PBXMethodColumnIdentifier,
+								203,
+							);
+						};
+						Tab2 = {
+							Frame = "{{0, 0}, {226, 549}}";
+						};
+						Tab3 = {
+							Frame = "{{0, 0}, {252, 943}}";
+							TargetTableConfiguration = (
+								ActiveObject,
+								16,
+								ObjectNames,
+								219.296,
+							);
+						};
+						Tab4 = {
+							BreakpointsTreeTableConfiguration = (
+								breakpointColumn,
+								138,
+								enabledColumn,
+								31,
+							);
+							Frame = "{{0, 0}, {191, 549}}";
+						};
+						TabCount = 5;
+						TabsVisible = YES;
+					};
+					StatusViewVisible = YES;
+					Template = F5F68CF101725D4C0D7A8F4C;
+					ToolbarVisible = YES;
+					WindowLocation = "{0, 0}";
+				},
+			);
+			PBXWorkspaceStateSaveDate = 817772231;
+		};
+		perUserProjectItems = {
+			460EE7CF30BE36E8004E485B /* XCBuildMessageTextBookmark */ = 460EE7CF30BE36E8004E485B /* XCBuildMessageTextBookmark */;
+			460EE7D030BE36E8004E485B /* PBXTextBookmark */ = 460EE7D030BE36E8004E485B /* PBXTextBookmark */;
+			460EE7D630BE372E004E485B /* XCBuildMessageTextBookmark */ = 460EE7D630BE372E004E485B /* XCBuildMessageTextBookmark */;
+			460EE7D830BE372E004E485B /* PBXTextBookmark */ = 460EE7D830BE372E004E485B /* PBXTextBookmark */;
+			460EE7E430BE37BD004E485B /* XCBuildMessageTextBookmark */ = 460EE7E430BE37BD004E485B /* XCBuildMessageTextBookmark */;
+			460EE7E530BE37BD004E485B /* PBXTextBookmark */ = 460EE7E530BE37BD004E485B /* PBXTextBookmark */;
+		};
+		sourceControlManager = 4668E09830BE26F30002C2A0 /* Source Control */;
+		userBuildSettings = {
+		};
+	};
+	F57DC01730BDC66101F109B3 /* Snd.m */ = {
+		uiCtxt = {
+			sepNavIntBoundsRect = "{{0, 0}, {831, 11297}}";
+			sepNavSelRange = "{10242, 0}";
+			sepNavVisRange = "{10242, 399}";
+		};
+	};
+}
