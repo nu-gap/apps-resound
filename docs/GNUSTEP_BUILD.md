@@ -156,6 +156,15 @@ Port patches (see `patches/`):
   only on the macOS build path (`xcodebuild`, below), inert on the
   GNUstep build, which never reads the project file.  Full diagnosis
   in `docs/UPSTREAM_PATCHES.md` §7.
+- `MusicKit-0008-sndkitconfig.diff` adds the generated
+  `Frameworks/SndKit/SndKitConfig.h` (the template verbatim: all
+  optional libraries `#undef`, `SNDKIT_API` `extern`): the file is a
+  `./configure` artifact the repository gitignores, so a clean
+  checkout cannot build the framework with the Xcode project, which
+  never runs configure.  On the GNUstep build the header is
+  configure-generated anyway, so the build script skips the patch
+  when the file already exists; it matters on the macOS xcodeproj
+  path (below).  Full diagnosis in `docs/UPSTREAM_PATCHES.md` §8.
 
 The test tools (`test/`, `make -C test` builds `test/obj/`):
 
@@ -279,13 +288,15 @@ needed:
   toolchain.  The 10.4u-SDK attempt with a clang toolchain is the
   open follow-up of the plan's MacOS X item.
 - **`SndKitConfig.h` = the template, verbatim** (`cp
-  SndKitConfig.h.in SndKitConfig.h`): all `#undef` (no libsndfile /
-  vorbis / ogg / mp3lame / shout / portaudio; the CoreAudio backend
-  needs none of them).  The template is *self-guarded* (`#ifndef` /
-  `#define` at the top, `#endif` at the bottom): wrapping it in a
-  second guard excludes the whole body (`SNDKIT_API`, `PI`,
-  `INLINE`, … all undefined) - that is how a first attempt failed
-  with 38 parse errors before the `cp` fixed it.
+  SndKitConfig.h.in SndKitConfig.h`, or patch 0008, which adds
+  the same file for a clean checkout): all `#undef` (no
+  libsndfile / vorbis / ogg / mp3lame / shout / portaudio; the
+  CoreAudio backend needs none of them).  The template is
+  *self-guarded* (`#ifndef` / `#define` at the top, `#endif` at
+  the bottom): wrapping it in a second guard excludes the whole
+  body (`SNDKIT_API`, `PI`, `INLINE`, … all undefined) - that is
+  how a first attempt failed with 38 parse errors before the
+  `cp` fixed it.
 - **`CONFIGURED_LIBS=` on the build line** (a pbxproj override, not
   a source change): the SndKit target consumes `$(CONFIGURED_LIBS)`
   in `OTHER_LDFLAGS`, and every configuration carries `-lmp3lame
@@ -359,6 +370,37 @@ One portability gotcha of the tool on 10.6: CoreFoundation's
 `check(assertion)` macro that shadows the tool's two-argument result
 helper; the `#undef check` after the includes releases it (a no-op
 on the GNUstep headers, which never define it).
+
+**The 1998 app project**
+(`Source/Resound-on-10.4.xcodeproj`, converted from the 1998
+Project Builder project) builds on the same machine with one
+invocation:
+
+```sh
+xcodebuild -project Source/Resound-on-10.4.xcodeproj \
+  -target Resound -configuration Deployment build
+```
+
+The project's prebuild phase guarantees the frameworks: it
+materializes the missing `SndKitConfig.h` from the `.in`
+template (patch 0008 above is the standalone equivalent) and, if
+the products are absent, runs the two `xcodebuild` invocations
+from above against the MusicKit project (same `CONFIGURED_LIBS=`
+override, same order), then the app compiles the 1998 sources
+and links the built SndKit framework.  The build dir is
+`Source/.build`, because the default `Source/build` collides
+case-insensitively with the 1998 `Build` script.  Running the
+app needs the framework search path (the install names point at
+`/Library/Frameworks/...`, the installed location):
+
+```sh
+DYLD_FRAMEWORK_PATH=third_party/MusicKit/MusicKit/build/Deployment \
+  Source/.build/Deployment/Resound.app/Contents/MacOS/Resound
+```
+
+The open runtime question of that build is whether the 1998
+`.nib` files load under 10.6's `NSNib` (the bundle carries the
+originals; the re-save track is the follow-up).
 
 ## Continuous integration (GitHub Actions)
 

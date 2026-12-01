@@ -668,6 +668,197 @@ index a6d3e6cf..4ff196eb 100644
 
 ---
 
+## 8. `SndKit`: the xcodeproj path never generates `SndKitConfig.h` (0008)
+
+**Upstream:** not yet submitted (proposed; when it lands,
+drop `patches/MusicKit-0008-sndkitconfig.diff` on the
+submodule bump).  The GNUstep build generates the header
+with `./configure` (`third_party/build-sndkit.sh`); the
+patch exists for the macOS xcodeproj path, which never
+runs configure.
+
+**Suggested issue title:** *SndKit is unbuildable from a
+fresh checkout with the Xcode project: `SndKitConfig.h` is
+a `./configure` artifact, and the repository ships only
+the template*
+
+**Symptom.** From a fresh clone, `xcodebuild` of the
+`SndKit (Framework)` target of `MusicKit/MusicKit.xcodeproj`
+fails at the header copy and in every source that includes
+`SndFunctions.h`:
+
+```
+CpHeader build/.../SndKit.framework/.../Headers/SndKitConfig.h
+    Frameworks/SndKit/SndKitConfig.h
+    pbxcp: SndKitConfig.h: No such file or directory
+Frameworks/SndKit/SndFunctions.h:56:25: error:
+    SndKitConfig.h: No such file or directory
+```
+
+(Found on Mac OS X 10.6.8, Xcode 2.4, GCC 4.2, the
+`Deployment` configuration, while building SndKit for the
+Resound 1998 app, `nu-gap/apps-resound` - the project
+vendors MusicKit as a pinned submodule.  A developer
+machine that has run `./configure` carries the generated
+file, so the failure only shows up in a clean checkout.)
+In a downstream app that links the built framework the
+same missing header cascades: every consumer of the SndKit
+headers fails to parse (`SNDKIT_API` is `#define`d in the
+config header) - in the Resound 1998 app, 1331 error lines
+across the 24 sources that include SndKit.
+
+**Explanation.** `SndKitConfig.h` is a generated file: the
+repository ships only the autoconf template
+`SndKitConfig.h.in` (whose comment says it all - "If you
+are seeing errors for SndKitConfig.h not found when
+compiling the MusicKit, you haven't run ./configure"), and
+`.gitignore` ignores the generated name.  The autotools
+path materializes it with `./configure`.  The xcodeproj
+path does not: the SndKit target's two shell phases are the
+post-link lame/shout/sndfile/hip relink plumbing, and
+nothing in that path generates the header - so a clean
+checkout cannot build the framework with any Xcode.
+
+The generated content is deterministic on a machine
+without the optional libraries: every `HAVE_LIB*` stays
+`#undef`, `SNDKIT_API` becomes `extern`, and the numeric
+constants (`PI`, `MAX`, ...) are unconditional - in other
+words, the template verbatim.  Verified: the header of a
+working 10.6.8 tree diffed empty against the template, so
+this patch adds exactly that file.  A machine whose
+`./configure` ran *with* the optional libraries installed
+has a header with different `HAVE_LIB*` lines; such a
+machine keeps its own file (the patch does not apply
+there - see the `build-sndkit.sh` note below).
+
+**Proposed fix** - add the generated header (the diff
+below; it applies with `patch -p1` or `git apply` from the
+MusicKit root; the path is gitignored, so the file stays
+untracked in the working tree, exactly as after a
+`./configure` run).  With the patch, the `SndKit
+(Framework)` target builds from a clean 10.6.8 checkout.
+Two consumers carry the same fallback independently: the
+Resound app project's prebuild phase copies the template
+over the header when it is absent, and
+`third_party/build-sndkit.sh` skips the patch when the
+generated file already exists (it is a configure artifact;
+`./configure`, which runs right after the patch loop,
+owns the content).
+
+```diff
+diff --git a/MusicKit/Frameworks/SndKit/SndKitConfig.h b/MusicKit/Frameworks/SndKit/SndKitConfig.h
+new file mode 100644
+index 00000000..21ac59a751996bb92446bb766972eaace059e4e2
+--- /dev/null
++++ b/MusicKit/Frameworks/SndKit/SndKitConfig.h
+@@ -0,0 +1,103 @@
++/*
++ *   $Id$
++ *   Defined In: The MusicKit
++ *
++ *  Description:
++ *    Defines for SndKit to facilitate platform specific configuration.
++ *    This includes DLL definitions for Win32 and autoconf derived definitions.
++ *
++ *  Original Author: Leigh Smith <leigh@leighsmith.com>
++ *
++ *  Copyright (c) 2005, The MusicKit Project.  All rights reserved.
++ *
++ *  Permission is granted to use and modify this code for commercial and non-
++ *  commercial purposes so long as the author attribution and this copyright
++ *  message remains intact and accompanies all derived code.
++ *
++ */
++
++#ifndef _SNDKITCONFIG_H_
++#define _SNDKITCONFIG_H_
++
++/* autoconf generated definitions */
++#undef HAVE_LIBOGG
++
++#undef HAVE_LIBVORBIS
++
++#undef HAVE_LIBSNDFILE
++
++#undef HAVE_LIBMP3HIP
++
++#undef HAVE_LIBMP3LAME
++
++#undef HAVE_HIP_DECODE_INIT
++
++#undef HAVE_LIBSHOUT
++
++#undef HAVE_PORTAUDIO_H
++
++// These were used by Stephen to get around the byzantine Win32 linking process.
++// The GNU linker now (V3.4.2 at least) handles Win32 linking without import/export
++// declarations, so these declarations have become redundant.
++#define SNDKIT_API extern
++#define SNDKIT_DECLARE
++
++#import <objc/objc.h> /* for BOOL, YES, NO, TRUE, FALSE */
++
++//typedef char BOOL;
++
++//#ifndef TRUE
++//#define TRUE  1
++//#endif
++
++//#ifndef FALSE
++//#define FALSE 0
++//#endif
++
++#ifndef PI
++#define PI (3.14159265358979232846)
++#endif
++
++#ifndef PI2
++#define PI2 (6.28318530717958465692)
++#endif
++
++#define D2R (0.01745329348)          /* (2*pi)/360 */
++#define R2D (57.29577951)            /* 360/(2*pi) */
++
++#ifndef MAX
++#define MAX(x,y) ((x)>(y) ?(x):(y))
++#endif
++
++#ifndef MIN
++#define MIN(x,y) ((x)<(y) ?(x):(y))
++#endif
++
++#ifndef ABS
++#define ABS(x)   ((x)<0   ?(-(x)):(x))
++#endif
++
++#ifndef SGN
++#define SGN(x)   ((x)<0   ?(-1):((x)==0?(0):(1)))
++#endif
++
++typedef short          SND_HWORD;
++typedef unsigned short SND_UHWORD;
++typedef int            SND_WORD;
++typedef unsigned int   SND_UWORD;
++
++#define MAX_HWORD (32767)
++#define MIN_HWORD (-32768)
++
++// Fake NSUInteger for MacOS versions less than 10.5
++#if defined(__APPLE_CC__) && (!defined(MAC_OS_X_VERSION_10_5) || (MAC_OS_X_VERSION_MAX_ALLOWED < MAC_OS_X_VERSION_10_5))
++typedef unsigned int NSUInteger;
++#endif
++
++#ifdef DEBUG
++#define INLINE
++#else
++#define INLINE inline
++#endif
++
++#endif /* _SNDKITCONFIG_H_ */
+```
+
+---
+
 ## Verified
 
 The build-fix patches (0001, 0002) were developed against the pinned
@@ -740,6 +931,17 @@ framework target failed its three VST compile steps and a header copy
 the patch applied the same target builds, and the full `resoundaudio` run
 on real hardware passes (playback, mute, fader, the microphone capture;
 `docs/GNUSTEP_BUILD.md` § macOS).
+
+0008 was developed against the same snapshot during the
+10.6.8 xcodeproj build of the Resound 1998 app
+(2026-12-01, the 10.6.8 machine of 0007, Xcode 2.4): on a
+fresh clone the SndKit target failed at its header copy
+and in every source that includes `SndFunctions.h` (the
+consumer app showed 1331 error lines); with the patch
+applied the same target builds, the full app build (both
+frameworks, then the 1998 app) completes on the same
+machine, and the patched file is byte-identical to the
+header a `./configure` run on a working tree produces.
 
 0001 and 0002 were submitted upstream on 2026-11-03 as issue
 [#2](https://github.com/leighsmith/MusicKit/issues/2) (vDSP arch guard) and

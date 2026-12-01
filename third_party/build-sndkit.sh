@@ -55,8 +55,22 @@ for p in "$ROOT"/patches/MusicKit-*.diff; do
     elif git apply --reverse --check "$p" 2>/dev/null; then
       echo "    $(basename "$p") already applied, skipping"
     else
-      echo "error: $(basename "$p") does not apply to the pinned MusicKit snapshot (submodule bumped without re-checking the patch?)" >&2
-      exit 1
+      # A new-file patch whose target exists is a generated file
+      # (e.g. MusicKit-0008's SndKitConfig.h, a ./configure artifact
+      # the repository gitignores): the file is owned by configure,
+      # which runs right after this loop and rewrites it, so an
+      # existing file with different content is the expected state,
+      # not a failed patch.
+      target=$(sed -n 's|^+++ b/||p' "$p" | head -1)
+      if grep -q '^new file mode' "$p" && [ -n "$target" ] \
+         && [ -e "$target" ]; then
+        echo "    $(basename "$p") target present (generated file), skipping"
+      else
+        echo "error: $(basename "$p") does not apply to the pinned
+        MusicKit snapshot (submodule bumped without re-checking the
+        patch?)" >&2
+        exit 1
+      fi
     fi
   )
 done
