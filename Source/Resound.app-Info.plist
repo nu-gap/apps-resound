@@ -16,8 +16,11 @@
 	<string>????</string>
 	<key>CFBundleVersion</key>
 	<string>1.0</string>
+	<!-- 1998 Info-nextstep.plist said "Resound" (the app's model and
+	     menu live in Resound.nib).  "MainMenu" was a ProjectBuilder
+	     template default and no MainMenu.nib exists. -->
 	<key>NSMainNibFile</key>
-	<string>MainMenu</string>
+	<string>Resound</string>
 	<key>NSPrincipalClass</key>
 	<string>NSApplication</string>
 </dict>
