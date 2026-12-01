@@ -1,4 +1,5 @@
 obj/
+Source/.build/
 Resound.app/
 test/sndsmoke
 test/resoundmodule

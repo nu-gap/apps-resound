@@ -14,7 +14,6 @@
 			);
 			dependencies = (
 				46E8894F30BE2FB200DBBCE9 /* PBXTargetDependency */,
-				46E8894C30BE2FAE00DBBCE9 /* PBXTargetDependency */,
 			);
 			name = Aggregate;
 			productName = Aggregate;
@@ -93,116 +92,16 @@
 		46E887A130BE2E7A00DBBCE9 /* RecordFormat.tiff in Resources */ = {isa = PBXBuildFile; fileRef = F57DBECC30BDBECD01F109B3 /* RecordFormat.tiff */; };
 		46E888E230BE2F0900DBBCE9 /* AppKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = F57DBF5230BDBECD01F109B3 /* AppKit.framework */; };
 		46E888E330BE2F0900DBBCE9 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = F57DBF5430BDBECD01F109B3 /* Foundation.framework */; };
-		46E888E430BE2F0900DBBCE9 /* SndKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 46E887AA30BE2EDF00DBBCE9 /* SndKit.framework */; };
-		46E888E730BE2F3C00DBBCE9 /* SndAudioBufferQueue.m in Sources */ = {isa = PBXBuildFile; fileRef = 4668E10B30BE281B0002C2A0 /* SndAudioBufferQueue.m */; };
-		46E888E830BE2F3C00DBBCE9 /* Snd.m in Sources */ = {isa = PBXBuildFile; fileRef = F57DC01730BDC66101F109B3 /* Snd.m */; };
-		46E888E930BE2F3C00DBBCE9 /* SndAudioBuffer.m in Sources */ = {isa = PBXBuildFile; fileRef = F57DC01930BDC66101F109B3 /* SndAudioBuffer.m */; };
-		46E888EA30BE2F3C00DBBCE9 /* SndAudioFader.m in Sources */ = {isa = PBXBuildFile; fileRef = 4668E10D30BE28C50002C2A0 /* SndAudioFader.m */; };
-		46E888EB30BE2F3C00DBBCE9 /* SndAudioProcessor.m in Sources */ = {isa = PBXBuildFile; fileRef = 4668E10E30BE28C50002C2A0 /* SndAudioProcessor.m */; };
-		46E888EC30BE2F3C00DBBCE9 /* SndAudioProcessorChain.m in Sources */ = {isa = PBXBuildFile; fileRef = 4668E10F30BE28C50002C2A0 /* SndAudioProcessorChain.m */; };
-		46E888ED30BE2F3C00DBBCE9 /* SndAudioProcessorFlanger.m in Sources */ = {isa = PBXBuildFile; fileRef = 4668E11030BE28C50002C2A0 /* SndAudioProcessorFlanger.m */; };
-		46E888EE30BE2F3C00DBBCE9 /* SndAudioProcessorRecorder.m in Sources */ = {isa = PBXBuildFile; fileRef = 4668E11130BE28C50002C2A0 /* SndAudioProcessorRecorder.m */; };
-		46E888EF30BE2F3C00DBBCE9 /* SndAudioProcessorToneGenerator.m in Sources */ = {isa = PBXBuildFile; fileRef = 4668E11230BE28C50002C2A0 /* SndAudioProcessorToneGenerator.m */; };
-		46E888F030BE2F3C00DBBCE9 /* SndConditionLock.m in Sources */ = {isa = PBXBuildFile; fileRef = 4668E11330BE28C50002C2A0 /* SndConditionLock.m */; };
-		46E888F130BE2F3C00DBBCE9 /* SndDisplayData.m in Sources */ = {isa = PBXBuildFile; fileRef = 4668E11430BE28C50002C2A0 /* SndDisplayData.m */; };
-		46E888F230BE2F3C00DBBCE9 /* SndDisplayDataList.m in Sources */ = {isa = PBXBuildFile; fileRef = 4668E11530BE28C50002C2A0 /* SndDisplayDataList.m */; };
-		46E888F330BE2F3C00DBBCE9 /* SndError.m in Sources */ = {isa = PBXBuildFile; fileRef = 4668E11630BE28C50002C2A0 /* SndError.m */; };
-		46E888F430BE2F3C00DBBCE9 /* Sndfilterkit.m in Sources */ = {isa = PBXBuildFile; fileRef = 4668E11730BE28C50002C2A0 /* Sndfilterkit.m */; };
-		46E888F530BE2F3C00DBBCE9 /* SndMeter.m in Sources */ = {isa = PBXBuildFile; fileRef = 4668E11830BE28C50002C2A0 /* SndMeter.m */; };
-		46E888F630BE2F3C00DBBCE9 /* SndMP3.m in Sources */ = {isa = PBXBuildFile; fileRef = 4668E11930BE28C50002C2A0 /* SndMP3.m */; };
-		46E888F730BE2F3C00DBBCE9 /* SndOnDisk.m in Sources */ = {isa = PBXBuildFile; fileRef = 4668E11A30BE28C50002C2A0 /* SndOnDisk.m */; };
-		46E888F830BE2F3C00DBBCE9 /* SndPlayer.m in Sources */ = {isa = PBXBuildFile; fileRef = 4668E11B30BE28C50002C2A0 /* SndPlayer.m */; };
-		46E888F930BE2F3C00DBBCE9 /* SndResample.m in Sources */ = {isa = PBXBuildFile; fileRef = 4668E11C30BE28C50002C2A0 /* SndResample.m */; };
-		46E888FA30BE2F3C00DBBCE9 /* SndReverbAllpassFilter.m in Sources */ = {isa = PBXBuildFile; fileRef = 4668E11D30BE28C50002C2A0 /* SndReverbAllpassFilter.m */; };
-		46E888FB30BE2F3C00DBBCE9 /* SndReverbCombFilter.m in Sources */ = {isa = PBXBuildFile; fileRef = 4668E11E30BE28C50002C2A0 /* SndReverbCombFilter.m */; };
-		46E888FC30BE2F3C00DBBCE9 /* SndStreamClient.m in Sources */ = {isa = PBXBuildFile; fileRef = 4668E11F30BE28C50002C2A0 /* SndStreamClient.m */; };
-		46E888FD30BE2F3C00DBBCE9 /* SndStreamManager.m in Sources */ = {isa = PBXBuildFile; fileRef = 4668E12030BE28C50002C2A0 /* SndStreamManager.m */; };
-		46E888FE30BE2F3C00DBBCE9 /* SndStreamMixer.m in Sources */ = {isa = PBXBuildFile; fileRef = 4668E12130BE28C50002C2A0 /* SndStreamMixer.m */; };
-		46E888FF30BE2F3C00DBBCE9 /* SndStreamRecorder.m in Sources */ = {isa = PBXBuildFile; fileRef = 4668E12230BE28C50002C2A0 /* SndStreamRecorder.m */; };
-		46E8890030BE2F3C00DBBCE9 /* SndStretchableScroller.m in Sources */ = {isa = PBXBuildFile; fileRef = 4668E12330BE28C50002C2A0 /* SndStretchableScroller.m */; };
-		46E8890130BE2F3C00DBBCE9 /* SndView.m in Sources */ = {isa = PBXBuildFile; fileRef = 4668E12430BE28C50002C2A0 /* SndView.m */; };
-		46E8890230BE2F3C00DBBCE9 /* SndAudioProcessorDelay.m in Sources */ = {isa = PBXBuildFile; fileRef = F57DC02330BDC66101F109B3 /* SndAudioProcessorDelay.m */; };
-		46E8890330BE2F3C00DBBCE9 /* SndAudioProcessorDistortion.m in Sources */ = {isa = PBXBuildFile; fileRef = F57DC02530BDC66101F109B3 /* SndAudioProcessorDistortion.m */; };
-		46E8890430BE2F3C00DBBCE9 /* SndAudioProcessorInspector.m in Sources */ = {isa = PBXBuildFile; fileRef = F57DC02930BDC66101F109B3 /* SndAudioProcessorInspector.m */; };
-		46E8890530BE2F3C00DBBCE9 /* SndAudioProcessorMP3Encoder.m in Sources */ = {isa = PBXBuildFile; fileRef = F57DC02B30BDC66101F109B3 /* SndAudioProcessorMP3Encoder.m */; };
-		46E8890630BE2F3C00DBBCE9 /* SndAudioProcessorNoiseGate.m in Sources */ = {isa = PBXBuildFile; fileRef = F57DC02D30BDC66101F109B3 /* SndAudioProcessorNoiseGate.m */; };
-		46E8890730BE2F3C00DBBCE9 /* SndAudioProcessorReverb.m in Sources */ = {isa = PBXBuildFile; fileRef = F57DC03130BDC66101F109B3 /* SndAudioProcessorReverb.m */; };
-		46E8890830BE2F3C00DBBCE9 /* SndBreakpoint.m in Sources */ = {isa = PBXBuildFile; fileRef = F57DC03530BDC66101F109B3 /* SndBreakpoint.m */; };
-		46E8890930BE2F3C00DBBCE9 /* SndConvert.m in Sources */ = {isa = PBXBuildFile; fileRef = F57DC03830BDC66101F109B3 /* SndConvert.m */; };
-		46E8890A30BE2F3C00DBBCE9 /* SndEditing.m in Sources */ = {isa = PBXBuildFile; fileRef = F57DC03D30BDC66101F109B3 /* SndEditing.m */; };
-		46E8890B30BE2F3C00DBBCE9 /* SndEnvelope.m in Sources */ = {isa = PBXBuildFile; fileRef = F57DC04130BDC66101F109B3 /* SndEnvelope.m */; };
-		46E8890C30BE2F3C00DBBCE9 /* SndFileIO.m in Sources */ = {isa = PBXBuildFile; fileRef = F57DC04430BDC66101F109B3 /* SndFileIO.m */; };
-		46E8890D30BE2F3C00DBBCE9 /* SndFunctions.m in Sources */ = {isa = PBXBuildFile; fileRef = F57DC04930BDC66101F109B3 /* SndFunctions.m */; };
-		46E8890E30BE2F3C00DBBCE9 /* SndMuLaw.m in Sources */ = {isa = PBXBuildFile; fileRef = F57DC05130BDC66101F109B3 /* SndMuLaw.m */; };
-		46E8890F30BE2F3C00DBBCE9 /* SndPasteboard.m in Sources */ = {isa = PBXBuildFile; fileRef = F57DC05530BDC66101F109B3 /* SndPasteboard.m */; };
-		46E8891030BE2F3C00DBBCE9 /* SndPerformance.m in Sources */ = {isa = PBXBuildFile; fileRef = F57DC05730BDC66101F109B3 /* SndPerformance.m */; };
-		46E8891130BE2F3C00DBBCE9 /* SndPlaying.m in Sources */ = {isa = PBXBuildFile; fileRef = F57DC05A30BDC66101F109B3 /* SndPlaying.m */; };
-		46E8891230BE2F3C00DBBCE9 /* SndStreamArchitectureView.m in Sources */ = {isa = PBXBuildFile; fileRef = F57DC06330BDC66101F109B3 /* SndStreamArchitectureView.m */; };
-		46E8891330BE2F3C00DBBCE9 /* SndStreamInput.m in Sources */ = {isa = PBXBuildFile; fileRef = F57DC06730BDC66101F109B3 /* SndStreamInput.m */; };
-		46E8891430BE2F3C00DBBCE9 /* SndTable.m in Sources */ = {isa = PBXBuildFile; fileRef = F57DC07130BDC66101F109B3 /* SndTable.m */; };
-		46E8891530BE2F5F00DBBCE9 /* denormals.h in Headers */ = {isa = PBXBuildFile; fileRef = 4668E13D30BE29F70002C2A0 /* denormals.h */; };
-		46E8891630BE2F5F00DBBCE9 /* Snd.h in Headers */ = {isa = PBXBuildFile; fileRef = 4668E13E30BE29F70002C2A0 /* Snd.h */; };
-		46E8891730BE2F5F00DBBCE9 /* SndAudioBuffer.h in Headers */ = {isa = PBXBuildFile; fileRef = 4668E13F30BE29F70002C2A0 /* SndAudioBuffer.h */; };
-		46E8891830BE2F5F00DBBCE9 /* SndAudioBufferQueue.h in Headers */ = {isa = PBXBuildFile; fileRef = 4668E14030BE29F70002C2A0 /* SndAudioBufferQueue.h */; };
-		46E8891930BE2F5F00DBBCE9 /* SndAudioFader.h in Headers */ = {isa = PBXBuildFile; fileRef = 4668E14130BE29F70002C2A0 /* SndAudioFader.h */; };
-		46E8891A30BE2F5F00DBBCE9 /* SndAudioProcessor.h in Headers */ = {isa = PBXBuildFile; fileRef = 4668E14230BE29F70002C2A0 /* SndAudioProcessor.h */; };
-		46E8891B30BE2F5F00DBBCE9 /* SndAudioProcessorChain.h in Headers */ = {isa = PBXBuildFile; fileRef = 4668E14330BE29F70002C2A0 /* SndAudioProcessorChain.h */; };
-		46E8891C30BE2F5F00DBBCE9 /* SndAudioProcessorDelay.h in Headers */ = {isa = PBXBuildFile; fileRef = 4668E14430BE29F70002C2A0 /* SndAudioProcessorDelay.h */; };
-		46E8891D30BE2F5F00DBBCE9 /* SndAudioProcessorDistortion.h in Headers */ = {isa = PBXBuildFile; fileRef = 4668E14530BE29F70002C2A0 /* SndAudioProcessorDistortion.h */; };
-		46E8891E30BE2F5F00DBBCE9 /* SndAudioProcessorFlanger.h in Headers */ = {isa = PBXBuildFile; fileRef = 4668E14630BE29F70002C2A0 /* SndAudioProcessorFlanger.h */; };
-		46E8891F30BE2F5F00DBBCE9 /* SndAudioProcessorInspector.h in Headers */ = {isa = PBXBuildFile; fileRef = 4668E14730BE29F70002C2A0 /* SndAudioProcessorInspector.h */; };
-		46E8892030BE2F5F00DBBCE9 /* SndAudioProcessorMP3Encoder.h in Headers */ = {isa = PBXBuildFile; fileRef = 4668E14830BE29F70002C2A0 /* SndAudioProcessorMP3Encoder.h */; };
-		46E8892130BE2F5F00DBBCE9 /* SndAudioProcessorNoiseGate.h in Headers */ = {isa = PBXBuildFile; fileRef = 4668E14930BE29F70002C2A0 /* SndAudioProcessorNoiseGate.h */; };
-		46E8892230BE2F5F00DBBCE9 /* SndAudioProcessorRecorder.h in Headers */ = {isa = PBXBuildFile; fileRef = 4668E14A30BE29F70002C2A0 /* SndAudioProcessorRecorder.h */; };
-		46E8892330BE2F5F00DBBCE9 /* SndAudioProcessorReverb.h in Headers */ = {isa = PBXBuildFile; fileRef = 4668E14B30BE29F70002C2A0 /* SndAudioProcessorReverb.h */; };
-		46E8892430BE2F5F00DBBCE9 /* SndAudioProcessorToneGenerator.h in Headers */ = {isa = PBXBuildFile; fileRef = 4668E14C30BE29F70002C2A0 /* SndAudioProcessorToneGenerator.h */; };
-		46E8892530BE2F5F00DBBCE9 /* SndBreakpoint.h in Headers */ = {isa = PBXBuildFile; fileRef = 4668E14D30BE29F70002C2A0 /* SndBreakpoint.h */; };
-		46E8892630BE2F5F00DBBCE9 /* SndConditionLock.h in Headers */ = {isa = PBXBuildFile; fileRef = 4668E14E30BE29F70002C2A0 /* SndConditionLock.h */; };
-		46E8892730BE2F5F00DBBCE9 /* SndDisplayData.h in Headers */ = {isa = PBXBuildFile; fileRef = 4668E14F30BE29F70002C2A0 /* SndDisplayData.h */; };
-		46E8892830BE2F5F00DBBCE9 /* SndDisplayDataList.h in Headers */ = {isa = PBXBuildFile; fileRef = 4668E15030BE29F70002C2A0 /* SndDisplayDataList.h */; };
-		46E8892930BE2F5F00DBBCE9 /* SndEnvelope.h in Headers */ = {isa = PBXBuildFile; fileRef = 4668E15130BE29F70002C2A0 /* SndEnvelope.h */; };
-		46E8892A30BE2F5F00DBBCE9 /* SndError.h in Headers */ = {isa = PBXBuildFile; fileRef = 4668E15230BE29F70002C2A0 /* SndError.h */; };
-		46E8892B30BE2F5F00DBBCE9 /* Sndfilterkit.h in Headers */ = {isa = PBXBuildFile; fileRef = 4668E15330BE29F70002C2A0 /* Sndfilterkit.h */; };
-		46E8892C30BE2F5F00DBBCE9 /* SndFormat.h in Headers */ = {isa = PBXBuildFile; fileRef = 4668E15430BE29F70002C2A0 /* SndFormat.h */; };
-		46E8892D30BE2F5F00DBBCE9 /* SndFunctions.h in Headers */ = {isa = PBXBuildFile; fileRef = 4668E15530BE29F70002C2A0 /* SndFunctions.h */; };
-		46E8892E30BE2F5F00DBBCE9 /* SndKit.h in Headers */ = {isa = PBXBuildFile; fileRef = 4668E15630BE29F70002C2A0 /* SndKit.h */; };
-		46E8892F30BE2F5F00DBBCE9 /* Sndlargefilter.h in Headers */ = {isa = PBXBuildFile; fileRef = 4668E15730BE29F70002C2A0 /* Sndlargefilter.h */; };
-		46E8893030BE2F5F00DBBCE9 /* SndMeter.h in Headers */ = {isa = PBXBuildFile; fileRef = 4668E15830BE29F70002C2A0 /* SndMeter.h */; };
-		46E8893130BE2F5F00DBBCE9 /* SndMP3.h in Headers */ = {isa = PBXBuildFile; fileRef = 4668E15930BE29F70002C2A0 /* SndMP3.h */; };
-		46E8893230BE2F5F00DBBCE9 /* SndMuLaw.h in Headers */ = {isa = PBXBuildFile; fileRef = 4668E15A30BE29F70002C2A0 /* SndMuLaw.h */; };
-		46E8893330BE2F5F00DBBCE9 /* SndOnDisk.h in Headers */ = {isa = PBXBuildFile; fileRef = 4668E15B30BE29F70002C2A0 /* SndOnDisk.h */; };
-		46E8893430BE2F5F00DBBCE9 /* SndPasteboard.h in Headers */ = {isa = PBXBuildFile; fileRef = 4668E15C30BE29F70002C2A0 /* SndPasteboard.h */; };
-		46E8893530BE2F5F00DBBCE9 /* SndPerformance.h in Headers */ = {isa = PBXBuildFile; fileRef = 4668E15D30BE29F70002C2A0 /* SndPerformance.h */; };
-		46E8893630BE2F5F00DBBCE9 /* SndPlayer.h in Headers */ = {isa = PBXBuildFile; fileRef = 4668E15E30BE29F70002C2A0 /* SndPlayer.h */; };
-		46E8893730BE2F5F00DBBCE9 /* SndResample.h in Headers */ = {isa = PBXBuildFile; fileRef = 4668E15F30BE29F70002C2A0 /* SndResample.h */; };
-		46E8893830BE2F5F00DBBCE9 /* SndReverbAllpassFilter.h in Headers */ = {isa = PBXBuildFile; fileRef = 4668E16030BE29F70002C2A0 /* SndReverbAllpassFilter.h */; };
-		46E8893930BE2F5F00DBBCE9 /* SndReverbCombFilter.h in Headers */ = {isa = PBXBuildFile; fileRef = 4668E16130BE29F70002C2A0 /* SndReverbCombFilter.h */; };
-		46E8893A30BE2F5F00DBBCE9 /* Sndsmallfilter.h in Headers */ = {isa = PBXBuildFile; fileRef = 4668E16230BE29F70002C2A0 /* Sndsmallfilter.h */; };
-		46E8893B30BE2F5F00DBBCE9 /* SndStreamArchitectureView.h in Headers */ = {isa = PBXBuildFile; fileRef = 4668E16330BE29F70002C2A0 /* SndStreamArchitectureView.h */; };
-		46E8893C30BE2F5F00DBBCE9 /* SndStreamClient.h in Headers */ = {isa = PBXBuildFile; fileRef = 4668E16430BE29F70002C2A0 /* SndStreamClient.h */; };
-		46E8893D30BE2F5F00DBBCE9 /* SndStreamInput.h in Headers */ = {isa = PBXBuildFile; fileRef = 4668E16530BE29F70002C2A0 /* SndStreamInput.h */; };
-		46E8893E30BE2F5F00DBBCE9 /* SndStreamManager.h in Headers */ = {isa = PBXBuildFile; fileRef = 4668E16630BE29F70002C2A0 /* SndStreamManager.h */; };
-		46E8893F30BE2F5F00DBBCE9 /* SndStreamMixer.h in Headers */ = {isa = PBXBuildFile; fileRef = 4668E16730BE29F70002C2A0 /* SndStreamMixer.h */; };
-		46E8894030BE2F5F00DBBCE9 /* SndStreamRecorder.h in Headers */ = {isa = PBXBuildFile; fileRef = 4668E16830BE29F70002C2A0 /* SndStreamRecorder.h */; };
-		46E8894130BE2F5F00DBBCE9 /* SndStretchableScroller.h in Headers */ = {isa = PBXBuildFile; fileRef = 4668E16930BE29F70002C2A0 /* SndStretchableScroller.h */; };
-		46E8894230BE2F5F00DBBCE9 /* SndTable.h in Headers */ = {isa = PBXBuildFile; fileRef = 4668E16A30BE29F70002C2A0 /* SndTable.h */; };
-		46E8894330BE2F5F00DBBCE9 /* SndView.h in Headers */ = {isa = PBXBuildFile; fileRef = 4668E16B30BE29F70002C2A0 /* SndView.h */; };
-		46E8894430BE2F6E00DBBCE9 /* SndEndianFunctions.c in Sources */ = {isa = PBXBuildFile; fileRef = 4668E19B30BE2A3D0002C2A0 /* SndEndianFunctions.c */; };
-		46E8894530BE2F6E00DBBCE9 /* SndEndianFunctions.h in Headers */ = {isa = PBXBuildFile; fileRef = 4668E19C30BE2A3D0002C2A0 /* SndEndianFunctions.h */; };
-		46E8894630BE2F6E00DBBCE9 /* tuning.h in Headers */ = {isa = PBXBuildFile; fileRef = 4668E19D30BE2A3D0002C2A0 /* tuning.h */; };
-		46E8894730BE2F6E00DBBCE9 /* vDSP.h in Headers */ = {isa = PBXBuildFile; fileRef = 4668E19E30BE2A3D0002C2A0 /* vDSP.h */; };
-		46E8894830BE2F6E00DBBCE9 /* vDSP.c in Sources */ = {isa = PBXBuildFile; fileRef = F57DC07530BDC66101F109B3 /* vDSP.c */; };
+		46E888E430BE2F0900DBBCE9 /* SndKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 47AA000230BEF00000DBBCE9 /* SndKit.framework */; };
 		46E8894930BE2F7E00DBBCE9 /* SndAudioProcessorInspector.nib in Resources */ = {isa = PBXBuildFile; fileRef = F57DC0DF30BDC99201F109B3 /* SndAudioProcessorInspector.nib */; };
+		47AA001030BEF00000DBBCE9 /* fft.c in Sources */ = {isa = PBXBuildFile; fileRef = F57DBE7230BDBECD01F109B3 /* fft.c */; };
+		47AA001130BEF00000DBBCE9 /* Resound_main.m in Sources */ = {isa = PBXBuildFile; fileRef = F57DBE7430BDBECD01F109B3 /* Resound_main.m */; };
+		47AA001330BEF00000DBBCE9 /* ResoundNibs.m in Sources */ = {isa = PBXBuildFile; fileRef = 47AA001230BEF00000DBBCE9 /* ResoundNibs.m */; };
+		47AA001630BEF00000DBBCE9 /* Sound-ResoundSound.m in Sources */ = {isa = PBXBuildFile; fileRef = 47AA001530BEF00000DBBCE9 /* Sound-ResoundSound.m */; };
+
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
-		46E8894B30BE2FAE00DBBCE9 /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = F57DBF5730BDBECD01F109B3 /* Project object */;
-			proxyType = 1;
-			remoteGlobalIDString = 46E887A930BE2EDF00DBBCE9;
-			remoteInfo = SndKit;
-		};
 		46E8894E30BE2FB200DBBCE9 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = F57DBF5730BDBECD01F109B3 /* Project object */;
@@ -214,85 +113,7 @@
 
 /* Begin PBXFileReference section */
 		460EE7EF30BE37DB004E485B /* Resound.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Resound.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		4668E10B30BE281B0002C2A0 /* SndAudioBufferQueue.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = SndAudioBufferQueue.m; path = ../third_party/MusicKit/MusicKit/Frameworks/SndKit/SndAudioBufferQueue.m; sourceTree = SOURCE_ROOT; };
-		4668E10D30BE28C50002C2A0 /* SndAudioFader.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = SndAudioFader.m; path = ../third_party/MusicKit/MusicKit/Frameworks/SndKit/SndAudioFader.m; sourceTree = SOURCE_ROOT; };
-		4668E10E30BE28C50002C2A0 /* SndAudioProcessor.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = SndAudioProcessor.m; path = ../third_party/MusicKit/MusicKit/Frameworks/SndKit/SndAudioProcessor.m; sourceTree = SOURCE_ROOT; };
-		4668E10F30BE28C50002C2A0 /* SndAudioProcessorChain.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = SndAudioProcessorChain.m; path = ../third_party/MusicKit/MusicKit/Frameworks/SndKit/SndAudioProcessorChain.m; sourceTree = SOURCE_ROOT; };
-		4668E11030BE28C50002C2A0 /* SndAudioProcessorFlanger.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = SndAudioProcessorFlanger.m; path = ../third_party/MusicKit/MusicKit/Frameworks/SndKit/SndAudioProcessorFlanger.m; sourceTree = SOURCE_ROOT; };
-		4668E11130BE28C50002C2A0 /* SndAudioProcessorRecorder.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = SndAudioProcessorRecorder.m; path = ../third_party/MusicKit/MusicKit/Frameworks/SndKit/SndAudioProcessorRecorder.m; sourceTree = SOURCE_ROOT; };
-		4668E11230BE28C50002C2A0 /* SndAudioProcessorToneGenerator.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = SndAudioProcessorToneGenerator.m; path = ../third_party/MusicKit/MusicKit/Frameworks/SndKit/SndAudioProcessorToneGenerator.m; sourceTree = SOURCE_ROOT; };
-		4668E11330BE28C50002C2A0 /* SndConditionLock.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = SndConditionLock.m; path = ../third_party/MusicKit/MusicKit/Frameworks/SndKit/SndConditionLock.m; sourceTree = SOURCE_ROOT; };
-		4668E11430BE28C50002C2A0 /* SndDisplayData.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = SndDisplayData.m; path = ../third_party/MusicKit/MusicKit/Frameworks/SndKit/SndDisplayData.m; sourceTree = SOURCE_ROOT; };
-		4668E11530BE28C50002C2A0 /* SndDisplayDataList.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = SndDisplayDataList.m; path = ../third_party/MusicKit/MusicKit/Frameworks/SndKit/SndDisplayDataList.m; sourceTree = SOURCE_ROOT; };
-		4668E11630BE28C50002C2A0 /* SndError.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = SndError.m; path = ../third_party/MusicKit/MusicKit/Frameworks/SndKit/SndError.m; sourceTree = SOURCE_ROOT; };
-		4668E11730BE28C50002C2A0 /* Sndfilterkit.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = Sndfilterkit.m; path = ../third_party/MusicKit/MusicKit/Frameworks/SndKit/Sndfilterkit.m; sourceTree = SOURCE_ROOT; };
-		4668E11830BE28C50002C2A0 /* SndMeter.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = SndMeter.m; path = ../third_party/MusicKit/MusicKit/Frameworks/SndKit/SndMeter.m; sourceTree = SOURCE_ROOT; };
-		4668E11930BE28C50002C2A0 /* SndMP3.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = SndMP3.m; path = ../third_party/MusicKit/MusicKit/Frameworks/SndKit/SndMP3.m; sourceTree = SOURCE_ROOT; };
-		4668E11A30BE28C50002C2A0 /* SndOnDisk.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = SndOnDisk.m; path = ../third_party/MusicKit/MusicKit/Frameworks/SndKit/SndOnDisk.m; sourceTree = SOURCE_ROOT; };
-		4668E11B30BE28C50002C2A0 /* SndPlayer.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = SndPlayer.m; path = ../third_party/MusicKit/MusicKit/Frameworks/SndKit/SndPlayer.m; sourceTree = SOURCE_ROOT; };
-		4668E11C30BE28C50002C2A0 /* SndResample.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = SndResample.m; path = ../third_party/MusicKit/MusicKit/Frameworks/SndKit/SndResample.m; sourceTree = SOURCE_ROOT; };
-		4668E11D30BE28C50002C2A0 /* SndReverbAllpassFilter.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = SndReverbAllpassFilter.m; path = ../third_party/MusicKit/MusicKit/Frameworks/SndKit/SndReverbAllpassFilter.m; sourceTree = SOURCE_ROOT; };
-		4668E11E30BE28C50002C2A0 /* SndReverbCombFilter.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = SndReverbCombFilter.m; path = ../third_party/MusicKit/MusicKit/Frameworks/SndKit/SndReverbCombFilter.m; sourceTree = SOURCE_ROOT; };
-		4668E11F30BE28C50002C2A0 /* SndStreamClient.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = SndStreamClient.m; path = ../third_party/MusicKit/MusicKit/Frameworks/SndKit/SndStreamClient.m; sourceTree = SOURCE_ROOT; };
-		4668E12030BE28C50002C2A0 /* SndStreamManager.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = SndStreamManager.m; path = ../third_party/MusicKit/MusicKit/Frameworks/SndKit/SndStreamManager.m; sourceTree = SOURCE_ROOT; };
-		4668E12130BE28C50002C2A0 /* SndStreamMixer.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = SndStreamMixer.m; path = ../third_party/MusicKit/MusicKit/Frameworks/SndKit/SndStreamMixer.m; sourceTree = SOURCE_ROOT; };
-		4668E12230BE28C50002C2A0 /* SndStreamRecorder.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = SndStreamRecorder.m; path = ../third_party/MusicKit/MusicKit/Frameworks/SndKit/SndStreamRecorder.m; sourceTree = SOURCE_ROOT; };
-		4668E12330BE28C50002C2A0 /* SndStretchableScroller.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = SndStretchableScroller.m; path = ../third_party/MusicKit/MusicKit/Frameworks/SndKit/SndStretchableScroller.m; sourceTree = SOURCE_ROOT; };
-		4668E12430BE28C50002C2A0 /* SndView.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = SndView.m; path = ../third_party/MusicKit/MusicKit/Frameworks/SndKit/SndView.m; sourceTree = SOURCE_ROOT; };
-		4668E13D30BE29F70002C2A0 /* denormals.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = denormals.h; path = ../third_party/MusicKit/MusicKit/Frameworks/SndKit/denormals.h; sourceTree = SOURCE_ROOT; };
-		4668E13E30BE29F70002C2A0 /* Snd.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = Snd.h; path = ../third_party/MusicKit/MusicKit/Frameworks/SndKit/Snd.h; sourceTree = SOURCE_ROOT; };
-		4668E13F30BE29F70002C2A0 /* SndAudioBuffer.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = SndAudioBuffer.h; path = ../third_party/MusicKit/MusicKit/Frameworks/SndKit/SndAudioBuffer.h; sourceTree = SOURCE_ROOT; };
-		4668E14030BE29F70002C2A0 /* SndAudioBufferQueue.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = SndAudioBufferQueue.h; path = ../third_party/MusicKit/MusicKit/Frameworks/SndKit/SndAudioBufferQueue.h; sourceTree = SOURCE_ROOT; };
-		4668E14130BE29F70002C2A0 /* SndAudioFader.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = SndAudioFader.h; path = ../third_party/MusicKit/MusicKit/Frameworks/SndKit/SndAudioFader.h; sourceTree = SOURCE_ROOT; };
-		4668E14230BE29F70002C2A0 /* SndAudioProcessor.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = SndAudioProcessor.h; path = ../third_party/MusicKit/MusicKit/Frameworks/SndKit/SndAudioProcessor.h; sourceTree = SOURCE_ROOT; };
-		4668E14330BE29F70002C2A0 /* SndAudioProcessorChain.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = SndAudioProcessorChain.h; path = ../third_party/MusicKit/MusicKit/Frameworks/SndKit/SndAudioProcessorChain.h; sourceTree = SOURCE_ROOT; };
-		4668E14430BE29F70002C2A0 /* SndAudioProcessorDelay.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = SndAudioProcessorDelay.h; path = ../third_party/MusicKit/MusicKit/Frameworks/SndKit/SndAudioProcessorDelay.h; sourceTree = SOURCE_ROOT; };
-		4668E14530BE29F70002C2A0 /* SndAudioProcessorDistortion.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = SndAudioProcessorDistortion.h; path = ../third_party/MusicKit/MusicKit/Frameworks/SndKit/SndAudioProcessorDistortion.h; sourceTree = SOURCE_ROOT; };
-		4668E14630BE29F70002C2A0 /* SndAudioProcessorFlanger.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = SndAudioProcessorFlanger.h; path = ../third_party/MusicKit/MusicKit/Frameworks/SndKit/SndAudioProcessorFlanger.h; sourceTree = SOURCE_ROOT; };
-		4668E14730BE29F70002C2A0 /* SndAudioProcessorInspector.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = SndAudioProcessorInspector.h; path = ../third_party/MusicKit/MusicKit/Frameworks/SndKit/SndAudioProcessorInspector.h; sourceTree = SOURCE_ROOT; };
-		4668E14830BE29F70002C2A0 /* SndAudioProcessorMP3Encoder.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = SndAudioProcessorMP3Encoder.h; path = ../third_party/MusicKit/MusicKit/Frameworks/SndKit/SndAudioProcessorMP3Encoder.h; sourceTree = SOURCE_ROOT; };
-		4668E14930BE29F70002C2A0 /* SndAudioProcessorNoiseGate.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = SndAudioProcessorNoiseGate.h; path = ../third_party/MusicKit/MusicKit/Frameworks/SndKit/SndAudioProcessorNoiseGate.h; sourceTree = SOURCE_ROOT; };
-		4668E14A30BE29F70002C2A0 /* SndAudioProcessorRecorder.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = SndAudioProcessorRecorder.h; path = ../third_party/MusicKit/MusicKit/Frameworks/SndKit/SndAudioProcessorRecorder.h; sourceTree = SOURCE_ROOT; };
-		4668E14B30BE29F70002C2A0 /* SndAudioProcessorReverb.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = SndAudioProcessorReverb.h; path = ../third_party/MusicKit/MusicKit/Frameworks/SndKit/SndAudioProcessorReverb.h; sourceTree = SOURCE_ROOT; };
-		4668E14C30BE29F70002C2A0 /* SndAudioProcessorToneGenerator.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = SndAudioProcessorToneGenerator.h; path = ../third_party/MusicKit/MusicKit/Frameworks/SndKit/SndAudioProcessorToneGenerator.h; sourceTree = SOURCE_ROOT; };
-		4668E14D30BE29F70002C2A0 /* SndBreakpoint.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = SndBreakpoint.h; path = ../third_party/MusicKit/MusicKit/Frameworks/SndKit/SndBreakpoint.h; sourceTree = SOURCE_ROOT; };
-		4668E14E30BE29F70002C2A0 /* SndConditionLock.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = SndConditionLock.h; path = ../third_party/MusicKit/MusicKit/Frameworks/SndKit/SndConditionLock.h; sourceTree = SOURCE_ROOT; };
-		4668E14F30BE29F70002C2A0 /* SndDisplayData.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = SndDisplayData.h; path = ../third_party/MusicKit/MusicKit/Frameworks/SndKit/SndDisplayData.h; sourceTree = SOURCE_ROOT; };
-		4668E15030BE29F70002C2A0 /* SndDisplayDataList.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = SndDisplayDataList.h; path = ../third_party/MusicKit/MusicKit/Frameworks/SndKit/SndDisplayDataList.h; sourceTree = SOURCE_ROOT; };
-		4668E15130BE29F70002C2A0 /* SndEnvelope.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = SndEnvelope.h; path = ../third_party/MusicKit/MusicKit/Frameworks/SndKit/SndEnvelope.h; sourceTree = SOURCE_ROOT; };
-		4668E15230BE29F70002C2A0 /* SndError.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = SndError.h; path = ../third_party/MusicKit/MusicKit/Frameworks/SndKit/SndError.h; sourceTree = SOURCE_ROOT; };
-		4668E15330BE29F70002C2A0 /* Sndfilterkit.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = Sndfilterkit.h; path = ../third_party/MusicKit/MusicKit/Frameworks/SndKit/Sndfilterkit.h; sourceTree = SOURCE_ROOT; };
-		4668E15430BE29F70002C2A0 /* SndFormat.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = SndFormat.h; path = ../third_party/MusicKit/MusicKit/Frameworks/SndKit/SndFormat.h; sourceTree = SOURCE_ROOT; };
-		4668E15530BE29F70002C2A0 /* SndFunctions.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = SndFunctions.h; path = ../third_party/MusicKit/MusicKit/Frameworks/SndKit/SndFunctions.h; sourceTree = SOURCE_ROOT; };
-		4668E15630BE29F70002C2A0 /* SndKit.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = SndKit.h; path = ../third_party/MusicKit/MusicKit/Frameworks/SndKit/SndKit.h; sourceTree = SOURCE_ROOT; };
-		4668E15730BE29F70002C2A0 /* Sndlargefilter.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = Sndlargefilter.h; path = ../third_party/MusicKit/MusicKit/Frameworks/SndKit/Sndlargefilter.h; sourceTree = SOURCE_ROOT; };
-		4668E15830BE29F70002C2A0 /* SndMeter.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = SndMeter.h; path = ../third_party/MusicKit/MusicKit/Frameworks/SndKit/SndMeter.h; sourceTree = SOURCE_ROOT; };
-		4668E15930BE29F70002C2A0 /* SndMP3.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = SndMP3.h; path = ../third_party/MusicKit/MusicKit/Frameworks/SndKit/SndMP3.h; sourceTree = SOURCE_ROOT; };
-		4668E15A30BE29F70002C2A0 /* SndMuLaw.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = SndMuLaw.h; path = ../third_party/MusicKit/MusicKit/Frameworks/SndKit/SndMuLaw.h; sourceTree = SOURCE_ROOT; };
-		4668E15B30BE29F70002C2A0 /* SndOnDisk.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = SndOnDisk.h; path = ../third_party/MusicKit/MusicKit/Frameworks/SndKit/SndOnDisk.h; sourceTree = SOURCE_ROOT; };
-		4668E15C30BE29F70002C2A0 /* SndPasteboard.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = SndPasteboard.h; path = ../third_party/MusicKit/MusicKit/Frameworks/SndKit/SndPasteboard.h; sourceTree = SOURCE_ROOT; };
-		4668E15D30BE29F70002C2A0 /* SndPerformance.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = SndPerformance.h; path = ../third_party/MusicKit/MusicKit/Frameworks/SndKit/SndPerformance.h; sourceTree = SOURCE_ROOT; };
-		4668E15E30BE29F70002C2A0 /* SndPlayer.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = SndPlayer.h; path = ../third_party/MusicKit/MusicKit/Frameworks/SndKit/SndPlayer.h; sourceTree = SOURCE_ROOT; };
-		4668E15F30BE29F70002C2A0 /* SndResample.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = SndResample.h; path = ../third_party/MusicKit/MusicKit/Frameworks/SndKit/SndResample.h; sourceTree = SOURCE_ROOT; };
-		4668E16030BE29F70002C2A0 /* SndReverbAllpassFilter.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = SndReverbAllpassFilter.h; path = ../third_party/MusicKit/MusicKit/Frameworks/SndKit/SndReverbAllpassFilter.h; sourceTree = SOURCE_ROOT; };
-		4668E16130BE29F70002C2A0 /* SndReverbCombFilter.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = SndReverbCombFilter.h; path = ../third_party/MusicKit/MusicKit/Frameworks/SndKit/SndReverbCombFilter.h; sourceTree = SOURCE_ROOT; };
-		4668E16230BE29F70002C2A0 /* Sndsmallfilter.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = Sndsmallfilter.h; path = ../third_party/MusicKit/MusicKit/Frameworks/SndKit/Sndsmallfilter.h; sourceTree = SOURCE_ROOT; };
-		4668E16330BE29F70002C2A0 /* SndStreamArchitectureView.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = SndStreamArchitectureView.h; path = ../third_party/MusicKit/MusicKit/Frameworks/SndKit/SndStreamArchitectureView.h; sourceTree = SOURCE_ROOT; };
-		4668E16430BE29F70002C2A0 /* SndStreamClient.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = SndStreamClient.h; path = ../third_party/MusicKit/MusicKit/Frameworks/SndKit/SndStreamClient.h; sourceTree = SOURCE_ROOT; };
-		4668E16530BE29F70002C2A0 /* SndStreamInput.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = SndStreamInput.h; path = ../third_party/MusicKit/MusicKit/Frameworks/SndKit/SndStreamInput.h; sourceTree = SOURCE_ROOT; };
-		4668E16630BE29F70002C2A0 /* SndStreamManager.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = SndStreamManager.h; path = ../third_party/MusicKit/MusicKit/Frameworks/SndKit/SndStreamManager.h; sourceTree = SOURCE_ROOT; };
-		4668E16730BE29F70002C2A0 /* SndStreamMixer.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = SndStreamMixer.h; path = ../third_party/MusicKit/MusicKit/Frameworks/SndKit/SndStreamMixer.h; sourceTree = SOURCE_ROOT; };
-		4668E16830BE29F70002C2A0 /* SndStreamRecorder.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = SndStreamRecorder.h; path = ../third_party/MusicKit/MusicKit/Frameworks/SndKit/SndStreamRecorder.h; sourceTree = SOURCE_ROOT; };
-		4668E16930BE29F70002C2A0 /* SndStretchableScroller.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = SndStretchableScroller.h; path = ../third_party/MusicKit/MusicKit/Frameworks/SndKit/SndStretchableScroller.h; sourceTree = SOURCE_ROOT; };
-		4668E16A30BE29F70002C2A0 /* SndTable.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = SndTable.h; path = ../third_party/MusicKit/MusicKit/Frameworks/SndKit/SndTable.h; sourceTree = SOURCE_ROOT; };
-		4668E16B30BE29F70002C2A0 /* SndView.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = SndView.h; path = ../third_party/MusicKit/MusicKit/Frameworks/SndKit/SndView.h; sourceTree = SOURCE_ROOT; };
-		4668E19B30BE2A3D0002C2A0 /* SndEndianFunctions.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = SndEndianFunctions.c; path = ../third_party/MusicKit/MusicKit/Frameworks/SndKit/SndEndianFunctions.c; sourceTree = SOURCE_ROOT; };
-		4668E19C30BE2A3D0002C2A0 /* SndEndianFunctions.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = SndEndianFunctions.h; path = ../third_party/MusicKit/MusicKit/Frameworks/SndKit/SndEndianFunctions.h; sourceTree = SOURCE_ROOT; };
-		4668E19D30BE2A3D0002C2A0 /* tuning.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = tuning.h; path = ../third_party/MusicKit/MusicKit/Frameworks/SndKit/tuning.h; sourceTree = SOURCE_ROOT; };
-		4668E19E30BE2A3D0002C2A0 /* vDSP.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = vDSP.h; path = ../third_party/MusicKit/MusicKit/Frameworks/SndKit/vDSP.h; sourceTree = SOURCE_ROOT; };
 		4668E1B030BE2AF10002C2A0 /* Resound.app-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "Resound.app-Info.plist"; sourceTree = "<group>"; };
-		46E887AA30BE2EDF00DBBCE9 /* SndKit.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = SndKit.framework; sourceTree = BUILT_PRODUCTS_DIR; };
-		46E887AB30BE2EDF00DBBCE9 /* SndKit-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "SndKit-Info.plist"; sourceTree = "<group>"; };
 		F57DBE0430BDBECD01F109B3 /* AttributesInspector.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = AttributesInspector.m; sourceTree = "<group>"; };
 		F57DBE0630BDBECD01F109B3 /* ConsoleManager.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = ConsoleManager.m; sourceTree = "<group>"; };
 		F57DBE0830BDBECD01F109B3 /* EditController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = EditController.m; sourceTree = "<group>"; };
@@ -457,29 +278,16 @@
 		F57DBF4E30BDBECD01F109B3 /* Makefile.postamble */ = {isa = PBXFileReference; lastKnownFileType = text; path = Makefile.postamble; sourceTree = "<group>"; };
 		F57DBF5230BDBECD01F109B3 /* AppKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AppKit.framework; path = /System/Library/Frameworks/AppKit.framework; sourceTree = "<absolute>"; };
 		F57DBF5430BDBECD01F109B3 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = /System/Library/Frameworks/Foundation.framework; sourceTree = "<absolute>"; };
-		F57DC01730BDC66101F109B3 /* Snd.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; name = Snd.m; path = ../third_party/MusicKit/MusicKit/Frameworks/SndKit/Snd.m; sourceTree = SOURCE_ROOT; };
-		F57DC01930BDC66101F109B3 /* SndAudioBuffer.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; name = SndAudioBuffer.m; path = ../third_party/MusicKit/MusicKit/Frameworks/SndKit/SndAudioBuffer.m; sourceTree = SOURCE_ROOT; };
-		F57DC02330BDC66101F109B3 /* SndAudioProcessorDelay.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; name = SndAudioProcessorDelay.m; path = ../third_party/MusicKit/MusicKit/Frameworks/SndKit/SndAudioProcessorDelay.m; sourceTree = SOURCE_ROOT; };
-		F57DC02530BDC66101F109B3 /* SndAudioProcessorDistortion.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; name = SndAudioProcessorDistortion.m; path = ../third_party/MusicKit/MusicKit/Frameworks/SndKit/SndAudioProcessorDistortion.m; sourceTree = SOURCE_ROOT; };
-		F57DC02930BDC66101F109B3 /* SndAudioProcessorInspector.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; name = SndAudioProcessorInspector.m; path = ../third_party/MusicKit/MusicKit/Frameworks/SndKit/SndAudioProcessorInspector.m; sourceTree = SOURCE_ROOT; };
-		F57DC02B30BDC66101F109B3 /* SndAudioProcessorMP3Encoder.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; name = SndAudioProcessorMP3Encoder.m; path = ../third_party/MusicKit/MusicKit/Frameworks/SndKit/SndAudioProcessorMP3Encoder.m; sourceTree = SOURCE_ROOT; };
-		F57DC02D30BDC66101F109B3 /* SndAudioProcessorNoiseGate.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; name = SndAudioProcessorNoiseGate.m; path = ../third_party/MusicKit/MusicKit/Frameworks/SndKit/SndAudioProcessorNoiseGate.m; sourceTree = SOURCE_ROOT; };
-		F57DC03130BDC66101F109B3 /* SndAudioProcessorReverb.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; name = SndAudioProcessorReverb.m; path = ../third_party/MusicKit/MusicKit/Frameworks/SndKit/SndAudioProcessorReverb.m; sourceTree = SOURCE_ROOT; };
-		F57DC03530BDC66101F109B3 /* SndBreakpoint.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; name = SndBreakpoint.m; path = ../third_party/MusicKit/MusicKit/Frameworks/SndKit/SndBreakpoint.m; sourceTree = SOURCE_ROOT; };
-		F57DC03830BDC66101F109B3 /* SndConvert.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; name = SndConvert.m; path = ../third_party/MusicKit/MusicKit/Frameworks/SndKit/SndConvert.m; sourceTree = SOURCE_ROOT; };
-		F57DC03D30BDC66101F109B3 /* SndEditing.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; name = SndEditing.m; path = ../third_party/MusicKit/MusicKit/Frameworks/SndKit/SndEditing.m; sourceTree = SOURCE_ROOT; };
-		F57DC04130BDC66101F109B3 /* SndEnvelope.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; name = SndEnvelope.m; path = ../third_party/MusicKit/MusicKit/Frameworks/SndKit/SndEnvelope.m; sourceTree = SOURCE_ROOT; };
-		F57DC04430BDC66101F109B3 /* SndFileIO.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; name = SndFileIO.m; path = ../third_party/MusicKit/MusicKit/Frameworks/SndKit/SndFileIO.m; sourceTree = SOURCE_ROOT; };
-		F57DC04930BDC66101F109B3 /* SndFunctions.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; name = SndFunctions.m; path = ../third_party/MusicKit/MusicKit/Frameworks/SndKit/SndFunctions.m; sourceTree = SOURCE_ROOT; };
-		F57DC05130BDC66101F109B3 /* SndMuLaw.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; name = SndMuLaw.m; path = ../third_party/MusicKit/MusicKit/Frameworks/SndKit/SndMuLaw.m; sourceTree = SOURCE_ROOT; };
-		F57DC05530BDC66101F109B3 /* SndPasteboard.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; name = SndPasteboard.m; path = ../third_party/MusicKit/MusicKit/Frameworks/SndKit/SndPasteboard.m; sourceTree = SOURCE_ROOT; };
-		F57DC05730BDC66101F109B3 /* SndPerformance.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; name = SndPerformance.m; path = ../third_party/MusicKit/MusicKit/Frameworks/SndKit/SndPerformance.m; sourceTree = SOURCE_ROOT; };
-		F57DC05A30BDC66101F109B3 /* SndPlaying.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; name = SndPlaying.m; path = ../third_party/MusicKit/MusicKit/Frameworks/SndKit/SndPlaying.m; sourceTree = SOURCE_ROOT; };
-		F57DC06330BDC66101F109B3 /* SndStreamArchitectureView.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; name = SndStreamArchitectureView.m; path = ../third_party/MusicKit/MusicKit/Frameworks/SndKit/SndStreamArchitectureView.m; sourceTree = SOURCE_ROOT; };
-		F57DC06730BDC66101F109B3 /* SndStreamInput.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; name = SndStreamInput.m; path = ../third_party/MusicKit/MusicKit/Frameworks/SndKit/SndStreamInput.m; sourceTree = SOURCE_ROOT; };
-		F57DC07130BDC66101F109B3 /* SndTable.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; name = SndTable.m; path = ../third_party/MusicKit/MusicKit/Frameworks/SndKit/SndTable.m; sourceTree = SOURCE_ROOT; };
-		F57DC07530BDC66101F109B3 /* vDSP.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = vDSP.c; path = ../third_party/MusicKit/MusicKit/Frameworks/SndKit/vDSP.c; sourceTree = SOURCE_ROOT; };
-		F57DC0E030BDC99201F109B3 /* English */ = {isa = PBXFileReference; lastKnownFileType = wrapper.nib; name = English; path = ../third_party/MusicKit/MusicKit/Frameworks/SndKit/English.lproj/SndAudioProcessorInspector.nib; sourceTree = "<absolute>"; };
+		47AA000130BEF00000DBBCE9 /* MusicKit.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = wrapper.cfbundle; name = MusicKit.xcodeproj; path = ../third_party/MusicKit/MusicKit/MusicKit.xcodeproj; sourceTree = SOURCE_ROOT; };
+		47AA000230BEF00000DBBCE9 /* SndKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SndKit.framework; path = ../third_party/MusicKit/MusicKit/build/Deployment/SndKit.framework; sourceTree = SOURCE_ROOT; };
+
+		47AA001230BEF00000DBBCE9 /* ResoundNibs.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = ResoundNibs.m; sourceTree = "<group>"; };
+		47AA001430BEF00000DBBCE9 /* ResoundNibs.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ResoundNibs.h; sourceTree = "<group>"; };
+		47AA001530BEF00000DBBCE9 /* Sound-ResoundSound.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = Sound-ResoundSound.m; sourceTree = "<group>"; };
+		47AA001730BEF00000DBBCE9 /* Sound-ResoundSound.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Sound-ResoundSound.h; sourceTree = "<group>"; };
+
+		47AA002130BEF00000DBBCE9 /* ResoundPrefix.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc.h; path = ResoundPrefix.h; sourceTree = "<group>"; };
+
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -490,13 +298,6 @@
 				46E888E230BE2F0900DBBCE9 /* AppKit.framework in Frameworks */,
 				46E888E330BE2F0900DBBCE9 /* Foundation.framework in Frameworks */,
 				46E888E430BE2F0900DBBCE9 /* SndKit.framework in Frameworks */,
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-		46E887A830BE2EDF00DBBCE9 /* Frameworks */ = {
-			isa = PBXFrameworksBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -517,7 +318,6 @@
 				F57DBF4F30BDBECD01F109B3 /* External Frameworks and Libraries */,
 				F57DBE0130BDBECD01F109B3 /* Products */,
 				4668E1B030BE2AF10002C2A0 /* Resound.app-Info.plist */,
-				46E887AB30BE2EDF00DBBCE9 /* SndKit-Info.plist */,
 			);
 			name = Resound;
 			sourceTree = "<group>";
@@ -525,7 +325,6 @@
 		F57DBE0130BDBECD01F109B3 /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				46E887AA30BE2EDF00DBBCE9 /* SndKit.framework */,
 				460EE7EF30BE37DB004E485B /* Resound.app */,
 			);
 			name = Products;
@@ -534,6 +333,7 @@
 		F57DBE0330BDBECD01F109B3 /* Classes */ = {
 			isa = PBXGroup;
 			children = (
+				47AA001230BEF00000DBBCE9 /* ResoundNibs.m */,
 				F57DBE0430BDBECD01F109B3 /* AttributesInspector.m */,
 				F57DBE0630BDBECD01F109B3 /* ConsoleManager.m */,
 				F57DBE0830BDBECD01F109B3 /* EditController.m */,
@@ -567,6 +367,9 @@
 		F57DBE3830BDBECD01F109B3 /* Headers */ = {
 			isa = PBXGroup;
 			children = (
+				47AA002130BEF00000DBBCE9 /* ResoundPrefix.h */,
+				47AA001430BEF00000DBBCE9 /* ResoundNibs.h */,
+				47AA001730BEF00000DBBCE9 /* Sound-ResoundSound.h */,
 				F57DBE3930BDBECD01F109B3 /* AttributesInspector.h */,
 				F57DBE3B30BDBECD01F109B3 /* ConsoleManager.h */,
 				F57DBE3D30BDBECD01F109B3 /* EditController.h */,
@@ -602,6 +405,7 @@
 		F57DBE7130BDBECD01F109B3 /* Other Sources */ = {
 			isa = PBXGroup;
 			children = (
+				47AA001530BEF00000DBBCE9 /* Sound-ResoundSound.m */,
 				F57DBE7230BDBECD01F109B3 /* fft.c */,
 				F57DBE7430BDBECD01F109B3 /* Resound_main.m */,
 			);
@@ -686,8 +490,8 @@
 		F57DBED530BDBECD01F109B3 /* Subprojects */ = {
 			isa = PBXGroup;
 			children = (
-				F57DC0D930BDC6FD01F109B3 /* third party */,
 				F57DBED630BDBECD01F109B3 /* FileType */,
+				47AA000130BEF00000DBBCE9 /* MusicKit.xcodeproj */,
 			);
 			name = Subprojects;
 			sourceTree = "<group>";
@@ -804,223 +608,19 @@
 			children = (
 				F57DBF5230BDBECD01F109B3 /* AppKit.framework */,
 				F57DBF5430BDBECD01F109B3 /* Foundation.framework */,
+				47AA000230BEF00000DBBCE9 /* SndKit.framework */,
 			);
 			name = "External Frameworks and Libraries";
 			sourceTree = "<group>";
 		};
-		F57DC0D930BDC6FD01F109B3 /* third party */ = {
-			isa = PBXGroup;
-			children = (
-				F57DC0DA30BDC71201F109B3 /* SndKit */,
-			);
-			name = "third party";
-			sourceTree = "<group>";
-		};
-		F57DC0DA30BDC71201F109B3 /* SndKit */ = {
-			isa = PBXGroup;
-			children = (
-				F57DC0DB30BDC72301F109B3 /* Classes */,
-				F57DC0DC30BDC7C201F109B3 /* Headers */,
-				F57DC0DD30BDC82601F109B3 /* Other Sources */,
-				F57DC0E230BDC9AD01F109B3 /* Interfaces */,
-			);
-			name = SndKit;
-			sourceTree = "<group>";
-		};
-		F57DC0DB30BDC72301F109B3 /* Classes */ = {
-			isa = PBXGroup;
-			children = (
-				4668E10B30BE281B0002C2A0 /* SndAudioBufferQueue.m */,
-				F57DC01730BDC66101F109B3 /* Snd.m */,
-				F57DC01930BDC66101F109B3 /* SndAudioBuffer.m */,
-				4668E10D30BE28C50002C2A0 /* SndAudioFader.m */,
-				4668E10E30BE28C50002C2A0 /* SndAudioProcessor.m */,
-				4668E10F30BE28C50002C2A0 /* SndAudioProcessorChain.m */,
-				4668E11030BE28C50002C2A0 /* SndAudioProcessorFlanger.m */,
-				4668E11130BE28C50002C2A0 /* SndAudioProcessorRecorder.m */,
-				4668E11230BE28C50002C2A0 /* SndAudioProcessorToneGenerator.m */,
-				4668E11330BE28C50002C2A0 /* SndConditionLock.m */,
-				4668E11430BE28C50002C2A0 /* SndDisplayData.m */,
-				4668E11530BE28C50002C2A0 /* SndDisplayDataList.m */,
-				4668E11630BE28C50002C2A0 /* SndError.m */,
-				4668E11730BE28C50002C2A0 /* Sndfilterkit.m */,
-				4668E11830BE28C50002C2A0 /* SndMeter.m */,
-				4668E11930BE28C50002C2A0 /* SndMP3.m */,
-				4668E11A30BE28C50002C2A0 /* SndOnDisk.m */,
-				4668E11B30BE28C50002C2A0 /* SndPlayer.m */,
-				4668E11C30BE28C50002C2A0 /* SndResample.m */,
-				4668E11D30BE28C50002C2A0 /* SndReverbAllpassFilter.m */,
-				4668E11E30BE28C50002C2A0 /* SndReverbCombFilter.m */,
-				4668E11F30BE28C50002C2A0 /* SndStreamClient.m */,
-				4668E12030BE28C50002C2A0 /* SndStreamManager.m */,
-				4668E12130BE28C50002C2A0 /* SndStreamMixer.m */,
-				4668E12230BE28C50002C2A0 /* SndStreamRecorder.m */,
-				4668E12330BE28C50002C2A0 /* SndStretchableScroller.m */,
-				4668E12430BE28C50002C2A0 /* SndView.m */,
-				F57DC02330BDC66101F109B3 /* SndAudioProcessorDelay.m */,
-				F57DC02530BDC66101F109B3 /* SndAudioProcessorDistortion.m */,
-				F57DC02930BDC66101F109B3 /* SndAudioProcessorInspector.m */,
-				F57DC02B30BDC66101F109B3 /* SndAudioProcessorMP3Encoder.m */,
-				F57DC02D30BDC66101F109B3 /* SndAudioProcessorNoiseGate.m */,
-				F57DC03130BDC66101F109B3 /* SndAudioProcessorReverb.m */,
-				F57DC03530BDC66101F109B3 /* SndBreakpoint.m */,
-				F57DC03830BDC66101F109B3 /* SndConvert.m */,
-				F57DC03D30BDC66101F109B3 /* SndEditing.m */,
-				F57DC04130BDC66101F109B3 /* SndEnvelope.m */,
-				F57DC04430BDC66101F109B3 /* SndFileIO.m */,
-				F57DC04930BDC66101F109B3 /* SndFunctions.m */,
-				F57DC05130BDC66101F109B3 /* SndMuLaw.m */,
-				F57DC05530BDC66101F109B3 /* SndPasteboard.m */,
-				F57DC05730BDC66101F109B3 /* SndPerformance.m */,
-				F57DC05A30BDC66101F109B3 /* SndPlaying.m */,
-				F57DC06330BDC66101F109B3 /* SndStreamArchitectureView.m */,
-				F57DC06730BDC66101F109B3 /* SndStreamInput.m */,
-				F57DC07130BDC66101F109B3 /* SndTable.m */,
-			);
-			name = Classes;
-			sourceTree = "<group>";
-		};
-		F57DC0DC30BDC7C201F109B3 /* Headers */ = {
-			isa = PBXGroup;
-			children = (
-				4668E13D30BE29F70002C2A0 /* denormals.h */,
-				4668E13E30BE29F70002C2A0 /* Snd.h */,
-				4668E13F30BE29F70002C2A0 /* SndAudioBuffer.h */,
-				4668E14030BE29F70002C2A0 /* SndAudioBufferQueue.h */,
-				4668E14130BE29F70002C2A0 /* SndAudioFader.h */,
-				4668E14230BE29F70002C2A0 /* SndAudioProcessor.h */,
-				4668E14330BE29F70002C2A0 /* SndAudioProcessorChain.h */,
-				4668E14430BE29F70002C2A0 /* SndAudioProcessorDelay.h */,
-				4668E14530BE29F70002C2A0 /* SndAudioProcessorDistortion.h */,
-				4668E14630BE29F70002C2A0 /* SndAudioProcessorFlanger.h */,
-				4668E14730BE29F70002C2A0 /* SndAudioProcessorInspector.h */,
-				4668E14830BE29F70002C2A0 /* SndAudioProcessorMP3Encoder.h */,
-				4668E14930BE29F70002C2A0 /* SndAudioProcessorNoiseGate.h */,
-				4668E14A30BE29F70002C2A0 /* SndAudioProcessorRecorder.h */,
-				4668E14B30BE29F70002C2A0 /* SndAudioProcessorReverb.h */,
-				4668E14C30BE29F70002C2A0 /* SndAudioProcessorToneGenerator.h */,
-				4668E14D30BE29F70002C2A0 /* SndBreakpoint.h */,
-				4668E14E30BE29F70002C2A0 /* SndConditionLock.h */,
-				4668E14F30BE29F70002C2A0 /* SndDisplayData.h */,
-				4668E15030BE29F70002C2A0 /* SndDisplayDataList.h */,
-				4668E15130BE29F70002C2A0 /* SndEnvelope.h */,
-				4668E15230BE29F70002C2A0 /* SndError.h */,
-				4668E15330BE29F70002C2A0 /* Sndfilterkit.h */,
-				4668E15430BE29F70002C2A0 /* SndFormat.h */,
-				4668E15530BE29F70002C2A0 /* SndFunctions.h */,
-				4668E15630BE29F70002C2A0 /* SndKit.h */,
-				4668E15730BE29F70002C2A0 /* Sndlargefilter.h */,
-				4668E15830BE29F70002C2A0 /* SndMeter.h */,
-				4668E15930BE29F70002C2A0 /* SndMP3.h */,
-				4668E15A30BE29F70002C2A0 /* SndMuLaw.h */,
-				4668E15B30BE29F70002C2A0 /* SndOnDisk.h */,
-				4668E15C30BE29F70002C2A0 /* SndPasteboard.h */,
-				4668E15D30BE29F70002C2A0 /* SndPerformance.h */,
-				4668E15E30BE29F70002C2A0 /* SndPlayer.h */,
-				4668E15F30BE29F70002C2A0 /* SndResample.h */,
-				4668E16030BE29F70002C2A0 /* SndReverbAllpassFilter.h */,
-				4668E16130BE29F70002C2A0 /* SndReverbCombFilter.h */,
-				4668E16230BE29F70002C2A0 /* Sndsmallfilter.h */,
-				4668E16330BE29F70002C2A0 /* SndStreamArchitectureView.h */,
-				4668E16430BE29F70002C2A0 /* SndStreamClient.h */,
-				4668E16530BE29F70002C2A0 /* SndStreamInput.h */,
-				4668E16630BE29F70002C2A0 /* SndStreamManager.h */,
-				4668E16730BE29F70002C2A0 /* SndStreamMixer.h */,
-				4668E16830BE29F70002C2A0 /* SndStreamRecorder.h */,
-				4668E16930BE29F70002C2A0 /* SndStretchableScroller.h */,
-				4668E16A30BE29F70002C2A0 /* SndTable.h */,
-				4668E16B30BE29F70002C2A0 /* SndView.h */,
-			);
-			name = Headers;
-			sourceTree = "<group>";
-		};
-		F57DC0DD30BDC82601F109B3 /* Other Sources */ = {
-			isa = PBXGroup;
-			children = (
-				4668E19B30BE2A3D0002C2A0 /* SndEndianFunctions.c */,
-				4668E19C30BE2A3D0002C2A0 /* SndEndianFunctions.h */,
-				4668E19D30BE2A3D0002C2A0 /* tuning.h */,
-				4668E19E30BE2A3D0002C2A0 /* vDSP.h */,
-				F57DC07530BDC66101F109B3 /* vDSP.c */,
-			);
-			name = "Other Sources";
-			sourceTree = "<group>";
-		};
-		F57DC0E230BDC9AD01F109B3 /* Interfaces */ = {
-			isa = PBXGroup;
-			children = (
-				F57DC0DF30BDC99201F109B3 /* SndAudioProcessorInspector.nib */,
-			);
-			name = Interfaces;
-			sourceTree = "<group>";
-		};
 /* End PBXGroup section */
-
-/* Begin PBXHeadersBuildPhase section */
-		46E887A530BE2EDF00DBBCE9 /* Headers */ = {
-			isa = PBXHeadersBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-				46E8891530BE2F5F00DBBCE9 /* denormals.h in Headers */,
-				46E8891630BE2F5F00DBBCE9 /* Snd.h in Headers */,
-				46E8891730BE2F5F00DBBCE9 /* SndAudioBuffer.h in Headers */,
-				46E8891830BE2F5F00DBBCE9 /* SndAudioBufferQueue.h in Headers */,
-				46E8891930BE2F5F00DBBCE9 /* SndAudioFader.h in Headers */,
-				46E8891A30BE2F5F00DBBCE9 /* SndAudioProcessor.h in Headers */,
-				46E8891B30BE2F5F00DBBCE9 /* SndAudioProcessorChain.h in Headers */,
-				46E8891C30BE2F5F00DBBCE9 /* SndAudioProcessorDelay.h in Headers */,
-				46E8891D30BE2F5F00DBBCE9 /* SndAudioProcessorDistortion.h in Headers */,
-				46E8891E30BE2F5F00DBBCE9 /* SndAudioProcessorFlanger.h in Headers */,
-				46E8891F30BE2F5F00DBBCE9 /* SndAudioProcessorInspector.h in Headers */,
-				46E8892030BE2F5F00DBBCE9 /* SndAudioProcessorMP3Encoder.h in Headers */,
-				46E8892130BE2F5F00DBBCE9 /* SndAudioProcessorNoiseGate.h in Headers */,
-				46E8892230BE2F5F00DBBCE9 /* SndAudioProcessorRecorder.h in Headers */,
-				46E8892330BE2F5F00DBBCE9 /* SndAudioProcessorReverb.h in Headers */,
-				46E8892430BE2F5F00DBBCE9 /* SndAudioProcessorToneGenerator.h in Headers */,
-				46E8892530BE2F5F00DBBCE9 /* SndBreakpoint.h in Headers */,
-				46E8892630BE2F5F00DBBCE9 /* SndConditionLock.h in Headers */,
-				46E8892730BE2F5F00DBBCE9 /* SndDisplayData.h in Headers */,
-				46E8892830BE2F5F00DBBCE9 /* SndDisplayDataList.h in Headers */,
-				46E8892930BE2F5F00DBBCE9 /* SndEnvelope.h in Headers */,
-				46E8892A30BE2F5F00DBBCE9 /* SndError.h in Headers */,
-				46E8892B30BE2F5F00DBBCE9 /* Sndfilterkit.h in Headers */,
-				46E8892C30BE2F5F00DBBCE9 /* SndFormat.h in Headers */,
-				46E8892D30BE2F5F00DBBCE9 /* SndFunctions.h in Headers */,
-				46E8892E30BE2F5F00DBBCE9 /* SndKit.h in Headers */,
-				46E8892F30BE2F5F00DBBCE9 /* Sndlargefilter.h in Headers */,
-				46E8893030BE2F5F00DBBCE9 /* SndMeter.h in Headers */,
-				46E8893130BE2F5F00DBBCE9 /* SndMP3.h in Headers */,
-				46E8893230BE2F5F00DBBCE9 /* SndMuLaw.h in Headers */,
-				46E8893330BE2F5F00DBBCE9 /* SndOnDisk.h in Headers */,
-				46E8893430BE2F5F00DBBCE9 /* SndPasteboard.h in Headers */,
-				46E8893530BE2F5F00DBBCE9 /* SndPerformance.h in Headers */,
-				46E8893630BE2F5F00DBBCE9 /* SndPlayer.h in Headers */,
-				46E8893730BE2F5F00DBBCE9 /* SndResample.h in Headers */,
-				46E8893830BE2F5F00DBBCE9 /* SndReverbAllpassFilter.h in Headers */,
-				46E8893930BE2F5F00DBBCE9 /* SndReverbCombFilter.h in Headers */,
-				46E8893A30BE2F5F00DBBCE9 /* Sndsmallfilter.h in Headers */,
-				46E8893B30BE2F5F00DBBCE9 /* SndStreamArchitectureView.h in Headers */,
-				46E8893C30BE2F5F00DBBCE9 /* SndStreamClient.h in Headers */,
-				46E8893D30BE2F5F00DBBCE9 /* SndStreamInput.h in Headers */,
-				46E8893E30BE2F5F00DBBCE9 /* SndStreamManager.h in Headers */,
-				46E8893F30BE2F5F00DBBCE9 /* SndStreamMixer.h in Headers */,
-				46E8894030BE2F5F00DBBCE9 /* SndStreamRecorder.h in Headers */,
-				46E8894130BE2F5F00DBBCE9 /* SndStretchableScroller.h in Headers */,
-				46E8894230BE2F5F00DBBCE9 /* SndTable.h in Headers */,
-				46E8894330BE2F5F00DBBCE9 /* SndView.h in Headers */,
-				46E8894530BE2F6E00DBBCE9 /* SndEndianFunctions.h in Headers */,
-				46E8894630BE2F6E00DBBCE9 /* tuning.h in Headers */,
-				46E8894730BE2F6E00DBBCE9 /* vDSP.h in Headers */,
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-/* End PBXHeadersBuildPhase section */
 
 /* Begin PBXNativeTarget section */
 		4668E1AD30BE2AF10002C2A0 /* Resound */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = 4668E1B130BE2AF20002C2A0 /* Build configuration list for PBXNativeTarget "Resound" */;
 			buildPhases = (
+				47AA000530BEF00000DBBCE9 /* Build SndKit Frameworks */,
 				4668E1AA30BE2AF10002C2A0 /* Resources */,
 				4668E1AB30BE2AF10002C2A0 /* Sources */,
 				4668E1AC30BE2AF10002C2A0 /* Frameworks */,
@@ -1033,24 +633,6 @@
 			productName = Resound.app;
 			productReference = 460EE7EF30BE37DB004E485B /* Resound.app */;
 			productType = "com.apple.product-type.application";
-		};
-		46E887A930BE2EDF00DBBCE9 /* SndKit */ = {
-			isa = PBXNativeTarget;
-			buildConfigurationList = 46E887AC30BE2EE000DBBCE9 /* Build configuration list for PBXNativeTarget "SndKit" */;
-			buildPhases = (
-				46E887A530BE2EDF00DBBCE9 /* Headers */,
-				46E887A630BE2EDF00DBBCE9 /* Resources */,
-				46E887A730BE2EDF00DBBCE9 /* Sources */,
-				46E887A830BE2EDF00DBBCE9 /* Frameworks */,
-			);
-			buildRules = (
-			);
-			dependencies = (
-			);
-			name = SndKit;
-			productName = SndKit;
-			productReference = 46E887AA30BE2EDF00DBBCE9 /* SndKit.framework */;
-			productType = "com.apple.product-type.framework";
 		};
 /* End PBXNativeTarget section */
 
@@ -1074,10 +656,47 @@
 			targets = (
 				4668E1AD30BE2AF10002C2A0 /* Resound */,
 				46E8877030BE2D6B00DBBCE9 /* Aggregate */,
-				46E887A930BE2EDF00DBBCE9 /* SndKit */,
 			);
 		};
 /* End PBXProject section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		47AA000530BEF00000DBBCE9 /* Build SndKit Frameworks */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "#!/bin/sh
+# Ensure the SndKit and MKPerformSndMIDI frameworks exist, built from
+# the MusicKit project (Deployment configuration). The app links the
+# built SndKit.framework; MKPerformSndMIDI is resolved via the framework
+# search path when the SndKit framework itself is linked.
+# NOTE: paths are relative to the project directory, which is this
+# phase's CWD (build settings are not exported to phase scripts here).
+MK=\"../third_party/MusicKit/MusicKit\"
+if [ ! -f \"$MK/Frameworks/SndKit/SndKitConfig.h\" ]; then
+	# Upstream MusicKit ships only the autoconf template and this build
+	# path never runs ./configure, so materialize the header from it.
+	# The template defaults leave all optional libraries off; the app
+	# does not use those code paths.
+	cp \"$MK/Frameworks/SndKit/SndKitConfig.h.in\" \"$MK/Frameworks/SndKit/SndKitConfig.h\" || exit 1
+fi
+if [ ! -f \"$MK/build/Deployment/SndKit.framework/SndKit\" ]; then
+	echo \"Building SndKit frameworks from $MK ...\"
+	xcodebuild -project \"$MK/MusicKit.xcodeproj\" -target \"MKPerformSndMIDI (Framework)\" -configuration Deployment build || exit 1
+	xcodebuild -project \"$MK/MusicKit.xcodeproj\" -target \"SndKit (Framework)\" -configuration Deployment build CONFIGURED_LIBS= || exit 1
+fi
+";
+			showEnvVarsInLog = 0;
+		};
+
+/* End PBXShellScriptBuildPhase section */
 
 /* Begin PBXResourcesBuildPhase section */
 		4668E1AA30BE2AF10002C2A0 /* Resources */ = {
@@ -1130,14 +749,6 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		46E887A630BE2EDF00DBBCE9 /* Resources */ = {
-			isa = PBXResourcesBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-				46E8894930BE2F7E00DBBCE9 /* SndAudioProcessorInspector.nib in Resources */,
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
@@ -1171,72 +782,16 @@
 				4668E1E630BE2C1A0002C2A0 /* VolumeController.m in Sources */,
 				4668E1E730BE2C1A0002C2A0 /* ZoomInspector.m in Sources */,
 				4668E1E830BE2C1A0002C2A0 /* Extra.m in Sources */,
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-		46E887A730BE2EDF00DBBCE9 /* Sources */ = {
-			isa = PBXSourcesBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-				46E888E730BE2F3C00DBBCE9 /* SndAudioBufferQueue.m in Sources */,
-				46E888E830BE2F3C00DBBCE9 /* Snd.m in Sources */,
-				46E888E930BE2F3C00DBBCE9 /* SndAudioBuffer.m in Sources */,
-				46E888EA30BE2F3C00DBBCE9 /* SndAudioFader.m in Sources */,
-				46E888EB30BE2F3C00DBBCE9 /* SndAudioProcessor.m in Sources */,
-				46E888EC30BE2F3C00DBBCE9 /* SndAudioProcessorChain.m in Sources */,
-				46E888ED30BE2F3C00DBBCE9 /* SndAudioProcessorFlanger.m in Sources */,
-				46E888EE30BE2F3C00DBBCE9 /* SndAudioProcessorRecorder.m in Sources */,
-				46E888EF30BE2F3C00DBBCE9 /* SndAudioProcessorToneGenerator.m in Sources */,
-				46E888F030BE2F3C00DBBCE9 /* SndConditionLock.m in Sources */,
-				46E888F130BE2F3C00DBBCE9 /* SndDisplayData.m in Sources */,
-				46E888F230BE2F3C00DBBCE9 /* SndDisplayDataList.m in Sources */,
-				46E888F330BE2F3C00DBBCE9 /* SndError.m in Sources */,
-				46E888F430BE2F3C00DBBCE9 /* Sndfilterkit.m in Sources */,
-				46E888F530BE2F3C00DBBCE9 /* SndMeter.m in Sources */,
-				46E888F630BE2F3C00DBBCE9 /* SndMP3.m in Sources */,
-				46E888F730BE2F3C00DBBCE9 /* SndOnDisk.m in Sources */,
-				46E888F830BE2F3C00DBBCE9 /* SndPlayer.m in Sources */,
-				46E888F930BE2F3C00DBBCE9 /* SndResample.m in Sources */,
-				46E888FA30BE2F3C00DBBCE9 /* SndReverbAllpassFilter.m in Sources */,
-				46E888FB30BE2F3C00DBBCE9 /* SndReverbCombFilter.m in Sources */,
-				46E888FC30BE2F3C00DBBCE9 /* SndStreamClient.m in Sources */,
-				46E888FD30BE2F3C00DBBCE9 /* SndStreamManager.m in Sources */,
-				46E888FE30BE2F3C00DBBCE9 /* SndStreamMixer.m in Sources */,
-				46E888FF30BE2F3C00DBBCE9 /* SndStreamRecorder.m in Sources */,
-				46E8890030BE2F3C00DBBCE9 /* SndStretchableScroller.m in Sources */,
-				46E8890130BE2F3C00DBBCE9 /* SndView.m in Sources */,
-				46E8890230BE2F3C00DBBCE9 /* SndAudioProcessorDelay.m in Sources */,
-				46E8890330BE2F3C00DBBCE9 /* SndAudioProcessorDistortion.m in Sources */,
-				46E8890430BE2F3C00DBBCE9 /* SndAudioProcessorInspector.m in Sources */,
-				46E8890530BE2F3C00DBBCE9 /* SndAudioProcessorMP3Encoder.m in Sources */,
-				46E8890630BE2F3C00DBBCE9 /* SndAudioProcessorNoiseGate.m in Sources */,
-				46E8890730BE2F3C00DBBCE9 /* SndAudioProcessorReverb.m in Sources */,
-				46E8890830BE2F3C00DBBCE9 /* SndBreakpoint.m in Sources */,
-				46E8890930BE2F3C00DBBCE9 /* SndConvert.m in Sources */,
-				46E8890A30BE2F3C00DBBCE9 /* SndEditing.m in Sources */,
-				46E8890B30BE2F3C00DBBCE9 /* SndEnvelope.m in Sources */,
-				46E8890C30BE2F3C00DBBCE9 /* SndFileIO.m in Sources */,
-				46E8890D30BE2F3C00DBBCE9 /* SndFunctions.m in Sources */,
-				46E8890E30BE2F3C00DBBCE9 /* SndMuLaw.m in Sources */,
-				46E8890F30BE2F3C00DBBCE9 /* SndPasteboard.m in Sources */,
-				46E8891030BE2F3C00DBBCE9 /* SndPerformance.m in Sources */,
-				46E8891130BE2F3C00DBBCE9 /* SndPlaying.m in Sources */,
-				46E8891230BE2F3C00DBBCE9 /* SndStreamArchitectureView.m in Sources */,
-				46E8891330BE2F3C00DBBCE9 /* SndStreamInput.m in Sources */,
-				46E8891430BE2F3C00DBBCE9 /* SndTable.m in Sources */,
-				46E8894430BE2F6E00DBBCE9 /* SndEndianFunctions.c in Sources */,
-				46E8894830BE2F6E00DBBCE9 /* vDSP.c in Sources */,
+				47AA001030BEF00000DBBCE9 /* fft.c in Sources */,
+				47AA001130BEF00000DBBCE9 /* Resound_main.m in Sources */,
+				47AA001330BEF00000DBBCE9 /* ResoundNibs.m in Sources */,
+				47AA001630BEF00000DBBCE9 /* Sound-ResoundSound.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
-		46E8894C30BE2FAE00DBBCE9 /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			target = 46E887A930BE2EDF00DBBCE9 /* SndKit */;
-			targetProxy = 46E8894B30BE2FAE00DBBCE9 /* PBXContainerItemProxy */;
-		};
 		46E8894F30BE2FB200DBBCE9 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
 			target = 4668E1AD30BE2AF10002C2A0 /* Resound */;
@@ -1248,7 +803,6 @@
 		F57DC0DF30BDC99201F109B3 /* SndAudioProcessorInspector.nib */ = {
 			isa = PBXVariantGroup;
 			children = (
-				F57DC0E030BDC99201F109B3 /* English */,
 			);
 			name = SndAudioProcessorInspector.nib;
 			sourceTree = SOURCE_ROOT;
@@ -1259,18 +813,42 @@
 		4668E09530BE26F30002C2A0 /* Development */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				/* A case-insensitive filesystem would make the default
+				   "$(SRCROOT)/build" collide with the 1998 "Build" script. */
+				BUILD_DIR = "$(SRCROOT)/.build";
+				/* (same reason) keep the intermediates out of "build" too */
+				OBJROOT = "$(SRCROOT)/.build";
+				/* (Xcode 2.4 quirk: its "Check dependencies" step still
+				   probes "$(PROJECT_DIR)/build" and prints a harmless
+				   "not a directory" error; the build proceeds.) */
 			};
 			name = Development;
 		};
 		4668E09630BE26F30002C2A0 /* Deployment */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				/* A case-insensitive filesystem would make the default
+				   "$(SRCROOT)/build" collide with the 1998 "Build" script. */
+				BUILD_DIR = "$(SRCROOT)/.build";
+				/* (same reason) keep the intermediates out of "build" too */
+				OBJROOT = "$(SRCROOT)/.build";
+				/* (Xcode 2.4 quirk: its "Check dependencies" step still
+				   probes "$(PROJECT_DIR)/build" and prints a harmless
+				   "not a directory" error; the build proceeds.) */
 			};
 			name = Deployment;
 		};
 		4668E09730BE26F30002C2A0 /* Default */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				/* A case-insensitive filesystem would make the default
+				   "$(SRCROOT)/build" collide with the 1998 "Build" script. */
+				BUILD_DIR = "$(SRCROOT)/.build";
+				/* (same reason) keep the intermediates out of "build" too */
+				OBJROOT = "$(SRCROOT)/.build";
+				/* (Xcode 2.4 quirk: its "Check dependencies" step still
+				   probes "$(PROJECT_DIR)/build" and prints a harmless
+				   "not a directory" error; the build proceeds.) */
 			};
 			name = Default;
 		};
@@ -1282,14 +860,14 @@
 					"$(inherited)",
 					"$(FRAMEWORK_SEARCH_PATHS_QUOTED_FOR_TARGET_1)",
 				);
-				FRAMEWORK_SEARCH_PATHS_QUOTED_FOR_TARGET_1 = "\"$(SRCROOT)/build/Development\"";
+				FRAMEWORK_SEARCH_PATHS_QUOTED_FOR_TARGET_1 = "\"$(SRCROOT)/../third_party/MusicKit/MusicKit/build/Deployment\"";
 				GCC_DYNAMIC_NO_PIC = NO;
 				GCC_ENABLE_FIX_AND_CONTINUE = YES;
 				GCC_GENERATE_DEBUGGING_SYMBOLS = YES;
 				GCC_MODEL_TUNING = G5;
 				GCC_OPTIMIZATION_LEVEL = 0;
 				GCC_PRECOMPILE_PREFIX_HEADER = YES;
-				GCC_PREFIX_HEADER = "$(SYSTEM_LIBRARY_DIR)/Frameworks/AppKit.framework/Headers/AppKit.h";
+				GCC_PREFIX_HEADER = "$(SRCROOT)/ResoundPrefix.h";
 				GCC_VERSION = com.apple.compilers.llvmgcc42;
 				INFOPLIST_FILE = "Resound.app-Info.plist";
 				INSTALL_PATH = "$(HOME)/Applications";
@@ -1315,12 +893,12 @@
 					"$(inherited)",
 					"$(FRAMEWORK_SEARCH_PATHS_QUOTED_FOR_TARGET_1)",
 				);
-				FRAMEWORK_SEARCH_PATHS_QUOTED_FOR_TARGET_1 = "\"$(SRCROOT)/build/Development\"";
+				FRAMEWORK_SEARCH_PATHS_QUOTED_FOR_TARGET_1 = "\"$(SRCROOT)/../third_party/MusicKit/MusicKit/build/Deployment\"";
 				GCC_ENABLE_FIX_AND_CONTINUE = NO;
 				GCC_GENERATE_DEBUGGING_SYMBOLS = NO;
 				GCC_MODEL_TUNING = G5;
 				GCC_PRECOMPILE_PREFIX_HEADER = YES;
-				GCC_PREFIX_HEADER = "$(SYSTEM_LIBRARY_DIR)/Frameworks/AppKit.framework/Headers/AppKit.h";
+				GCC_PREFIX_HEADER = "$(SRCROOT)/ResoundPrefix.h";
 				INFOPLIST_FILE = "Resound.app-Info.plist";
 				INSTALL_PATH = "$(HOME)/Applications";
 				OTHER_LDFLAGS = (
@@ -1330,7 +908,7 @@
 					AppKit,
 				);
 				PREBINDING = NO;
-				PRODUCT_NAME = Resound.app;
+				PRODUCT_NAME = Resound;
 				WRAPPER_EXTENSION = app;
 				ZERO_LINK = NO;
 			};
@@ -1343,11 +921,11 @@
 					"$(inherited)",
 					"$(FRAMEWORK_SEARCH_PATHS_QUOTED_FOR_TARGET_1)",
 				);
-				FRAMEWORK_SEARCH_PATHS_QUOTED_FOR_TARGET_1 = "\"$(SRCROOT)/build/Development\"";
+				FRAMEWORK_SEARCH_PATHS_QUOTED_FOR_TARGET_1 = "\"$(SRCROOT)/../third_party/MusicKit/MusicKit/build/Deployment\"";
 				GCC_ENABLE_FIX_AND_CONTINUE = YES;
 				GCC_MODEL_TUNING = G5;
 				GCC_PRECOMPILE_PREFIX_HEADER = YES;
-				GCC_PREFIX_HEADER = "$(SYSTEM_LIBRARY_DIR)/Frameworks/AppKit.framework/Headers/AppKit.h";
+				GCC_PREFIX_HEADER = "$(SRCROOT)/ResoundPrefix.h";
 				INFOPLIST_FILE = "Resound.app-Info.plist";
 				INSTALL_PATH = "$(HOME)/Applications";
 				OTHER_LDFLAGS = (
@@ -1357,7 +935,7 @@
 					AppKit,
 				);
 				PREBINDING = NO;
-				PRODUCT_NAME = Resound.app;
+				PRODUCT_NAME = Resound;
 				WRAPPER_EXTENSION = app;
 				ZERO_LINK = YES;
 			};
@@ -1392,86 +970,6 @@
 			};
 			name = Default;
 		};
-		46E887AD30BE2EE000DBBCE9 /* Development */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				COPY_PHASE_STRIP = NO;
-				DYLIB_COMPATIBILITY_VERSION = 1;
-				DYLIB_CURRENT_VERSION = 1;
-				FRAMEWORK_VERSION = A;
-				GCC_DYNAMIC_NO_PIC = NO;
-				GCC_ENABLE_FIX_AND_CONTINUE = YES;
-				GCC_GENERATE_DEBUGGING_SYMBOLS = YES;
-				GCC_MODEL_TUNING = G5;
-				GCC_OPTIMIZATION_LEVEL = 0;
-				GCC_PRECOMPILE_PREFIX_HEADER = YES;
-				GCC_PREFIX_HEADER = "$(SYSTEM_LIBRARY_DIR)/Frameworks/AppKit.framework/Headers/AppKit.h";
-				GCC_VERSION = com.apple.compilers.llvmgcc42;
-				INFOPLIST_FILE = "SndKit-Info.plist";
-				INSTALL_PATH = "$(HOME)/Library/Frameworks";
-				ONLY_ACTIVE_ARCH = YES;
-				OTHER_LDFLAGS = (
-					"-framework",
-					Foundation,
-					"-framework",
-					AppKit,
-				);
-				PREBINDING = NO;
-				PRODUCT_NAME = SndKit;
-				ZERO_LINK = YES;
-			};
-			name = Development;
-		};
-		46E887AE30BE2EE000DBBCE9 /* Deployment */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				COPY_PHASE_STRIP = YES;
-				DYLIB_COMPATIBILITY_VERSION = 1;
-				DYLIB_CURRENT_VERSION = 1;
-				FRAMEWORK_VERSION = A;
-				GCC_ENABLE_FIX_AND_CONTINUE = NO;
-				GCC_GENERATE_DEBUGGING_SYMBOLS = NO;
-				GCC_MODEL_TUNING = G5;
-				GCC_PRECOMPILE_PREFIX_HEADER = YES;
-				GCC_PREFIX_HEADER = "$(SYSTEM_LIBRARY_DIR)/Frameworks/AppKit.framework/Headers/AppKit.h";
-				INFOPLIST_FILE = "SndKit-Info.plist";
-				INSTALL_PATH = "$(HOME)/Library/Frameworks";
-				OTHER_LDFLAGS = (
-					"-framework",
-					Foundation,
-					"-framework",
-					AppKit,
-				);
-				PREBINDING = NO;
-				PRODUCT_NAME = SndKit;
-				ZERO_LINK = NO;
-			};
-			name = Deployment;
-		};
-		46E887AF30BE2EE000DBBCE9 /* Default */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				DYLIB_COMPATIBILITY_VERSION = 1;
-				DYLIB_CURRENT_VERSION = 1;
-				FRAMEWORK_VERSION = A;
-				GCC_ENABLE_FIX_AND_CONTINUE = YES;
-				GCC_MODEL_TUNING = G5;
-				GCC_PRECOMPILE_PREFIX_HEADER = YES;
-				GCC_PREFIX_HEADER = "$(SYSTEM_LIBRARY_DIR)/Frameworks/AppKit.framework/Headers/AppKit.h";
-				INFOPLIST_FILE = "SndKit-Info.plist";
-				INSTALL_PATH = "$(HOME)/Library/Frameworks";
-				OTHER_LDFLAGS = (
-					"-framework",
-					Foundation,
-					"-framework",
-					AppKit,
-				);
-				PREBINDING = NO;
-				PRODUCT_NAME = SndKit;
-				ZERO_LINK = YES;
-			};
-			name = Default;
-		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -1501,16 +999,6 @@
 				46E8877230BE2DA700DBBCE9 /* Development */,
 				46E8877330BE2DA700DBBCE9 /* Deployment */,
 				46E8877430BE2DA700DBBCE9 /* Default */,
-			);
-			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Default;
-		};
-		46E887AC30BE2EE000DBBCE9 /* Build configuration list for PBXNativeTarget "SndKit" */ = {
-			isa = XCConfigurationList;
-			buildConfigurations = (
-				46E887AD30BE2EE000DBBCE9 /* Development */,
-				46E887AE30BE2EE000DBBCE9 /* Deployment */,
-				46E887AF30BE2EE000DBBCE9 /* Default */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Default;
