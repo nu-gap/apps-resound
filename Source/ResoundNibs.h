@@ -16,7 +16,11 @@
  * The helper resolves that to the physical resource per platform:
  *   - GNUstep : "Console"   (the GSModelLoaderFactory tries every
  *                   supported type and finds Console.gorm)
- *   - native  : "Console.nib" (the 1998 file, original behaviour)
+ *   - native  : "Console.10.6.nib" if the bundle carries the 10.6
+ *                   re-saved NIB, else "Console.nib" (the 1998 file,
+ *                   the original behaviour - loads on 10.6 for the
+ *                   NIBs without OpenStep-only objects, see
+ *                   ResoundNibs.m)
  *
  * When a particular nib is migrated to a modern re-saved NIB, only the
  * resolution in ResoundNibs.m changes - not the call sites.

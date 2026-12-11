@@ -18,9 +18,11 @@
 	<string>1.0</string>
 	<!-- 1998 Info-nextstep.plist said "Resound" (the app's model and
 	     menu live in Resound.nib).  "MainMenu" was a ProjectBuilder
-	     template default and no MainMenu.nib exists. -->
+	     template default and no MainMenu.nib exists.  The 10.6 build
+	     carries the Interface Builder re-saves, so the main nib is
+	     the converted "Resound.10.6". -->
 	<key>NSMainNibFile</key>
-	<string>Resound</string>
+	<string>Resound.10.6</string>
 	<key>NSPrincipalClass</key>
 	<string>NSApplication</string>
 </dict>

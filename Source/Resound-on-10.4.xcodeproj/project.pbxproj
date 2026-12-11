@@ -47,19 +47,19 @@
 		4668E1E630BE2C1A0002C2A0 /* VolumeController.m in Sources */ = {isa = PBXBuildFile; fileRef = F57DBE3230BDBECD01F109B3 /* VolumeController.m */; };
 		4668E1E730BE2C1A0002C2A0 /* ZoomInspector.m in Sources */ = {isa = PBXBuildFile; fileRef = F57DBE3430BDBECD01F109B3 /* ZoomInspector.m */; };
 		4668E1E830BE2C1A0002C2A0 /* Extra.m in Sources */ = {isa = PBXBuildFile; fileRef = F57DBE3630BDBECD01F109B3 /* Extra.m */; };
-		46E8877730BE2E6700DBBCE9 /* InfoStringInspector.nib in Resources */ = {isa = PBXBuildFile; fileRef = F57DBE7730BDBECD01F109B3 /* InfoStringInspector.nib */; };
-		46E8877830BE2E6700DBBCE9 /* AttributesInspector.nib in Resources */ = {isa = PBXBuildFile; fileRef = F57DBE7930BDBECD01F109B3 /* AttributesInspector.nib */; };
-		46E8877930BE2E6700DBBCE9 /* Preferences.nib in Resources */ = {isa = PBXBuildFile; fileRef = F57DBE7B30BDBECD01F109B3 /* Preferences.nib */; };
-		46E8877A30BE2E6700DBBCE9 /* Volume.nib in Resources */ = {isa = PBXBuildFile; fileRef = F57DBE7D30BDBECD01F109B3 /* Volume.nib */; };
-		46E8877B30BE2E6700DBBCE9 /* Inspector.nib in Resources */ = {isa = PBXBuildFile; fileRef = F57DBE7F30BDBECD01F109B3 /* Inspector.nib */; };
-		46E8877C30BE2E6700DBBCE9 /* SelectionInspector.nib in Resources */ = {isa = PBXBuildFile; fileRef = F57DBE8130BDBECD01F109B3 /* SelectionInspector.nib */; };
-		46E8877D30BE2E6700DBBCE9 /* ZoomInspector.nib in Resources */ = {isa = PBXBuildFile; fileRef = F57DBE8330BDBECD01F109B3 /* ZoomInspector.nib */; };
-		46E8877E30BE2E6700DBBCE9 /* File.nib in Resources */ = {isa = PBXBuildFile; fileRef = F57DBE8530BDBECD01F109B3 /* File.nib */; };
-		46E8877F30BE2E6700DBBCE9 /* Console.nib in Resources */ = {isa = PBXBuildFile; fileRef = F57DBE8730BDBECD01F109B3 /* Console.nib */; };
-		46E8878030BE2E6700DBBCE9 /* Resound.nib in Resources */ = {isa = PBXBuildFile; fileRef = F57DBE8930BDBECD01F109B3 /* Resound.nib */; };
-		46E8878130BE2E6700DBBCE9 /* Edit.nib in Resources */ = {isa = PBXBuildFile; fileRef = F57DBE8B30BDBECD01F109B3 /* Edit.nib */; };
-		46E8878230BE2E6700DBBCE9 /* Module.nib in Resources */ = {isa = PBXBuildFile; fileRef = F57DBE8D30BDBECD01F109B3 /* Module.nib */; };
-		46E8878330BE2E6700DBBCE9 /* MarksInspector.nib in Resources */ = {isa = PBXBuildFile; fileRef = F57DBE8F30BDBECD01F109B3 /* MarksInspector.nib */; };
+		46E88A0130BE2E6700DBBCE9 /* InfoStringInspector.10.6.nib in Resources */ = {isa = PBXBuildFile; fileRef = 46E8900130BDBECD01F109B3 /* InfoStringInspector.10.6.nib */; };
+		46E88A0230BE2E6700DBBCE9 /* AttributesInspector.10.6.nib in Resources */ = {isa = PBXBuildFile; fileRef = 46E8900230BDBECD01F109B3 /* AttributesInspector.10.6.nib */; };
+		46E88A0330BE2E6700DBBCE9 /* Preferences.10.6.nib in Resources */ = {isa = PBXBuildFile; fileRef = 46E8900330BDBECD01F109B3 /* Preferences.10.6.nib */; };
+		46E88A0430BE2E6700DBBCE9 /* Volume.10.6.nib in Resources */ = {isa = PBXBuildFile; fileRef = 46E8900430BDBECD01F109B3 /* Volume.10.6.nib */; };
+		46E88A0530BE2E6700DBBCE9 /* Inspector.10.6.nib in Resources */ = {isa = PBXBuildFile; fileRef = 46E8900530BDBECD01F109B3 /* Inspector.10.6.nib */; };
+		46E88A0630BE2E6700DBBCE9 /* SelectionInspector.10.6.nib in Resources */ = {isa = PBXBuildFile; fileRef = 46E8900630BDBECD01F109B3 /* SelectionInspector.10.6.nib */; };
+		46E88A0730BE2E6700DBBCE9 /* ZoomInspector.10.6.nib in Resources */ = {isa = PBXBuildFile; fileRef = 46E8900730BDBECD01F109B3 /* ZoomInspector.10.6.nib */; };
+		46E88A0830BE2E6700DBBCE9 /* File.10.6.nib in Resources */ = {isa = PBXBuildFile; fileRef = 46E8900830BDBECD01F109B3 /* File.10.6.nib */; };
+		46E88A0930BE2E6700DBBCE9 /* Console.10.6.nib in Resources */ = {isa = PBXBuildFile; fileRef = 46E8900930BDBECD01F109B3 /* Console.10.6.nib */; };
+		46E88A0A30BE2E6700DBBCE9 /* Resound.10.6.nib in Resources */ = {isa = PBXBuildFile; fileRef = 46E8900A30BDBECD01F109B3 /* Resound.10.6.nib */; };
+		46E88A0B30BE2E6700DBBCE9 /* Edit.10.6.nib in Resources */ = {isa = PBXBuildFile; fileRef = 46E8900B30BDBECD01F109B3 /* Edit.10.6.nib */; };
+		46E88A0C30BE2E6700DBBCE9 /* Module.10.6.nib in Resources */ = {isa = PBXBuildFile; fileRef = 46E8900C30BDBECD01F109B3 /* Module.10.6.nib */; };
+		46E88A0D30BE2E6700DBBCE9 /* MarksInspector.10.6.nib in Resources */ = {isa = PBXBuildFile; fileRef = 46E8900D30BDBECD01F109B3 /* MarksInspector.10.6.nib */; };
 		46E8878430BE2E7A00DBBCE9 /* Recording.tiff in Resources */ = {isa = PBXBuildFile; fileRef = F57DBE9230BDBECD01F109B3 /* Recording.tiff */; };
 		46E8878530BE2E7A00DBBCE9 /* up.tiff in Resources */ = {isa = PBXBuildFile; fileRef = F57DBE9430BDBECD01F109B3 /* up.tiff */; };
 		46E8878630BE2E7A00DBBCE9 /* Stopped.tiff in Resources */ = {isa = PBXBuildFile; fileRef = F57DBE9630BDBECD01F109B3 /* Stopped.tiff */; };
@@ -183,6 +183,19 @@
 		F57DBE8B30BDBECD01F109B3 /* Edit.nib */ = {isa = PBXFileReference; lastKnownFileType = wrapper.nib; path = Edit.nib; sourceTree = "<group>"; };
 		F57DBE8D30BDBECD01F109B3 /* Module.nib */ = {isa = PBXFileReference; lastKnownFileType = wrapper.nib; path = Module.nib; sourceTree = "<group>"; };
 		F57DBE8F30BDBECD01F109B3 /* MarksInspector.nib */ = {isa = PBXFileReference; lastKnownFileType = wrapper.nib; path = MarksInspector.nib; sourceTree = "<group>"; };
+		46E8900130BDBECD01F109B3 /* InfoStringInspector.10.6.nib */ = {isa = PBXFileReference; lastKnownFileType = wrapper.nib; path = InfoStringInspector.10.6.nib; sourceTree = "<group>"; };
+		46E8900230BDBECD01F109B3 /* AttributesInspector.10.6.nib */ = {isa = PBXFileReference; lastKnownFileType = wrapper.nib; path = AttributesInspector.10.6.nib; sourceTree = "<group>"; };
+		46E8900330BDBECD01F109B3 /* Preferences.10.6.nib */ = {isa = PBXFileReference; lastKnownFileType = wrapper.nib; path = Preferences.10.6.nib; sourceTree = "<group>"; };
+		46E8900430BDBECD01F109B3 /* Volume.10.6.nib */ = {isa = PBXFileReference; lastKnownFileType = wrapper.nib; path = Volume.10.6.nib; sourceTree = "<group>"; };
+		46E8900530BDBECD01F109B3 /* Inspector.10.6.nib */ = {isa = PBXFileReference; lastKnownFileType = wrapper.nib; path = Inspector.10.6.nib; sourceTree = "<group>"; };
+		46E8900630BDBECD01F109B3 /* SelectionInspector.10.6.nib */ = {isa = PBXFileReference; lastKnownFileType = wrapper.nib; path = SelectionInspector.10.6.nib; sourceTree = "<group>"; };
+		46E8900730BDBECD01F109B3 /* ZoomInspector.10.6.nib */ = {isa = PBXFileReference; lastKnownFileType = wrapper.nib; path = ZoomInspector.10.6.nib; sourceTree = "<group>"; };
+		46E8900830BDBECD01F109B3 /* File.10.6.nib */ = {isa = PBXFileReference; lastKnownFileType = wrapper.nib; path = File.10.6.nib; sourceTree = "<group>"; };
+		46E8900930BDBECD01F109B3 /* Console.10.6.nib */ = {isa = PBXFileReference; lastKnownFileType = wrapper.nib; path = Console.10.6.nib; sourceTree = "<group>"; };
+		46E8900A30BDBECD01F109B3 /* Resound.10.6.nib */ = {isa = PBXFileReference; lastKnownFileType = wrapper.nib; path = Resound.10.6.nib; sourceTree = "<group>"; };
+		46E8900B30BDBECD01F109B3 /* Edit.10.6.nib */ = {isa = PBXFileReference; lastKnownFileType = wrapper.nib; path = Edit.10.6.nib; sourceTree = "<group>"; };
+		46E8900C30BDBECD01F109B3 /* Module.10.6.nib */ = {isa = PBXFileReference; lastKnownFileType = wrapper.nib; path = Module.10.6.nib; sourceTree = "<group>"; };
+		46E8900D30BDBECD01F109B3 /* MarksInspector.10.6.nib */ = {isa = PBXFileReference; lastKnownFileType = wrapper.nib; path = MarksInspector.10.6.nib; sourceTree = "<group>"; };
 		F57DBE9230BDBECD01F109B3 /* Recording.tiff */ = {isa = PBXFileReference; lastKnownFileType = image.tiff; path = Recording.tiff; sourceTree = "<group>"; };
 		F57DBE9430BDBECD01F109B3 /* up.tiff */ = {isa = PBXFileReference; lastKnownFileType = image.tiff; path = up.tiff; sourceTree = "<group>"; };
 		F57DBE9630BDBECD01F109B3 /* Stopped.tiff */ = {isa = PBXFileReference; lastKnownFileType = image.tiff; path = Stopped.tiff; sourceTree = "<group>"; };
@@ -415,19 +428,35 @@
 		F57DBE7630BDBECD01F109B3 /* Interfaces */ = {
 			isa = PBXGroup;
 			children = (
+				/* 1998 OpenStep NIBs: kept as references (provenance,
+				   GNUstep migration source) but not copied into the
+				   bundle; the bundle carries the 10.6 re-saves. */
 				F57DBE7730BDBECD01F109B3 /* InfoStringInspector.nib */,
+				46E8900130BDBECD01F109B3 /* InfoStringInspector.10.6.nib */,
 				F57DBE7930BDBECD01F109B3 /* AttributesInspector.nib */,
+				46E8900230BDBECD01F109B3 /* AttributesInspector.10.6.nib */,
 				F57DBE7B30BDBECD01F109B3 /* Preferences.nib */,
+				46E8900330BDBECD01F109B3 /* Preferences.10.6.nib */,
 				F57DBE7D30BDBECD01F109B3 /* Volume.nib */,
+				46E8900430BDBECD01F109B3 /* Volume.10.6.nib */,
 				F57DBE7F30BDBECD01F109B3 /* Inspector.nib */,
+				46E8900530BDBECD01F109B3 /* Inspector.10.6.nib */,
 				F57DBE8130BDBECD01F109B3 /* SelectionInspector.nib */,
+				46E8900630BDBECD01F109B3 /* SelectionInspector.10.6.nib */,
 				F57DBE8330BDBECD01F109B3 /* ZoomInspector.nib */,
+				46E8900730BDBECD01F109B3 /* ZoomInspector.10.6.nib */,
 				F57DBE8530BDBECD01F109B3 /* File.nib */,
+				46E8900830BDBECD01F109B3 /* File.10.6.nib */,
 				F57DBE8730BDBECD01F109B3 /* Console.nib */,
+				46E8900930BDBECD01F109B3 /* Console.10.6.nib */,
 				F57DBE8930BDBECD01F109B3 /* Resound.nib */,
+				46E8900A30BDBECD01F109B3 /* Resound.10.6.nib */,
 				F57DBE8B30BDBECD01F109B3 /* Edit.nib */,
+				46E8900B30BDBECD01F109B3 /* Edit.10.6.nib */,
 				F57DBE8D30BDBECD01F109B3 /* Module.nib */,
+				46E8900C30BDBECD01F109B3 /* Module.10.6.nib */,
 				F57DBE8F30BDBECD01F109B3 /* MarksInspector.nib */,
+				46E8900D30BDBECD01F109B3 /* MarksInspector.10.6.nib */,
 			);
 			name = Interfaces;
 			sourceTree = "<group>";
@@ -703,19 +732,19 @@ fi
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				46E8877730BE2E6700DBBCE9 /* InfoStringInspector.nib in Resources */,
-				46E8877830BE2E6700DBBCE9 /* AttributesInspector.nib in Resources */,
-				46E8877930BE2E6700DBBCE9 /* Preferences.nib in Resources */,
-				46E8877A30BE2E6700DBBCE9 /* Volume.nib in Resources */,
-				46E8877B30BE2E6700DBBCE9 /* Inspector.nib in Resources */,
-				46E8877C30BE2E6700DBBCE9 /* SelectionInspector.nib in Resources */,
-				46E8877D30BE2E6700DBBCE9 /* ZoomInspector.nib in Resources */,
-				46E8877E30BE2E6700DBBCE9 /* File.nib in Resources */,
-				46E8877F30BE2E6700DBBCE9 /* Console.nib in Resources */,
-				46E8878030BE2E6700DBBCE9 /* Resound.nib in Resources */,
-				46E8878130BE2E6700DBBCE9 /* Edit.nib in Resources */,
-				46E8878230BE2E6700DBBCE9 /* Module.nib in Resources */,
-				46E8878330BE2E6700DBBCE9 /* MarksInspector.nib in Resources */,
+				46E88A0130BE2E6700DBBCE9 /* InfoStringInspector.10.6.nib in Resources */,
+				46E88A0230BE2E6700DBBCE9 /* AttributesInspector.10.6.nib in Resources */,
+				46E88A0330BE2E6700DBBCE9 /* Preferences.10.6.nib in Resources */,
+				46E88A0430BE2E6700DBBCE9 /* Volume.10.6.nib in Resources */,
+				46E88A0530BE2E6700DBBCE9 /* Inspector.10.6.nib in Resources */,
+				46E88A0630BE2E6700DBBCE9 /* SelectionInspector.10.6.nib in Resources */,
+				46E88A0730BE2E6700DBBCE9 /* ZoomInspector.10.6.nib in Resources */,
+				46E88A0830BE2E6700DBBCE9 /* File.10.6.nib in Resources */,
+				46E88A0930BE2E6700DBBCE9 /* Console.10.6.nib in Resources */,
+				46E88A0A30BE2E6700DBBCE9 /* Resound.10.6.nib in Resources */,
+				46E88A0B30BE2E6700DBBCE9 /* Edit.10.6.nib in Resources */,
+				46E88A0C30BE2E6700DBBCE9 /* Module.10.6.nib in Resources */,
+				46E88A0D30BE2E6700DBBCE9 /* MarksInspector.10.6.nib in Resources */,
 				46E8878430BE2E7A00DBBCE9 /* Recording.tiff in Resources */,
 				46E8878530BE2E7A00DBBCE9 /* up.tiff in Resources */,
 				46E8878630BE2E7A00DBBCE9 /* Stopped.tiff in Resources */,
