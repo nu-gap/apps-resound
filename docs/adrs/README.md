@@ -33,12 +33,14 @@ by NNNN** rather than deleted.
 | [0019](0019-module-dsp-architecture.md) | Module DSP architecture: real-time Audio Units, retained offline processing | **proposed** |
 | [0020](0020-module-bundle-build.md) | Module builds: gnustep-make bundles with an explicit `NSPrincipalClass`; the 1998 no-modules switch restored to its shipped state | accepted |
 | [0021](0021-openstep-string-encoding-per-system-version.md) | Decode the reader's strings per the archive's system version (1000+: UTF-8 with per-string NEXTSTEP fallback; below: NEXTSTEP only) | accepted |
+| [0022](0022-per-os-nib-version-ladder.md) | Per-OS NIB selection: one shared source tree, per-OS xcodeproj variants, the NIB version a build uses chosen at compile time (`RESOUND_NIB_VERSION`) | accepted |
 
 ## How the ADRs relate to the other documents
 
 - `../RESOUND_SNDKIT_PLAN.md` — the audio-migration plan: the context and
   the phase structure ADRs 0001, 0002, 0013, 0014, 0015, and 0019 were
-  made in; it keeps the granular status, the ADRs keep the decisions.
+  made in; its NIB section is the home of ADRs 0008, 0009, and 0022; it
+  keeps the granular status, the ADRs keep the decisions.
 - `../GNUSTEP_BUILD.md` — the build system, the CI, and the file-by-file
   source classification behind ADRs 0003, 0005, 0006, and 0007.
 - `../UPSTREAM_PATCHES.md` — the full patch records (symptom, explanation,

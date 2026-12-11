@@ -42,3 +42,5 @@ name, **only the resolution in `ResoundNibs.m` changes**.
 
 - `docs/RESOUND_SNDKIT_PLAN.md` — NIB migration, "Loading, per platform".
 - `Source/ResoundNibs.{h,m}`.
+- ADR 0022 — the per-OS version ladder that refines the native branch
+  (the 1998 name here becomes the no-variant default).
