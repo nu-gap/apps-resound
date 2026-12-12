@@ -812,6 +812,9 @@ for p in /usr/local /sw; do
 	[ \"$HAVE_LIBMP3LAME\" = 1 ] && [ -f \"$p/include/lame/lame.h\" ] && mkdir -p \"$embed_hdr/lame\" && cp \"$p/include/lame/lame.h\" \"$embed_hdr/lame\"
 	[ \"$HAVE_LIBSHOUT\" = 1 ] && [ -f \"$p/include/shout/shout.h\" ] && mkdir -p \"$embed_hdr/shout\" && cp \"$p/include/shout/shout.h\" \"$embed_hdr/shout\"
 done
+# the chains above end on their failing test when a library is absent;
+# the phase must exit 0 (a non-zero last status would fail the build).
+exit 0
 ";
 			showEnvVarsInLog = 0;
 		};
