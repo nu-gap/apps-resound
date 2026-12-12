@@ -939,9 +939,18 @@ done
 				BUILD_DIR = "$(SRCROOT)/.build";
 				/* (same reason) keep the intermediates out of "build" too */
 				OBJROOT = "$(SRCROOT)/.build";
-				/* (Xcode 2.4 quirk: its "Check dependencies" step still
-				   probes "$(PROJECT_DIR)/build" and prints a harmless
-				   "not a directory" error; the build proceeds.) */
+				/* On a case-insensitive filesystem (HFS+) the
+				   "Check dependencies" step's probe of the default
+				   build directory collides with the 1998 "Build"
+				   script: the probe reports
+				   "'…/Source/build' is not a directory" once per
+				   build, then proceeds (verified on xcodebuild
+				   3.2.6: it ignores the BUILD_DIR override above,
+				   and every 10.6 build ends BUILD SUCCEEDED with
+				   the line present).  Not removable - the probe
+				   path is a built-in default, and the collision
+				   needs the 1998 file renamed (ADR 0003) to fix -
+				   so it stays as a known cosmetic line. */
 			};
 			name = Development;
 		};
@@ -953,9 +962,18 @@ done
 				BUILD_DIR = "$(SRCROOT)/.build";
 				/* (same reason) keep the intermediates out of "build" too */
 				OBJROOT = "$(SRCROOT)/.build";
-				/* (Xcode 2.4 quirk: its "Check dependencies" step still
-				   probes "$(PROJECT_DIR)/build" and prints a harmless
-				   "not a directory" error; the build proceeds.) */
+				/* On a case-insensitive filesystem (HFS+) the
+				   "Check dependencies" step's probe of the default
+				   build directory collides with the 1998 "Build"
+				   script: the probe reports
+				   "'…/Source/build' is not a directory" once per
+				   build, then proceeds (verified on xcodebuild
+				   3.2.6: it ignores the BUILD_DIR override above,
+				   and every 10.6 build ends BUILD SUCCEEDED with
+				   the line present).  Not removable - the probe
+				   path is a built-in default, and the collision
+				   needs the 1998 file renamed (ADR 0003) to fix -
+				   so it stays as a known cosmetic line. */
 			};
 			name = Deployment;
 		};
@@ -967,9 +985,18 @@ done
 				BUILD_DIR = "$(SRCROOT)/.build";
 				/* (same reason) keep the intermediates out of "build" too */
 				OBJROOT = "$(SRCROOT)/.build";
-				/* (Xcode 2.4 quirk: its "Check dependencies" step still
-				   probes "$(PROJECT_DIR)/build" and prints a harmless
-				   "not a directory" error; the build proceeds.) */
+				/* On a case-insensitive filesystem (HFS+) the
+				   "Check dependencies" step's probe of the default
+				   build directory collides with the 1998 "Build"
+				   script: the probe reports
+				   "'…/Source/build' is not a directory" once per
+				   build, then proceeds (verified on xcodebuild
+				   3.2.6: it ignores the BUILD_DIR override above,
+				   and every 10.6 build ends BUILD SUCCEEDED with
+				   the line present).  Not removable - the probe
+				   path is a built-in default, and the collision
+				   needs the 1998 file renamed (ADR 0003) to fix -
+				   so it stays as a known cosmetic line. */
 			};
 			name = Default;
 		};

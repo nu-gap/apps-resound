@@ -435,6 +435,16 @@ xcodebuild -project Source/Resound-on-10.4.xcodeproj \
   -target Resound -configuration Deployment build
 ```
 
+One line of the build output is a known cosmetic error, not a
+failure: `error: '…/Source/build' is not a directory`, printed
+by the `Check dependencies` step.  On the case-insensitive HFS+
+the probe of the built-in default build directory collides with
+the 1998 `Build` script (a file), and the step proceeds
+regardless (xcodebuild 3.2.6 ignores the `BUILD_DIR` override
+for this probe; every 10.6 build ends `BUILD SUCCEEDED` with
+the line present).  It cannot be silenced without renaming the
+1998 file (ADR 0003), so it stays - do not chase it.
+
 The project's prebuild phase guarantees the frameworks, in file
 form of the two `xcodebuild` invocations above: it runs the
 codec-library presence checks, materializes `SndKitConfig.h`
