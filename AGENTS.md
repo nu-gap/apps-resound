@@ -97,14 +97,22 @@ make -f GNUmakefile            # in-tree: Resound.app + obj/
   open Source/.build/Deployment/Resound.app
   ```
 
-- The 10.6.8 machine: `opencode@192.168.2.180` (password `opencode`),
-  a late-2011 MacBook; its `uname -m` says x86_64 and that is normal
-  — do not doubt it.  Xcode 3.2.6 / gcc 4.2.1; the checkout is
-  `~/work/resound-1998`.  **The machine has no git binary**: source
-  changes go over the 8377 channel — a `python3 -m http.server 8377`
-  serving `/home/lars/tmp-mac/`, and the Mac curls the files in.  The
-  ssh helpers live in `/tmp` (`macssh.py` text, `macbin.py` raw
-  bytes; recreate them if `/tmp` was cleared).
+- The 10.6.8 machine: `opencode@192.168.2.180`, a late-2011
+  MacBook (its `uname -m` says x86_64 and that is normal — do
+  not doubt it).  Xcode 3.2.6 / gcc 4.2.1; the checkout is
+  `~/work/resound-1998`.  **The machine has no git binary**:
+  source changes go over the 8377 channel — a
+  `python3 -m http.server 8377` serving `/home/lars/tmp-mac/`,
+  and the Mac curls the files in.  The ssh helpers (`macssh.py`
+  text, `macbin.py` raw bytes — they carry the machine
+  credentials, so never copy them into the repository) live in
+  `/home/lars/tmp-mac/` (pending-work notes: `NOTES.md` there);
+  after a reboot of this box, restart the server:
+
+  ```sh
+  cd /home/lars/tmp-mac && nohup python3 -m http.server 8377 \
+    --bind 0.0.0.0 >/dev/null 2>&1 &
+  ```
 - **Never inline `$VAR` or `~` in remote commands** — the ssh layer
   rewrites them; serve a script file instead and run it.
 - gcc 4.2 ObjC is C89: no in-`for` declarations, no `+new`, no
