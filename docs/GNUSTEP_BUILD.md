@@ -35,6 +35,15 @@ apps-resound/
 `Resound.app/` and `obj/` are build output and are ignored by git (see
 `.gitignore`). Everything under `Source/` and `Resources/` is source.
 
+The bundle's resource set is the 1998 NeXT-Project-Builder Makefile's
+`GLOBAL_RESOURCES`: the 13 NIBs (as their `.gorm` equivalents) plus
+all 30 TIFFs plus the `Documentation` folder.  The TIFFs render the
+1998 icon set (the Console panel buttons, the document-table file
+type icons, the FileController cursor and miniwindow image): they are
+looked up by extensionless name at runtime, so a missing copy in
+`Resound.app/Resources/` fails silently — an invisible icon, no
+error.
+
 ## Environment
 
 The build assumes the Gershwin GNUstep system domain in `/System`

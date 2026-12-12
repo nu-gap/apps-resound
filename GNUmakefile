@@ -67,9 +67,17 @@ Resound_MAIN_MODEL_FILE = Resound
 # migration source.  Call sites use the logical name (no extension);
 # Source/ResoundNibs.{h,m} resolves it per platform (a native build
 # would bundle the .nib folders from this very list instead).
+#
+# The 1998 NeXT-Project-Builder Makefile's GLOBAL_RESOURCES is the
+# bundle's resource set: the 13 NIBs (here the .gorm equivalents)
+# plus all 30 TIFFs plus the Documentation folder.  The TIFFs are
+# looked up by extensionless name at runtime (the NIB image wells,
+# FileController's pathForImageResource: for SoundViewCursor and
+# Miniaturize, the old-style NXImage findImageNamed: call), so the
+# files must land in the bundle's Resources directory to render -
+# without them the 1998 icon set is silently invisible.
 # gnustep-make copies directory resources recursively.
 Resound_RESOURCE_FILES= \
-	Resound.tiff \
 	AttributesInspector.gorm \
 	Console.gorm \
 	Edit.gorm \
@@ -83,7 +91,38 @@ Resound_RESOURCE_FILES= \
 	Resound.gorm \
 	SelectionInspector.gorm \
 	Volume.gorm \
-	ZoomInspector.gorm
+	ZoomInspector.gorm \
+	Resound.tiff \
+	Miniaturize.tiff \
+	NotPlaying.tiff \
+	NotRecording.tiff \
+	NotStopped.tiff \
+	OneDown.tiff \
+	OneUp.tiff \
+	PauseOff.tiff \
+	PauseOn.tiff \
+	Playing.tiff \
+	RecordFormat.tiff \
+	Recording.tiff \
+	SoundViewCursor.tiff \
+	Stopped.tiff \
+	TwoDown.tiff \
+	TwoUp.tiff \
+	down.tiff \
+	downin.tiff \
+	up.tiff \
+	upin.tiff \
+	aiff.tiff \
+	au.tiff \
+	backupsnd.tiff \
+	iff.tiff \
+	mp2.tiff \
+	other.tiff \
+	rmod.tiff \
+	voc.tiff \
+	wav.tiff \
+	ResoundInfo.tiff \
+	Documentation
 
 #
 # Sources (added step by step as they are ported to GNUstep)
