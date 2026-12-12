@@ -859,6 +859,95 @@ index 00000000..21ac59a751996bb92446bb766972eaace059e4e2
 
 ---
 
+## 9. `MKPerformSndMIDI_MacOSX/PerformSound.m`: the host-time diagnostics log per buffer (0009)
+
+**Upstream:** not yet submitted (proposed; when it lands,
+drop `patches/MusicKit-0009-macosx-hosttime-diagnostic-once.diff`
+on the submodule bump).  The file is the Mac CoreAudio
+backend; the GNUstep build (portaudio backend) never compiles
+it, so the patch is exercised by the macOS builds only.
+
+**Suggested issue title:** *MacOSX backend spams the console
+from the audio IOProc: the "sample time is not valid!" /
+"host time is not valid!" NSLogs fire for every buffer on
+systems where the host time is validly absent*
+
+**Symptom.** With a recording stream open on Mac OS X 10.6.8
+(a late-2011 MacBook, the built-in microphone), the input
+callback's diagnostic fires for every delivered buffer:
+
+```
+Resound[...] sample time is not valid!
+Resound[...] sample time is not valid!
+...
+```
+
+at ~80 lines per second into the console while recording -
+and the same per-buffer `NSLog` pattern exists in the output
+callback (`host time is not valid!`).
+
+**Explanation.** The 2005 code assumes a host-time-less
+timestamp is an anomaly worth flagging per buffer.  On 10.6
+it is not: the HAL delivers the output timestamp in the
+*input* callback without `kAudioTimeStampHostTimeValid` for
+an entire stream session (the verified 2026-12-11 run shows
+only the input-side string; the output callback's host time
+is valid, so the `firstSampleTime`-derived DSP clock - the
+only consumer - is unaffected).  The data path of the input
+callback (the interleave/copy into the stream's input
+buffer) never reads the timestamp, so the condition is pure
+diagnostic - but a per-buffer `NSLog` in an audio thread is
+a console flood and a render-latency source on every system
+where the flag is absent, not a per-incident warning.
+
+**Diff.** Log each diagnostic once per stream session; the
+message says so:
+
+```diff
+ static double firstSampleTime = -1.0; // indicates this has not been assigned.
++static int warnedInputHostTime = 0; // the per-buffer diagnostics, logged once
++static int warnedOutputHostTime = 0; // (see the vend...IOProc guards below)
+```
+
+```diff
+     if((inOutputTime->mFlags & kAudioTimeStampHostTimeValid) == 0) {
+-        NSLog(@"[vendOutputBuffersToStreamManagerIOProc] host time is not valid!\n");
+-    } 
++        /* a 2005 per-buffer diagnostic: on 10.6 the flag can be absent
++           for an entire stream session, which would NSLog into the
++           audio render thread ~80 times per second - log it once. */
++        if(!warnedOutputHostTime) {
++            warnedOutputHostTime = 1;
++            NSLog(@"[vendOutputBuffersToStreamManagerIOProc] host time is not valid! (repeats per buffer)\n");
++        }
++    }
+     else if(firstSampleTime == -1.0) {
+```
+
+```diff
+         if((inOutputTime->mFlags & kAudioTimeStampHostTimeValid) == 0) {
+-            NSLog(@"sample time is not valid!\n");
++            /* the 10.6 HAL leaves the output timestamp host-time-less
++               in the input callback (an input stream): the condition
++               holds for every buffer, so log once, not per buffer.
++               The data path below does not use the timestamp. */
++            if(!warnedInputHostTime) {
++                warnedInputHostTime = 1;
++                NSLog(@"sample time is not valid! (output timestamp without host time; repeats per buffer)\n");
++            }
+         }
+```
+
+**Verification.** The full diff is
+`patches/MusicKit-0009-macosx-hosttime-diagnostic-once.diff`
+(checked against the pinned snapshot; the three hunks touch
+only the two diagnostics and the two statics, no data path).
+Built into the SndKit-framework chain on the 10.6.8 machine
+2026-12-12; a recording stream with the built-in microphone
+prints the single line instead of the per-buffer flood.
+
+---
+
 ## Verified
 
 The build-fix patches (0001, 0002) were developed against the pinned

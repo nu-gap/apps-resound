@@ -1,0 +1,55 @@
+diff --git a/MusicKit/Frameworks/PlatformDependent/MKPerformSndMIDI_MacOSX/PerformSound.m b/MusicKit/Frameworks/PlatformDependent/MKPerformSndMIDI_MacOSX/PerformSound.m
+index 8d5efa90..fd6ee179 100644
+--- a/MusicKit/Frameworks/PlatformDependent/MKPerformSndMIDI_MacOSX/PerformSound.m
++++ b/MusicKit/Frameworks/PlatformDependent/MKPerformSndMIDI_MacOSX/PerformSound.m
+@@ -72,6 +72,8 @@ static AudioDeviceIOProcID inputDeviceProcID;
+ static SNDStreamProcessor streamProcessor = NULL;
+ static void   *streamUserData;
+ static double firstSampleTime = -1.0; // indicates this has not been assigned.
++static int warnedInputHostTime = 0; // the per-buffer diagnostics, logged once
++static int warnedOutputHostTime = 0; // (see the vend...IOProc guards below)
+ static float  *inputBuffer = NULL;
+ static BOOL   isMuted = FALSE;
+ static NSLock *inputLock = nil;
+@@ -204,8 +206,14 @@ static OSStatus vendOutputBuffersToStreamManagerIOProc(AudioDeviceID outDevice,
+ #endif
+ 
+     if((inOutputTime->mFlags & kAudioTimeStampHostTimeValid) == 0) {
+-        NSLog(@"[vendOutputBuffersToStreamManagerIOProc] host time is not valid!\n");
+-    } 
++        /* a 2005 per-buffer diagnostic: on 10.6 the flag can be absent
++           for an entire stream session, which would NSLog into the
++           audio render thread ~80 times per second - log it once. */
++        if(!warnedOutputHostTime) {
++            warnedOutputHostTime = 1;
++            NSLog(@"[vendOutputBuffersToStreamManagerIOProc] host time is not valid! (repeats per buffer)\n");
++        }
++    }
+     else if(firstSampleTime == -1.0) {
+         firstSampleTime = AudioConvertHostTimeToNanos(inOutputTime->mHostTime);
+     }
+@@ -325,7 +333,14 @@ static OSStatus vendInputBuffersToStreamManagerIOProc(AudioDeviceID inDevice,
+ 	SNDStreamNativeFormat(&inStream, FALSE);
+ 	
+         if((inOutputTime->mFlags & kAudioTimeStampHostTimeValid) == 0) {
+-            NSLog(@"sample time is not valid!\n");
++            /* the 10.6 HAL leaves the output timestamp host-time-less
++               in the input callback (an input stream): the condition
++               holds for every buffer, so log once, not per buffer.
++               The data path below does not use the timestamp. */
++            if(!warnedInputHostTime) {
++                warnedInputHostTime = 1;
++                NSLog(@"sample time is not valid! (output timestamp without host time; repeats per buffer)\n");
++            }
+         }
+         else if(firstSampleTime == -1.0) {
+ 	    firstSampleTime = AudioConvertHostTimeToNanos(inOutputTime->mHostTime);
+@@ -439,7 +454,7 @@ static BOOL getStreamChannelConfiguration(AudioDeviceID deviceID, BOOL forOutput
+     }
+     *numberOfStreams = propertySize / sizeof(AudioStreamID);
+ #if DEBUG_DESCRIPTION
+-    NSLog(@"number of streams = %d\n", *numberOfStreams);§
++    NSLog(@"number of streams = %d\n", *numberOfStreams);ï¿½
+ #endif    
+     CAstatus = AudioObjectGetPropertyData(deviceID, &devicePropertyAddress, 0, NULL, &propertySize, streamIdentifiers);
+     if (CAstatus) {
