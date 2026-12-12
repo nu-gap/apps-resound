@@ -345,7 +345,8 @@ Both products come out **i386-only** (the project's architecture
 list); a client of them must be compiled `-arch i386` and run with
 `DYLD_FRAMEWORK_PATH=…/build/Deployment` (the install names point
 at `/Library/Frameworks/…`, the location an installed copy would
-have).  No external audio library is needed for the CoreAudio
+have) - the app is exempt: the embed phase below makes its bundle
+self-contained (ADR 0023).  No external audio library is needed for the CoreAudio
 backend - it is a system framework on 10.6 - but the file I/O
 paths (reads, record-to-file) need libsndfile:
 
@@ -474,13 +475,23 @@ search); the SndKit rebuild itself is skipped when the
 materialized header is unchanged (a `.built` sentinel) and both
 products exist.  The build dir is `Source/.build`, because the
 default `Source/build` collides case-insensitively with the
-1998 `Build` script.  Running the app needs the framework
-search path (the install names point at
-`/Library/Frameworks/...`, the installed location):
+1998 `Build` script.  The app needs **no environment**: an
+`Embed frameworks (ADR 0023)` postbuild phase copies SndKit
+and MKPerformSndMIDI into `Resound.app/Contents/Frameworks/`
+and rewrites the install names to `@executable_path`-relative,
+so the bundle is self-contained:
+
+```sh
+open Source/.build/Deployment/Resound.app
+```
+
+The `DYLD_FRAMEWORK_PATH` recipe survives only for the *test
+tools* (`sndsmoke`, `resoundaudio`), which are not bundles and
+link the build-tree frameworks directly:
 
 ```sh
 DYLD_FRAMEWORK_PATH=third_party/MusicKit/MusicKit/build/Deployment \
-  Source/.build/Deployment/Resound.app/Contents/MacOS/Resound
+  /tmp/sndsmoke test/Tone.wav /tmp/out.au
 ```
 
 The bundle carries the Interface Builder (10.6) re-saves

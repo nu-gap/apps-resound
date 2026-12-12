@@ -654,6 +654,7 @@
 				4668E1AA30BE2AF10002C2A0 /* Resources */,
 				4668E1AB30BE2AF10002C2A0 /* Sources */,
 				4668E1AC30BE2AF10002C2A0 /* Frameworks */,
+			47AA000630BEF00000DBBCE9 /* Embed frameworks (ADR 0023) */,
 			);
 			buildRules = (
 			);
@@ -814,6 +815,93 @@ for p in /usr/local /sw; do
 done
 # the chains above end on their failing test when a library is absent;
 # the phase must exit 0 (a non-zero last status would fail the build).
+exit 0
+";
+			showEnvVarsInLog = 0;
+		};
+		47AA000630BEF00000DBBCE9 /* Embed frameworks (ADR 0023) */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "#!/bin/sh
+# Embed the SndKit and MKPerformSndMIDI frameworks into the app
+# bundle and rewrite the install names (ADR 0023): the built
+# binaries carry the 2005 /Library/Frameworks install names, which
+# dyld resolves only through DYLD_FRAMEWORK_PATH - an environment
+# that open/LaunchServices strip - so without this phase the app
+# does not launch by double-click.  All bundle-relative references
+# use @executable_path (the app's directory): the Frameworks dir
+# sits next to MacOS, and a private framework is revision-locked to
+# this application, so anchoring at the executable is the whole
+# point.  @loader_path is deliberately not used: for a *linked*
+# image dyld 10.6 resolves it as the directory the image was loaded
+# from, which for the Versions/Current symlink path is one level
+# inside the framework (verified: a sibling reference of
+# @loader_path/../../ then points into SndKit.framework, not into
+# the Frameworks dir).  Idempotent: the bundle copies are replaced on
+# every build; the MusicKit build tree keeps its original install
+# names, so the test tools that link against it still use
+# DYLD_FRAMEWORK_PATH.
+# NOTE: paths are relative to the project directory, which is this
+# phase's CWD (same convention as the prebuild above).
+FW_SRC=\"../third_party/MusicKit/MusicKit/build/Deployment\"
+if [ -n \"$BUILT_PRODUCTS_DIR\" ] && [ -d \"$BUILT_PRODUCTS_DIR\" ]; then
+	APP=\"$BUILT_PRODUCTS_DIR/Resound.app\"
+else
+	APP=\"$PWD/.build/Deployment/Resound.app\"
+fi
+if [ ! -d \"$APP/Contents\" ]; then
+	echo \"embed-frameworks: no bundle at $APP - skipping\"
+	exit 0
+fi
+if [ ! -d \"$FW_SRC/SndKit.framework\" ] || [ ! -d \"$FW_SRC/MKPerformSndMIDI.framework\" ]; then
+	echo \"embed-frameworks: the SndKit frameworks are not built - skipping\"
+	exit 0
+fi
+FW_DST=\"$APP/Contents/Frameworks\"
+mkdir -p \"$FW_DST\"
+rm -rf \"$FW_DST/SndKit.framework\" \"$FW_DST/MKPerformSndMIDI.framework\"
+cp -R \"$FW_SRC/SndKit.framework\" \"$FW_SRC/MKPerformSndMIDI.framework\" \"$FW_DST\" || exit 1
+for name in SndKit MKPerformSndMIDI; do
+	BIN=\"$FW_DST/$name.framework/Versions/Current/$name\"
+	for dep in $(otool -L \"$BIN\" | grep -E '^[[:space:]]*/Library/Frameworks/' | awk '{print $1}'); do
+		depname=${dep#/Library/Frameworks/}
+		case \"$depname\" in
+		SndKit.framework/*|MKPerformSndMIDI.framework/*)
+			depdir=${depname%%/*}
+			depbase=${depname##*/}
+			install_name_tool -change \"$dep\" \"@executable_path/../Frameworks/$depdir/Versions/Current/$depbase\" \"$BIN\" || exit 1
+			;;
+		*)
+			echo \"    (leaving $dep - not bundled)\"
+			;;
+		esac
+	done
+	install_name_tool -id \"@executable_path/../Frameworks/$name.framework/Versions/Current/$name\" \"$BIN\" || exit 1
+done
+BINAPP=\"$APP/Contents/MacOS/Resound\"
+for dep in $(otool -L \"$BINAPP\" | grep -E '^[[:space:]]*/Library/Frameworks/' | awk '{print $1}'); do
+	depname=${dep#/Library/Frameworks/}
+	case \"$depname\" in
+	SndKit.framework/*|MKPerformSndMIDI.framework/*)
+		depdir=${depname%%/*}
+		depbase=${depname##*/}
+		install_name_tool -change \"$dep\" \"@executable_path/../Frameworks/$depdir/Versions/Current/$depbase\" \"$BINAPP\" || exit 1
+		;;
+	*)
+		echo \"    (leaving $dep - not bundled)\"
+		;;
+	esac
+done
+echo \"embed-frameworks: the bundle is self-contained (no DYLD_FRAMEWORK_PATH needed):\"
+otool -L \"$BINAPP\" | grep Frameworks | sed 's/^/    /'
 exit 0
 ";
 			showEnvVarsInLog = 0;

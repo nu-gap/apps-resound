@@ -34,6 +34,7 @@ by NNNN** rather than deleted.
 | [0020](0020-module-bundle-build.md) | Module builds: gnustep-make bundles with an explicit `NSPrincipalClass`; the 1998 no-modules switch restored to its shipped state | accepted |
 | [0021](0021-openstep-string-encoding-per-system-version.md) | Decode the reader's strings per the archive's system version (1000+: UTF-8 with per-string NEXTSTEP fallback; below: NEXTSTEP only) | accepted |
 | [0022](0022-per-os-nib-version-ladder.md) | Per-OS NIB selection: one shared source tree, per-OS xcodeproj variants, the NIB version a build uses chosen at compile time (`RESOUND_NIB_VERSION`) | accepted |
+| [0023](0023-frameworks-in-the-app-bundle.md) | Frameworks in the app bundle, per OS line: macOS embeds them in `Contents/Frameworks` with rewritten install names (double-click works); GNUstep keeps the single-prefix story; 1998 unchanged | accepted |
 
 ## How the ADRs relate to the other documents
 
