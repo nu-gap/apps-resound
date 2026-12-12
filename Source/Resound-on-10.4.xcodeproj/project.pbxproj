@@ -707,21 +707,111 @@
 # the MusicKit project (Deployment configuration). The app links the
 # built SndKit.framework; MKPerformSndMIDI is resolved via the framework
 # search path when the SndKit framework itself is linked.
+#
+# SndKitConfig.h: the xcodeproj build never runs ./configure (that is
+# the GNUmake path, third_party/build-sndkit.sh).  The 2005 SndKit
+# target settings expect the optional codec libraries under /usr/local
+# or /sw (Fink) and compile the libsndfile code paths (the SndFileIO
+# file reads, the record-to-file half of SndAudioProcessorRecorder) iff
+# SndKitConfig.h defines the matching HAVE_* macro (included under
+# -DHAVE_CONFIG_H).  So we materialize the header from the template
+# with each macro switched on for a library that actually resolves
+# here, and pass the same -l list as CONFIGURED_LIBS to the link step
+# (the 2005 hardcoded value assumes a fully kitted Fink machine and
+# would fail to link on a lean one).
 # NOTE: paths are relative to the project directory, which is this
 # phase's CWD (build settings are not exported to phase scripts here).
 MK=\"../third_party/MusicKit/MusicKit\"
-if [ ! -f \"$MK/Frameworks/SndKit/SndKitConfig.h\" ]; then
-	# Upstream MusicKit ships only the autoconf template and this build
-	# path never runs ./configure, so materialize the header from it.
-	# The template defaults leave all optional libraries off; the app
-	# does not use those code paths.
-	cp \"$MK/Frameworks/SndKit/SndKitConfig.h.in\" \"$MK/Frameworks/SndKit/SndKitConfig.h\" || exit 1
-fi
-if [ ! -f \"$MK/build/Deployment/SndKit.framework/SndKit\" ]; then
-	echo \"Building SndKit frameworks from $MK ...\"
+CFG=\"$MK/Frameworks/SndKit/SndKitConfig.h\"
+
+# probe HEADER LIB SYMBOL: true when the library resolves under one of
+# the prefixes the SndKit target searches: the header is present, a
+# library file is installed, and a test link of the symbol against it
+# succeeds (the same checks ./configure runs, in file form).
+probe() {
+	hdr=$1; lib=$2; sym=$3
+	for p in /usr/local /sw; do
+		[ -f \"$p/include/$hdr\" ] || continue
+		ls \"$p\"/lib/lib${lib}.* >/dev/null 2>&1 || continue
+		t=/tmp/sndkitprobe.$$
+		printf '#include <%s>\\nint main(void){(void)&%s;return 0;}\\n' \"$hdr\" \"$sym\" > \"$t.c\"
+		if gcc -o \"$t\" \"$t.c\" -I\"$p/include\" -L\"$p/lib\" -l\"$lib\" >/dev/null 2>&1; then
+			rm -f \"$t\" \"$t.c\"
+			return 0
+		fi
+		rm -f \"$t\" \"$t.c\"
+	done
+	return 1
+}
+
+HAVE_LIBOGG=0;         probe ogg/ogg.h       ogg      ogg_stream_init  && HAVE_LIBOGG=1
+HAVE_LIBVORBIS=0;      probe vorbis/vorbis.h vorbis   vorbis_info_init && HAVE_LIBVORBIS=1
+HAVE_LIBSNDFILE=0;     probe sndfile.h       sndfile  sf_open          && HAVE_LIBSNDFILE=1
+HAVE_LIBMP3HIP=0;      probe hip/hip.h       mp3hip   hip_decode_init  && HAVE_LIBMP3HIP=1
+HAVE_LIBMP3LAME=0;     probe lame/lame.h     mp3lame  lame_init        && HAVE_LIBMP3LAME=1
+HAVE_HIP_DECODE_INIT=0; probe lame/lame.h    mp3lame  hip_decode_init  && HAVE_HIP_DECODE_INIT=1
+HAVE_LIBSHOUT=0;       probe shout/shout.h   shout    shout_open       && HAVE_LIBSHOUT=1
+HAVE_PORTAUDIO_H=0;    for p in /usr/local /sw; do [ -f \"$p/include/portaudio.h\" ] && HAVE_PORTAUDIO_H=1; done
+
+# materialize the header from the template (the tree ships only the
+# .in; the .h is a ./configure artifact, gitignored upstream):
+body=$(cat \"$CFG.in\")
+for m in HAVE_LIBOGG HAVE_LIBVORBIS HAVE_LIBSNDFILE HAVE_LIBMP3HIP HAVE_LIBMP3LAME HAVE_HIP_DECODE_INIT HAVE_LIBSHOUT HAVE_PORTAUDIO_H; do
+	eval v=\\$$m
+	if [ \"$v\" = 1 ]; then
+		body=$(printf '%s\\n' \"$body\" | sed \"s/^#undef $m$/#define $m 1/\")
+	else
+		body=$(printf '%s\\n' \"$body\" | sed \"s/^#undef $m$/\\\\/\\\\* #undef $m \\\\*\\\\//\")
+	fi
+done
+printf '%s\\n' \"$body\" > \"$CFG\"
+
+# the same presence checks, as link flags:
+LIBS=\"\"
+[ \"$HAVE_LIBOGG\" = 1 ]        && LIBS=\"$LIBS -logg\"
+[ \"$HAVE_LIBVORBIS\" = 1 ]     && LIBS=\"$LIBS -lvorbis\"
+[ \"$HAVE_LIBSNDFILE\" = 1 ]    && LIBS=\"$LIBS -lsndfile\"
+[ \"$HAVE_LIBMP3HIP\" = 1 ]     && LIBS=\"$LIBS -lmp3hip\"
+[ \"$HAVE_LIBMP3LAME\" = 1 ]    && LIBS=\"$LIBS -lmp3lame\"
+[ \"$HAVE_LIBSHOUT\" = 1 ]      && LIBS=\"$LIBS -lshout\"
+
+FW=\"$MK/build/Deployment/SndKit.framework/SndKit\"
+FW2=\"$MK/build/Deployment/MKPerformSndMIDI.framework/MKPerformSndMIDI\"
+SENT=\"$CFG.built\"
+if [ -f \"$FW\" ] && [ -f \"$FW2\" ] && [ -f \"$SENT\" ] && cmp -s \"$CFG\" \"$SENT\"; then
+	echo \"SndKit frameworks up to date (SndKitConfig.h unchanged)\"
+else
+	if [ \"$HAVE_LIBSNDFILE\" = 0 ]; then
+		echo \"NOTE: no libsndfile under /usr/local or /sw - file reading and record-to-file stay compiled out\"
+	fi
+	echo \"Building SndKit frameworks from $MK (CONFIGURED_LIBS=\\\"$LIBS\\\") ...\"
 	xcodebuild -project \"$MK/MusicKit.xcodeproj\" -target \"MKPerformSndMIDI (Framework)\" -configuration Deployment build || exit 1
-	xcodebuild -project \"$MK/MusicKit.xcodeproj\" -target \"SndKit (Framework)\" -configuration Deployment build CONFIGURED_LIBS= || exit 1
+	xcodebuild -project \"$MK/MusicKit.xcodeproj\" -target \"SndKit (Framework)\" -configuration Deployment build CONFIGURED_LIBS=\"$LIBS\" || exit 1
+	cp \"$CFG\" \"$SENT\"
 fi
+
+# Embed the non-system libraries the SndKit binary links against into
+# the framework.  The MusicKit project carries the same install_name
+# rewriting as a ShellScript phase, but with runOnlyForDeploymentPostprocessing
+# (it runs for `xcodebuild install`, which needs root for /Library, not
+# for the plain `build` we run) - so do it here, in file form: point the
+# install names at @loader_path/Resources (the framework's own
+# Resources directory, via the versioned layout) and copy the dylibs in.
+# Idempotent: a binary already rewritten no longer matches the search.
+embed_dir=\"$MK/build/Deployment/SndKit.framework/Resources\"
+for dep in $(otool -L \"$FW\" 2>/dev/null | awk '/(\\/usr\\/local\\/lib|\\/sw\\/lib).* \\(/{print $1}'); do
+	base=$(basename \"$dep\")
+	install_name_tool -change \"$dep\" \"@loader_path/Resources/$base\" \"$FW\" || exit 1
+	[ -f \"$embed_dir/$base\" ] || cp \"$dep\" \"$embed_dir\" || exit 1
+done
+# the matching public headers, so consumers of the framework headers
+# (which import <sndfile.h> under HAVE_LIBSNDFILE) find them:
+embed_hdr=\"$MK/build/Deployment/SndKit.framework/Headers\"
+for p in /usr/local /sw; do
+	[ \"$HAVE_LIBSNDFILE\" = 1 ] && [ -f \"$p/include/sndfile.h\" ] && cp \"$p/include/sndfile.h\" \"$embed_hdr\"
+	[ \"$HAVE_LIBMP3LAME\" = 1 ] && [ -f \"$p/include/lame/lame.h\" ] && mkdir -p \"$embed_hdr/lame\" && cp \"$p/include/lame/lame.h\" \"$embed_hdr/lame\"
+	[ \"$HAVE_LIBSHOUT\" = 1 ] && [ -f \"$p/include/shout/shout.h\" ] && mkdir -p \"$embed_hdr/shout\" && cp \"$p/include/shout/shout.h\" \"$embed_hdr/shout\"
+done
 ";
 			showEnvVarsInLog = 0;
 		};
@@ -920,6 +1010,7 @@ fi
 				/* Consumed by the Info.plist ${RESOUND_NIB_VERSION}. */
 				RESOUND_NIB_VERSION = 10.6;
 				WRAPPER_EXTENSION = app;
+				USER_HEADER_SEARCH_PATHS = "/sw/include $(inherited) /usr/local/include";
 				ZERO_LINK = YES;
 			};
 			name = Development;
@@ -957,6 +1048,7 @@ fi
 				/* Consumed by the Info.plist ${RESOUND_NIB_VERSION}. */
 				RESOUND_NIB_VERSION = 10.6;
 				WRAPPER_EXTENSION = app;
+				USER_HEADER_SEARCH_PATHS = "/sw/include $(inherited) /usr/local/include";
 				ZERO_LINK = NO;
 			};
 			name = Deployment;

@@ -287,21 +287,33 @@ needed:
   OS X 10.4 SDK"), so 10.6.8 is the effective floor on this
   toolchain.  The 10.4u-SDK attempt with a clang toolchain is the
   open follow-up of the plan's MacOS X item.
-- **`SndKitConfig.h` = the template, verbatim** (`cp
-  SndKitConfig.h.in SndKitConfig.h`, or patch 0008, which adds
-  the same file for a clean checkout): all `#undef` (no
-  libsndfile / vorbis / ogg / mp3lame / shout / portaudio; the
-  CoreAudio backend needs none of them).  The template is
-  *self-guarded* (`#ifndef` / `#define` at the top, `#endif` at
-  the bottom): wrapping it in a second guard excludes the whole
-  body (`SNDKIT_API`, `PI`, `INLINE`, … all undefined) - that is
-  how a first attempt failed with 38 parse errors before the
-  `cp` fixed it.
-- **`CONFIGURED_LIBS=` on the build line** (a pbxproj override, not
-  a source change): the SndKit target consumes `$(CONFIGURED_LIBS)`
-  in `OTHER_LDFLAGS`, and every configuration carries `-lmp3lame
-  -lsndfile -lvorbis -logg -lshout`, none of which exist on a bare
-  10.6 without the external audio libraries.
+- **`SndKitConfig.h` materialized from the template** with each
+  `HAVE_*` macro switched on for a codec library that actually
+  resolves under `/usr/local` or `/sw` (the prefixes the SndKit
+  target's `USER_HEADER_SEARCH_PATHS` searches): the header is
+  present, a library file is installed, and a test link of a
+  known symbol succeeds - the same checks `./configure` runs, in
+  file form (the xcodeproj path never runs configure; the
+  materialization is in the app project's prebuild phase, below).
+  A bare 10.6 machine has none of the libraries, so the
+  materialized header is all `/* #undef */` and the file I/O
+  paths stay compiled out; with libsndfile installed (below) it
+  carries `#define HAVE_LIBSNDFILE 1`.  Patch 0008 (the
+  all-`#undef` file, for a clean checkout) is the standalone
+  equivalent for a machine without the libraries.  The template
+  is *self-guarded* (`#ifndef` / `#define` at the top, `#endif`
+  at the bottom): wrapping it in a second guard excludes the
+  whole body (`SNDKIT_API`, `PI`, `INLINE`, … all undefined) -
+  that is how a first attempt failed with 38 parse errors before
+  the `cp` fixed it.
+- **`CONFIGURED_LIBS` matching the presence checks** on the build
+  line (a pbxproj override, not a source change): the SndKit
+  target consumes `$(CONFIGURED_LIBS)` in `OTHER_LDFLAGS`, and
+  every configuration carries the 2005 developer's kit
+  (`-lmp3lame -lsndfile -lvorbis -logg -lshout`), none of which
+  exist on a bare 10.6.  The build passes the `-l` list the
+  presence checks produced (empty on a bare machine - the value
+  the old build hardcoded).
 - **Patch 0007** (the stale VST references, above), applied with
   `patch -p1` from the MusicKit root.
 - **Build order**: `MKPerformSndMIDI (Framework)` first, then
@@ -317,15 +329,57 @@ xcodebuild -project MusicKit.xcodeproj \
   -target "MKPerformSndMIDI (Framework)" -configuration Deployment build
 xcodebuild -project MusicKit.xcodeproj \
   -target "SndKit (Framework)" -configuration Deployment build \
-  CONFIGURED_LIBS=
+  CONFIGURED_LIBS=   # or: the -l list of the installed libraries
 ```
 
 Both products come out **i386-only** (the project's architecture
 list); a client of them must be compiled `-arch i386` and run with
 `DYLD_FRAMEWORK_PATH=…/build/Deployment` (the install names point
 at `/Library/Frameworks/…`, the location an installed copy would
-have).  No external audio library is needed - CoreAudio is a system
-framework on 10.6.
+have).  No external audio library is needed for the CoreAudio
+backend - it is a system framework on 10.6 - but the file I/O
+paths (reads, record-to-file) need libsndfile:
+
+**libsndfile, one-time machine setup.**  A bare 10.6.8 has no
+libsndfile (nothing in `/usr/local`, no Fink in `/sw`), and the
+SndKit file paths - the `SndFileIO` reads, the record-to-file
+half of `SndAudioProcessorRecorder` - are
+`#if HAVE_LIBSNDFILE`-gated: without the library the app prints
+`File reading not configured!` on open and the recorder fails at
+`setUpRecordFile:` (the 2026-12-11 GUI run hit both).  The
+working setup is a from-source build of 1.0.28 into
+`/usr/local`:
+
+```sh
+sudo mkdir -p /usr/local/bin /usr/local/include /usr/local/lib
+curl -sL -o libsndfile-1.0.28.tar.gz \
+  https://www.mega-nerd.com/libsndfile/files/libsndfile-1.0.28.tar.gz
+tar xzf libsndfile-1.0.28.tar.gz && cd libsndfile-1.0.28
+./configure --prefix=/usr/local CFLAGS="-O2 -arch i386" \
+  LDFLAGS="-arch i386"
+make CFLAGS="-O2 -arch i386" && sudo make install
+```
+
+Three gotchas on 10.6: its curl/OpenSSL is too old for the
+current TLS of most mirrors (a same-LAN transfer or a
+TLS-1.0-era host is the workaround); the gcc 4.2 driver
+**defaults to x86_64**, so the `-arch i386` must be passed (the
+frameworks and the app are i386-only); and Apple gcc 4.2 refuses
+multiple `-arch` flags in `-S` mode, so a universal build is
+not an option through autoconf's libtool.  The `-Wvla`
+rejection configure's flag probe stumbles over is a
+non-issue: the `CFLAGS=` on the `make` line replaces the
+configure-detected warning set.
+
+With the library installed, the prebuild (below) links it into
+SndKit and the framework carries it: the SndKit binary's
+install name for it is rewritten to
+`@loader_path/Resources/libsndfile.1.dylib` and the dylib is
+copied into the framework's `Resources/` (plus `sndfile.h` into
+its `Headers/`), so a consumer of the framework needs only the
+framework search path - verified by `test/sndsmoke` reading
+`test/Tone.wav` and round-tripping a `.au` with the
+`/usr/local` copy temporarily hidden (2026-12-12).
 
 **The tool runs from a plain SSH session.**  The `NSApplication`
 the stream manager's delegate-messaging branch needs (SndStreamManager
@@ -381,16 +435,28 @@ xcodebuild -project Source/Resound-on-10.4.xcodeproj \
   -target Resound -configuration Deployment build
 ```
 
-The project's prebuild phase guarantees the frameworks: it
-materializes the missing `SndKitConfig.h` from the `.in`
-template (patch 0008 above is the standalone equivalent) and, if
-the products are absent, runs the two `xcodebuild` invocations
-from above against the MusicKit project (same `CONFIGURED_LIBS=`
-override, same order), then the app compiles the 1998 sources
-and links the built SndKit framework.  The build dir is
-`Source/.build`, because the default `Source/build` collides
-case-insensitively with the 1998 `Build` script.  Running the
-app needs the framework search path (the install names point at
+The project's prebuild phase guarantees the frameworks, in file
+form of the two `xcodebuild` invocations above: it runs the
+codec-library presence checks, materializes `SndKitConfig.h`
+from the `.in` template with the matching macros, passes the
+matching `-l` list as `CONFIGURED_LIBS` to the SndKit build
+(same order: MKPerformSndMIDI first), and embeds the
+non-system libraries the SndKit binary links into the framework
+(`install_name_tool -change` to `@loader_path/Resources/…` plus
+a copy of each dylib into the framework's `Resources/` and the
+matching headers into its `Headers/`).  The embed duplicates a
+ShellScript phase in the MusicKit project, but that phase is
+`runOnlyForDeploymentPostprocessing` - it runs for
+`xcodebuild install` (root, `/Library`), not for the plain
+`build` the prebuild runs, so without the duplication the
+rewriting silently never happens.  The embed runs on every
+build (idempotent: a rewritten binary no longer matches the
+search); the SndKit rebuild itself is skipped when the
+materialized header is unchanged (a `.built` sentinel) and both
+products exist.  The build dir is `Source/.build`, because the
+default `Source/build` collides case-insensitively with the
+1998 `Build` script.  Running the app needs the framework
+search path (the install names point at
 `/Library/Frameworks/...`, the installed location):
 
 ```sh
@@ -398,9 +464,15 @@ DYLD_FRAMEWORK_PATH=third_party/MusicKit/MusicKit/build/Deployment \
   Source/.build/Deployment/Resound.app/Contents/MacOS/Resound
 ```
 
-The open runtime question of that build is whether the 1998
-`.nib` files load under 10.6's `NSNib` (the bundle carries the
-originals; the re-save track is the follow-up).
+The bundle carries the Interface Builder (10.6) re-saves
+(`Source/*.10.6.nib`; the `error` nib is deliberately absent -
+its `NSIBOutletConnector` object is undecodable on 10.6),
+selected at compile time by `RESOUND_NIB_VERSION` with the
+1998 name as runtime fallback (ADR 0022); the legacy
+`+loadNibNamed:owner:` reads both the 1998 typed-stream
+archives and the re-saved keyed ones, verified in the GUI
+(menu, document window, Sound Inspector, Console, Record,
+Volume, Preferences, About).
 
 ## Continuous integration (GitHub Actions)
 
