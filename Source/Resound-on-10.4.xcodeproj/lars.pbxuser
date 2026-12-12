@@ -1,80 +1,5 @@
 // !$*UTF8*$!
 {
-	460EE7CF30BE36E8004E485B /* XCBuildMessageTextBookmark */ = {
-		isa = PBXTextBookmark;
-		comments = "Return makes pointer from integer without a cast";
-		fRef = F57DC01730BDC66101F109B3 /* Snd.m */;
-		fallbackIsa = XCBuildMessageTextBookmark;
-		rLen = 1;
-		rLoc = 310;
-		rType = 1;
-	};
-	460EE7D030BE36E8004E485B /* PBXTextBookmark */ = {
-		isa = PBXTextBookmark;
-		fRef = F57DC01730BDC66101F109B3 /* Snd.m */;
-		name = "Snd.m: 311";
-		rLen = 0;
-		rLoc = 10242;
-		rType = 0;
-		vrLen = 399;
-		vrLoc = 10242;
-	};
-	460EE7D630BE372E004E485B /* XCBuildMessageTextBookmark */ = {
-		isa = PBXTextBookmark;
-		comments = "Expected identifier or '(' before '@' token";
-		fRef = 460EE7D730BE372E004E485B /* NSObjCRuntime.h */;
-		fallbackIsa = XCBuildMessageTextBookmark;
-		rLen = 1;
-		rLoc = 188;
-		rType = 1;
-	};
-	460EE7D730BE372E004E485B /* NSObjCRuntime.h */ = {
-		isa = PBXFileReference;
-		name = NSObjCRuntime.h;
-		path = /System/Library/Frameworks/Foundation.framework/Headers/NSObjCRuntime.h;
-		sourceTree = "<absolute>";
-	};
-	460EE7D830BE372E004E485B /* PBXTextBookmark */ = {
-		isa = PBXTextBookmark;
-		fRef = 460EE7D930BE372E004E485B /* NSObjCRuntime.h */;
-		name = "NSObjCRuntime.h: 189";
-		rLen = 0;
-		rLoc = 6624;
-		rType = 0;
-		vrLen = 399;
-		vrLoc = 6624;
-	};
-	460EE7D930BE372E004E485B /* NSObjCRuntime.h */ = {
-		isa = PBXFileReference;
-		lastKnownFileType = sourcecode.c.h;
-		name = NSObjCRuntime.h;
-		path = /System/Library/Frameworks/Foundation.framework/Headers/NSObjCRuntime.h;
-		sourceTree = "<absolute>";
-		uiCtxt = {
-			sepNavIntBoundsRect = "{{0, 0}, {782, 3536}}";
-			sepNavSelRange = "{6624, 0}";
-			sepNavVisRange = "{6624, 399}";
-		};
-	};
-	460EE7E430BE37BD004E485B /* XCBuildMessageTextBookmark */ = {
-		isa = PBXTextBookmark;
-		comments = "Expected identifier or '(' before '@' token";
-		fRef = 460EE7D930BE372E004E485B /* NSObjCRuntime.h */;
-		fallbackIsa = XCBuildMessageTextBookmark;
-		rLen = 1;
-		rLoc = 188;
-		rType = 1;
-	};
-	460EE7E530BE37BD004E485B /* PBXTextBookmark */ = {
-		isa = PBXTextBookmark;
-		fRef = 460EE7D930BE372E004E485B /* NSObjCRuntime.h */;
-		name = "NSObjCRuntime.h: 189";
-		rLen = 0;
-		rLoc = 6624;
-		rType = 0;
-		vrLen = 399;
-		vrLoc = 6624;
-	};
 	460EE7F030BE37DB004E485B /* Resound */ = {
 		isa = PBXExecutable;
 		activeArgIndices = (
@@ -377,14 +302,6 @@
 				},
 			);
 			PBXWorkspaceStateSaveDate = 817772231;
-		};
-		perUserProjectItems = {
-			460EE7CF30BE36E8004E485B /* XCBuildMessageTextBookmark */ = 460EE7CF30BE36E8004E485B /* XCBuildMessageTextBookmark */;
-			460EE7D030BE36E8004E485B /* PBXTextBookmark */ = 460EE7D030BE36E8004E485B /* PBXTextBookmark */;
-			460EE7D630BE372E004E485B /* XCBuildMessageTextBookmark */ = 460EE7D630BE372E004E485B /* XCBuildMessageTextBookmark */;
-			460EE7D830BE372E004E485B /* PBXTextBookmark */ = 460EE7D830BE372E004E485B /* PBXTextBookmark */;
-			460EE7E430BE37BD004E485B /* XCBuildMessageTextBookmark */ = 460EE7E430BE37BD004E485B /* XCBuildMessageTextBookmark */;
-			460EE7E530BE37BD004E485B /* PBXTextBookmark */ = 460EE7E530BE37BD004E485B /* PBXTextBookmark */;
 		};
 		sourceControlManager = 4668E09830BE26F30002C2A0 /* Source Control */;
 		userBuildSettings = {

@@ -6,3 +6,5 @@ test/resoundmodule
 test/resoundmenu
 Source/Modules/*/*.rmod/
 *.d
+*.mode1v3
+*.pbxuser
