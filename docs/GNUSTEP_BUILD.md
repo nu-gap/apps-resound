@@ -490,6 +490,14 @@ so the bundle is self-contained:
 open Source/.build/Deployment/Resound.app
 ```
 
+The phase ends by re-registering the finished bundle with
+LaunchServices (`lsregister -f`): xcodebuild empties the
+bundle contents while the build runs, and the bundle root's
+mtime never changes afterwards - so a registration
+LaunchServices took of that mid-build gap stays trusted, and
+the next double-click fails with "executable missing"
+although the binary is fine.
+
 The `DYLD_FRAMEWORK_PATH` recipe survives only for the *test
 tools* (`sndsmoke`, `resoundaudio`), which are not bundles and
 link the build-tree frameworks directly:

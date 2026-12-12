@@ -915,6 +915,17 @@ for dep in $(otool -L \"$BINAPP\" | grep -E '^[[:space:]]*/Library/Frameworks/' 
 done
 echo \"embed-frameworks: the bundle is self-contained (no DYLD_FRAMEWORK_PATH needed):\"
 otool -L \"$BINAPP\" | grep Frameworks | sed 's/^/    /'
+# Re-register the finished bundle with LaunchServices (the
+# double-click durability fix): xcodebuild empties the bundle
+# contents while the build runs, and the bundle root's mtime
+# never changes afterwards - so a registration LaunchServices
+# took of that mid-build gap stays trusted, and the next
+# double-click fails with \"the executable is missing\" (Finder:
+# damaged or incomplete) although the binary is fine.  Force the
+# cache to re-read the finished bundle on every build; a failure
+# here only loses the fix, not the build.
+LSREG=/System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister
+\"$LSREG\" -f \"$APP\" || echo \"embed-frameworks: lsregister failed - the double-click fix waits for the next build (or a manual lsregister -f)\"
 exit 0
 ";
 			showEnvVarsInLog = 0;
