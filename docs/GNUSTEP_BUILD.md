@@ -472,9 +472,13 @@ ShellScript phase in the MusicKit project, but that phase is
 `build` the prebuild runs, so without the duplication the
 rewriting silently never happens.  The embed runs on every
 build (idempotent: a rewritten binary no longer matches the
-search); the SndKit rebuild itself is skipped when the
-materialized header is unchanged (a `.built` sentinel) and both
-products exist.  The build dir is `Source/.build`, because the
+search); the SndKit rebuild itself is skipped only when the
+materialized header is unchanged (a `.built` sentinel), both
+products exist, and no MusicKit source file outside the build
+tree (and the header and sentinel themselves) is newer than
+the built SndKit binary - a source-only change (a new port
+patch, a submodule bump) would otherwise keep the stale
+frameworks.  The build dir is `Source/.build`, because the
 default `Source/build` collides case-insensitively with the
 1998 `Build` script.  The app needs **no environment**: an
 `Embed frameworks (ADR 0023)` postbuild phase copies SndKit

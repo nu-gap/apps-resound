@@ -779,9 +779,22 @@ LIBS=\"\"
 FW=\"$MK/build/Deployment/SndKit.framework/SndKit\"
 FW2=\"$MK/build/Deployment/MKPerformSndMIDI.framework/MKPerformSndMIDI\"
 SENT=\"$CFG.built\"
-if [ -f \"$FW\" ] && [ -f \"$FW2\" ] && [ -f \"$SENT\" ] && cmp -s \"$CFG\" \"$SENT\"; then
-	echo \"SndKit frameworks up to date (SndKitConfig.h unchanged)\"
+# The header check above misses a source-only change (a new port
+# patch, a submodule bump): the materialized SndKitConfig.h stays
+# byte-identical while the framework sources move, and the built
+# frameworks would silently keep the old code.  A source file newer
+# than the newest built binary ($FW - SndKit, built last) marks the
+# frameworks stale too.  The generated files in the tree - the build
+# tree, the materialized header (rewritten on every run) and its
+# sentinel - are excluded from the comparison; BSD find has no
+# -quit, so the candidate list is capped with head -1 instead.
+STALE=$(find \"$MK\" -type f ! -path \"$MK/build/*\" ! -path \"*/.git/*\" ! -path \"$CFG\" ! -path \"$SENT\" -newer \"$FW\" -print 2>/dev/null | head -1)
+if [ -f \"$FW\" ] && [ -f \"$FW2\" ] && [ -f \"$SENT\" ] && cmp -s \"$CFG\" \"$SENT\" && [ -z \"$STALE\" ]; then
+	echo \"SndKit frameworks up to date (SndKitConfig.h unchanged, sources not newer)\"
 else
+	if [ -n \"$STALE\" ]; then
+		echo \"SndKit source newer than the built frameworks (newest: $STALE)\"
+	fi
 	if [ \"$HAVE_LIBSNDFILE\" = 0 ]; then
 		echo \"NOTE: no libsndfile under /usr/local or /sw - file reading and record-to-file stay compiled out\"
 	fi
