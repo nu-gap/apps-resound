@@ -103,11 +103,12 @@ static BOOL ResoundStubResolve(Class theClass, SEL sel)
 
 /* The 1998 FileType.subproj error handler (Source/FileType.subproj,
    the defunct legacy file readers).  Its readers were dropped in
-   Phase 1 (SndKit's libsndfile readers replaced them), which made the
-   main model's ErrorHandler object a 1998 vestige; the stub keeps
-   the model loadable.  There is no unit that will port the 1998
-   ErrorHandler, so this stub stays until the main model is re-nibbed
-   without it (the 1998 .nib / converted .gorm are kept as-is). */
+   Phase 1 (SndKit's libsndfile readers replaced them), which left the
+   main model's ErrorHandler object unresolved in the GNUstep build
+   (the GNUmakefile source list deliberately excludes FileType.subproj);
+   the stub keeps the model loadable.  The 10.6 xcodeproj compiles the
+   real 1998 ErrorHandler.m instead (2026-12-12), so this stub is
+   needed by the GNUstep build only. */
 @interface ErrorHandler : NSObject
 @end
 @implementation ErrorHandler

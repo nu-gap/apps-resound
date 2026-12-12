@@ -98,6 +98,7 @@
 		47AA001130BEF00000DBBCE9 /* Resound_main.m in Sources */ = {isa = PBXBuildFile; fileRef = F57DBE7430BDBECD01F109B3 /* Resound_main.m */; };
 		47AA001330BEF00000DBBCE9 /* ResoundNibs.m in Sources */ = {isa = PBXBuildFile; fileRef = 47AA001230BEF00000DBBCE9 /* ResoundNibs.m */; };
 		47AA001630BEF00000DBBCE9 /* Sound-ResoundSound.m in Sources */ = {isa = PBXBuildFile; fileRef = 47AA001530BEF00000DBBCE9 /* Sound-ResoundSound.m */; };
+		46E8910130BE2C1A0002C2A0 /* ErrorHandler.m in Sources */ = {isa = PBXBuildFile; fileRef = F57DBEE030BDBECD01F109B3 /* ErrorHandler.m */; };
 
 /* End PBXBuildFile section */
 
@@ -815,6 +816,7 @@ fi
 				47AA001130BEF00000DBBCE9 /* Resound_main.m in Sources */,
 				47AA001330BEF00000DBBCE9 /* ResoundNibs.m in Sources */,
 				47AA001630BEF00000DBBCE9 /* Sound-ResoundSound.m in Sources */,
+				46E8910130BE2C1A0002C2A0 /* ErrorHandler.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
