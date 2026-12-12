@@ -69,8 +69,9 @@ Resound_MAIN_MODEL_FILE = Resound
 # would bundle the .nib folders from this very list instead).
 #
 # The 1998 NeXT-Project-Builder Makefile's GLOBAL_RESOURCES is the
-# bundle's resource set: the 13 NIBs (here the .gorm equivalents)
-# plus all 30 TIFFs plus the Documentation folder.  The TIFFs are
+# bundle's resource set: the 13 NIBs, all 30 TIFFs and the
+# Documentation folder.  The 14th .gorm below (error) is the one
+# the 1998 release bundle shipped outside that list.  The TIFFs are
 # looked up by extensionless name at runtime (the NIB image wells,
 # FileController's pathForImageResource: for SoundViewCursor and
 # Miniaturize, the old-style NXImage findImageNamed: call), so the
