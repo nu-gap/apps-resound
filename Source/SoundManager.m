@@ -142,6 +142,11 @@ IMPLIED WARRANTIES.
 	[recordTempPath release];
 	recordTempPath=nil;
 	}
+    /* newSound: after a completed handoff it is nil (see
+       _finishRecording / didRecord: -- the soundTable owns the
+       sound); otherwise it is the capture token of a record: that
+       never completed, which the SoundManager still owns.  Sending
+       release to nil is a no-op. */
     [newSound release];
     newSound=nil;
     [super dealloc];
@@ -372,6 +377,16 @@ IMPLIED WARRANTIES.
     paused=NO;
     [consoleManager stopDown: self];
     [fileController newRecordedSound: [newSound autorelease]];
+    /* The handoff transfers ownership: the +1 from the alloc above
+       went to the autorelease pool, and the fileController's
+       soundTable entry now retains the sound (1998's didRecord: did
+       the same).  The SoundManager keeps no reference, so it nils
+       the pointer -- its dealloc must not release a sound it does
+       not own.  (The 1998 original had no dealloc at all, so its
+       dangling newSound was never released; the dealloc added in
+       unit 1b double-released the handed-off sound, which 10.6's
+       runtime traps as a CF double-free -- see ADR 0024.) */
+    newSound=nil;
     [[fileController getModuleController] soundDidRecord];
     
     if (recordTempPath)
@@ -487,6 +502,10 @@ IMPLIED WARRANTIES.
     paused=NO;
     [consoleManager stopDown:self];
     [fileController newRecordedSound: [newSound autorelease]];
+    /* As in _finishRecording: the handoff transfers ownership to the
+       soundTable, so the SoundManager nils the pointer and its dealloc
+       does not release the sound (see ADR 0024). */
+    newSound=nil;
     [[fileController getModuleController] soundDidRecord];
     return self;
     }
