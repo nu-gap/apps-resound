@@ -9,9 +9,12 @@ The 10.6 machine crashed when a recording session ended: the stack
 ended in a CoreFoundation trap, `CFRelease` inside
 `__CFRunLoopTimerDeallocate`, reached from
 `-[SoundManager _finishRecording]` (the capture timer's
-`invalidate`/`release`).  The standalone timer lifecycle (schedule →
-fire → invalidate → release, no SndKit) runs clean on 10.6, so the
-timer was a victim, not the culprit.
+`invalidate`/`release`).  (The standalone timer lifecycle — schedule →
+fire → invalidate → release, no SndKit — runs clean on 10.6; read
+hastily that looked like a cleared suspect, and the `newSound` over-
+release below was the first one found.  The timer is **also** a
+culprit: ADR 0025.  A clean no-pool run proves little, because both
+defects only trap once the autorelease pool drains.)
 
 A headless harness (`soundmangrace` on the 10.6 machine: the ported
 `SoundManager`, real SndKit, real microphone; the console/file/view
@@ -52,8 +55,11 @@ the SoundManager still owns) or nil.
 - The one line added to the 1998 `didRecord:` body is a documented
   mapping under ADR 0003; the `_finishRecording` change is port code.
 - The app no longer double-frees the capture sound at teardown (or on
-  the next handoff in a long session); the `__CFRunLoopTimerDeallocate`
-  trap the user saw at the end of a recording is expected to be gone.
+  the next handoff in a long session).  **Correction:** the
+  `__CFRunLoopTimerDeallocate` trap the user saw was **not** this bug
+  — the capture duration timer was a second, independent double
+  release (ADR 0025).  Both fixes are required; each alone leaves the
+  other's over-release to corrupt the heap.
 - No behaviour change for the working flows: `newSound` is only read
   in the handoff paths and `dealloc` afterwards, and the console meter
   keeps its own pointer.

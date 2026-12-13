@@ -250,6 +250,16 @@ IMPLIED WARRANTIES.
     {
     if (!playing&&!recording)
 	{
+	/* A capture left running (the playback tone finished and the
+	   1998 didPlay: cleared the recording flag mid-capture --
+	   ADR 0026) is completed before the new one starts: SndKit
+	   has no buffer-full auto-stop, so an unfinished capture would
+	   otherwise keep capturing, and the two would run alongside
+	   each other.  In 1998 the flag guard above was enough, because
+	   the legacy SoundKit stopped its capture on its own. */
+	if (recorder)
+	    [self _finishRecording];
+	
 	/* SndKit has no Sound-style capture (Snd record: is a stub and
 	   SndView documents recording into the sound as unsupported), so the
 	   capture runs through the SndStreamRecorder (unit 1b, see the notes
@@ -317,16 +327,37 @@ IMPLIED WARRANTIES.
 	/* SndKit has no buffer-full auto-stop, so the app enforces the
 	   legacy capture duration: the console's buffer byte size is the
 	   legacy full-capture size, hence the timer interval is the byte
-	   count over the per-second byte rate. */
+	   count over the per-second byte rate.
+
+	   The timer is created with timerWithTimeInterval: and scheduled
+	   with an explicit addTimer:forMode: instead of
+	   scheduledTimerWithTimeInterval: -- and the factory's result is
+	   retained, because 10.6's Foundation autoreleases every
+	   timerWithTimeInterval: variant, scheduled or not (the verification
+	   matrix's CFGetRetainCount probe shows the refcount drop when the
+	   pool drains mid-capture).  1998's SndKit knew this regime: its
+	   SndView retains its scheduled cursor timer; the port code here
+	   must do the same.  With the retain the pool's reference and the
+	   run loop's reference (addTimer:) both still exist when
+	   _finishRecording does invalidate-then-release, so the next pool
+	   drain performs the final, clean release.  Without it, the drain
+	   deallocates the timer mid-capture and _finishRecording's release
+	   double-frees it -- 10.6 traps the smashed CF run loop timer lock,
+	   the GNUstep ARC pool segfaults in emptyPool: the end-of-
+	   recording crash (ADR 0025).  NSDefaultRunLoopMode: one
+	   addTimer, one run loop retain, symmetric release on invalidate. */
 	if (frames > 0 && soundRate > 0 && channels > 0)
 	    {
 	    double duration = (double) dataSize / ((double) channels * (double) sampleWidth * soundRate);
 	    if (duration > 0.0)
-		recordTimer = [NSTimer scheduledTimerWithTimeInterval: duration
-		                                               target: self
-		                                             selector: @selector(_finishRecording)
-		                                             userInfo: nil
-		                                              repeats: NO];
+		{
+		recordTimer = [[NSTimer timerWithTimeInterval: duration
+		                                            target: self
+		                                          selector: @selector(_finishRecording)
+		                                          userInfo: nil
+		                                           repeats: NO] retain];
+		[[NSRunLoop currentRunLoop] addTimer: recordTimer forMode: NSDefaultRunLoopMode];
+		}
 	    }
 	return self;
 	}
@@ -349,7 +380,19 @@ IMPLIED WARRANTIES.
 
 - (void) _finishRecording
     {
-    if (!recording)
+    /* The gate is a capture in progress, not the user-facing
+       recording flag (ADR 0026): the 1998 didPlay: (kept verbatim)
+       resets the flag when the *playback* tone finishes, which in the
+       user's flow (open a sound, then record) lands mid-capture.
+       1998's completion was the SoundKit buffer-full auto-stop -- an
+       event that never consulted the flag -- so its didRecord:
+       handoff ran unconditionally and the capture was never lost.
+       SndKit has no such auto-stop, so the completion is the
+       duration timer or stop:; gating on the recorder (the actual
+       capture state) restores the 1998 outcome in that case, and a
+       late one-shot timer or a second stop: after a completed capture
+       finds no recorder and is a no-op. */
+    if (!recorder)
 	return;
     recording=NO;
     
