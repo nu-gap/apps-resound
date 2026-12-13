@@ -36,6 +36,7 @@ by NNNN** rather than deleted.
 | [0022](0022-per-os-nib-version-ladder.md) | Per-OS NIB selection: one shared source tree, per-OS xcodeproj variants, the NIB version a build uses chosen at compile time (`RESOUND_NIB_VERSION`) | accepted |
 | [0023](0023-frameworks-in-the-app-bundle.md) | Frameworks in the app bundle, per OS line: macOS embeds them in `Contents/Frameworks` with rewritten install names (double-click works); GNUstep keeps the single-prefix story; 1998 unchanged | accepted |
 | [0024](0024-newsound-ownership-after-handoff.md) | Nil `SoundManager`'s `newSound` after the recording handoff (the port's new dealloc double-released the handed-off sound; 1998 had no dealloc — the 10.6 end-of-recording crash) | accepted |
+| [0027](0027-stream-shutdown-from-the-audio-callback.md) | Shut the stream down from the start/stop thread, never from the audio callback (SndKit's count-0 auto-stop called `stopStreaming` from its own callback — a guaranteed AB-BA deadlock that wedged every later capture; upstream patch MusicKit-0010) | accepted |
 
 ## How the ADRs relate to the other documents
 

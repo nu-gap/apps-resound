@@ -948,6 +948,102 @@ prints the single line instead of the per-buffer flood.
 
 ---
 
+## 10. `SndKit/SndStreamManager.m`: the stream auto-stop deadlocks its own audio callback (0010)
+
+**Upstream:** not yet submitted (proposed; when it lands,
+drop `patches/MusicKit-0010-sndstreammanager-callback-stop.diff`
+on the submodule bump).  The file is the core streaming manager,
+compiled by every backend, so both the portaudio (GNUstep) and
+MacOSX (10.6) builds exercise it.  See
+`docs/adrs/0027-stream-shutdown-from-the-audio-callback.md`.
+
+**Suggested issue title:** *SndStreamManager: the count-0
+auto-stop calls -stopStreaming from the stream's own audio
+callback, which deadlocks against the start/stop thread's
+pa_CloseStream; the one-shot delegate message thread then wedges
+the second stop*
+
+**Symptom.** Any app that lets the last stream client go away
+hangs on its *next* capture: `startRecordingToFile:` →
+`addClient:` → `startStreaming` never returns (it waits on
+`BG_hasStarted` from a start/stop thread that is wedged, with
+`bg_active` still `TRUE`).  Observed in the Resound recording
+matrix: capture 1 completes, capture 2's `record:` never
+returns, on both the 10.6.8 machine and a clang/libobjc2
+GNUstep build.
+
+**Diagnosis.** The local gdb backtrace of the hung process
+(a 2-iteration harness run) is unambiguous — three threads,
+each waiting on the next:
+
+```
+main thread:     startStreaming → lockWhenCondition: BG_hasStarted
+portaudio thread: processStreamAtTime → stopStreaming
+                  → lockWhenCondition: BG_threadStopped   (SndStreamManager.m:627)
+start/stop thread: streamStartStopThread → SNDStreamStop
+                  → Pa_CloseStream   (blocks until the callback returns)
+```
+
+The trigger is `processStreamAtTime`'s
+`if ([mixer clientCount] == 0) [self stopStreaming];` —
+`stopStreaming` waits for the start/stop thread to signal
+`BG_threadStopped`, while that thread's `Pa_CloseStream`
+waits for the very callback that called it.  A guaranteed
+AB-BA deadlock the first time the last client leaves (a
+normal capture end).  A second, latent defect in the same
+path: the delegate message thread is one-shot (it exits
+after the first abort), yet the start/stop thread's
+`BG_stopNow` branch unconditionally waits on
+`BGDM_threadStopped` — so the second stream stop would wedge
+the start/stop thread waiting on a dead thread (and leave
+`bg_active` stuck for the third).
+
+**Fix.** Three hunks, all in `SndStreamManager.m`:
+
+1. The count-0 branch stops calling `stopStreaming` from the
+   callback.  It signals `BG_stopNow` (what the start/stop
+   thread's own comments say it watches for) via a `tryLock`
+   — never a blocking `lock`, because if the start/stop
+   thread already holds the lock it is mid-stop, and a
+   blocking lock from the callback would wait on that same
+   thread.  The start/stop thread runs `Pa_CloseStream` from
+   its own thread, where portaudio supports it.
+2. The `BG_stopNow` branch runs the abort exchange with the
+   delegate message thread only while that thread is alive
+   (lock state `BGDM_ready` / `BGDM_delegateMessageReady`);
+   a dead thread leaves the lock in `BGDM_threadInactive`
+   and the branch skips the exchange.
+3. `-init` marks the lock `BGDM_threadInactive` in the
+   no-delegate-thread branch, so "no thread" and "thread
+   dead" are the same state.
+
+   The first two keep the existing behaviour for a live
+   delegate thread exactly (same exchange, same order).  The
+   client-side shutdown handshake (the per-cycle
+   `SC_disconnecting` check) is untouched.
+
+**Verification.** A 2-iteration capture harness that hung at
+the second `record:` before the patch completes both
+iterations after it (`SURVIVED 2/2`, all iteration state
+balanced, no FREED traps), on the 10.6.8 machine and the
+GNUstep box — the hang is the observable this patch fixes,
+and it is the one the real app's second recording hits.
+In the ten-iteration × 4-mode matrix (10 back-to-back
+captures per run) the captures all complete with the stream
+re-armed on every capture, on both platforms.  The two
+pool-draining modes of that matrix simultaneously exposed an
+*independent* app-code double release of the capture timer
+(10.6 and the GNUstep base autorelease the `NSTimer`
+factory; the `Source/SoundManager.m` retain, ADR 0025);
+with that in place every one of the four runs exits 0
+through the final pool drain on 10.6, and the same runs
+are clean on the GNUstep box.  An AddressSanitizer build
+of the harness *and* of SndKit runs the same iterations
+with no report.  The in-app audio test (`resoundaudio`:
+0 failures) is unchanged.
+
+---
+
 ## Verified
 
 The build-fix patches (0001, 0002) were developed against the pinned

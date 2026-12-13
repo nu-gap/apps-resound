@@ -175,6 +175,15 @@ Port patches (see `patches/`):
   configure-generated anyway, so the build script skips the patch
   when the file already exists; it matters on the macOS xcodeproj
   path (below).  Full diagnosis in `docs/UPSTREAM_PATCHES.md` §8.
+- `MusicKit-0010-sndstreammanager-callback-stop.diff` shuts the
+  stream down from the start/stop thread, never from the audio
+  callback: the count-0 auto-stop called `-stopStreaming` from
+  `processStreamAtTime` (itself the callback) and deadlocked
+  against the start/stop thread's `pa_CloseStream` — the first
+  capture end wedged both threads, and every later capture hung
+  on `startStreaming`.  Core file, so it matters to the GNUstep
+  build exactly as to the macOS one.  Full diagnosis in
+  `docs/UPSTREAM_PATCHES.md` §10 (and `docs/adrs/0027-*`).
 
 The test tools (`test/`, `make -C test` builds `test/obj/`):
 

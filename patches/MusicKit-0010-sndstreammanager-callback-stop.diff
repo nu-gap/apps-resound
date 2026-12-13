@@ -1,0 +1,77 @@
+diff --git a/MusicKit/Frameworks/SndKit/SndStreamManager.m b/MusicKit/Frameworks/SndKit/SndStreamManager.m
+index 7748074d..31460200 100644
+--- a/MusicKit/Frameworks/SndKit/SndStreamManager.m
++++ b/MusicKit/Frameworks/SndKit/SndStreamManager.m
+@@ -170,6 +170,11 @@ static SndStreamManager *defaultStreamManager = nil;
+ #if SNDSTREAMMANAGER_DEBUG_DELEGATE
+ 	NSLog(@"[SndStreamManager] -init No runloop or NSApp detected - delegate messaging disabled\n");
+ #endif
++	/* No delegate message thread exists, so mark the lock as such:
++	   the stop path only runs the abort exchange when the thread is
++	   alive (BGDM_ready / BGDM_delegateMessageReady). */
++	bgdm_sem = BGDM_threadInactive;
++	[bgdm_threadLock unlockWithCondition: BGDM_threadInactive];
+     }
+     return self;
+ }
+@@ -523,11 +528,24 @@ static SndStreamManager *defaultStreamManager = nil;
+ 		NSLog(@"[SndStreamManager] streamStartStopThread - sending delegate message for stopping\n");
+ #endif
+ 		[bgdm_threadLock lock];
+-		bgdm_sem = BGDM_abortNow;
+-		[bgdm_threadLock unlockWithCondition: BGDM_hasFlag];
++		/* The delegate message thread is one-shot: it exits after
++		   the first abort, leaving the lock in the
++		   BGDM_threadInactive state (set below).  Only run the
++		   abort exchange when it is still alive and sitting in
++		   its wait (BGDM_ready) or holding queued messages
++		   (BGDM_delegateMessageReady); waiting on a dead thread
++		   would block this thread -- and with it bg_active --
++		   forever. */
++		if (bgdm_sem == BGDM_ready || bgdm_sem == BGDM_delegateMessageReady) {
++		    bgdm_sem = BGDM_abortNow;
++		    [bgdm_threadLock unlockWithCondition: BGDM_hasFlag];
+ 		
+-		[bgdm_threadLock lockWhenCondition: BGDM_threadStopped];
+-		[bgdm_threadLock unlockWithCondition: BGDM_threadInactive];
++		    [bgdm_threadLock lockWhenCondition: BGDM_threadStopped];
++		    [bgdm_threadLock unlockWithCondition: BGDM_threadInactive];
++		}
++		else {
++		    [bgdm_threadLock unlock];
++		}
+ 	    }
+ 	    
+ #if SNDSTREAMMANAGER_DEBUG_DELEGATE
+@@ -760,9 +778,29 @@ static void processAudio(double bufferTime, SNDStreamBuffer *streamInputBuffer,
+ 	// NSLog(@"processStreamAtTime: mixer client count %d\n", [mixer clientCount]);
+ 	if ([mixer clientCount] == 0) { // Shut down the stream if there are no clients.
+ #if SNDSTREAMMANAGER_DEBUG_STARTSTOP
+-	    // NSLog(@"[SndStreamManager] signalling a stop stream...\n");
++	    NSLog(@"[SndStreamManager] no clients left - signalling a stop stream...\n");
+ #endif
+-	    [self stopStreaming];
++	    /* We must NOT call -stopStreaming from the stream's own audio
++	       callback: -stopStreaming waits for the start/stop thread to
++	       signal BG_threadStopped, and that thread's SNDStreamStop
++	       (pa_CloseStream) blocks until this very callback returns --
++	       a guaranteed deadlock that wedges the start/stop thread for
++	       good (bg_active never resets, so every later -startStreaming
++	       waits on a BG_hasStarted that never comes).  Signal the
++	       start/stop thread to stop instead (what its own comments
++	       describe it as watching for) and return; the thread runs
++	       pa_CloseStream from its own thread, where it is safe.
++	       tryLock (not lock): if the start/stop thread already holds
++	       the lock it is mid-stop, so there is nothing to signal --
++	       and a blocking lock here could wait on that same thread,
++	       which is waiting on this callback. */
++	    if ([bg_threadLock tryLock]) {
++		if (!isStopping) {
++		    isStopping = TRUE;
++		    bg_sem = BG_stopNow;
++		}
++		[bg_threadLock unlockWithCondition: BG_hasFlag];
++	    }
+ 	}
+ #if SNDSTREAMMANAGER_SPIKE_AT_BUFFER_START
+ 	{
