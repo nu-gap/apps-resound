@@ -46,27 +46,79 @@ GNUstep app layout):
 - Work in small units, each verified by build/tests before committing
   (ADR 0004): one commit per verified unit.
 
-## Building locally (this aarch64 box)
+## Building locally (this box: a NextBSD 27 ARM64 VM under UTM)
 
-`docs/GNUSTEP_BUILD.md` documents the reference environment (a Gershwin
-`/System` install); on this box the same stack (gnustep-make, base
-1.31.1, gui 0.32, libobjc2, plus installed SndKit/MKPerformSndMIDI)
-lives in a hermetic prefix:
+The agent box is a NextBSD 27 ARM64 VM (macOS-like userland, home
+`/Local/Users/opencode`, no `/home`, no native compiler toolchain).
+Linux userland — the GNUstep build, the test tools, the 8377 channel
+server, xvfb — runs in the Devuan 6 "excalibur" compat root
+`/compat/linux` (glibc 2.41; the CI system-dependency set, see
+`docs/GNUSTEP_BUILD.md`, is installed there; `opencode` is in
+`wheel`/`admin`, root via `sudo -S`).
 
-```sh
-. /home/lars/opencode/gnustep/share/GNUstep/Makefiles/GNUstep.sh
-export GNUSTEP_CONFIG_FILE=/home/lars/opencode/gnustep/etc/GNUstep/GNUstep.conf
-make -f GNUmakefile            # in-tree: Resound.app + obj/
-```
+The root is a sealed chroot: it shares only `/tmp`, `/dev`, `/proc`
+and `/sys` with NextBSD.  `/Local/Users` is **invisible** inside it,
+so the build inputs live in real `/tmp` directories with symlinks in
+`~` (the home layout stays as it is):
 
-- Prerequisite: the SndKit chain in the prefix
-  (`third_party/build-sndkit.sh`, idempotent).
-- `make -C test` builds the tools; run them with
-  `LD_LIBRARY_PATH=/home/lars/opencode/gnustep/lib`.
-  `sndsmoke`, `resoundio`, `resoundmodule`, `resoundnib --check` run
-  headless; `resoundaudio` and `resoundnib --load` need a display
-  (xvfb).
-- `./Resound.app/Resound` needs a display.
+- `/tmp/Development/apps-resound` — the repo (`~/Development` -> it)
+- `/tmp/opencode/gnustep` — the GNUstep prefix (libobjc2,
+  gnustep-make, base 1.31.1, gui 0.32, SndKit + MKPerformSndMIDI
+  built with MusicKit-0010; its `GNUstep.conf` already addresses
+  `/tmp/opencode/gnustep`); `~/opencode/gnustep` -> it
+- `/tmp/tmp-mac` — the 10.6 channel files (`~/tmp-mac` -> it)
+
+If `/tmp` is ever cleared (NextBSD may wipe `/private/tmp` at
+reboot), recover: re-clone the repo into `/tmp/Development/`,
+`tar xzf ~/opencode/prefix-backup.tar.gz -C /tmp/opencode` and
+`tar xzf ~/opencode/channel-backup.tar.gz -C /tmp`, then re-create
+the `~` symlinks.
+
+In-root recipes (they source the prefix `GNUstep.sh`, export
+`GNUSTEP_CONFIG_FILE` + `LD_LIBRARY_PATH` — the prefix libraries have
+no rpath and resolve only through the environment — then work in the
+repo), invoked from the NextBSD side:
+
+    echo <pw> | sudo -S chroot /compat/linux /bin/bash /tmp/opencode/build-vm.sh
+
+- `build-vm.sh` — `make -f GNUmakefile`, in-tree: Resound.app + obj/.
+  Prerequisite: the SndKit chain in the prefix
+  (`third_party/build-sndkit.sh`, idempotent, in-root).
+- `gate-vm.sh` — `make -C test` + the ten module builds, then the
+  six tools: `sndsmoke`, `resoundio`, `resoundmodule` (all ten
+  modules, fatal like CI), `resoundnib --check` headless;
+  `resoundaudio`, `resoundnib --load` and the `resoundmenu` probe
+  under xvfb, with the no-device isolation below.
+- `chan-vm.sh` — the 8377 channel server (in-root python3, serving
+  `/tmp/tmp-mac`).
+- `./Resound.app/Resound` needs a display — the user-facing desktop
+  path (NextBSD GNUstep via pkg) is separate work; the agent builds
+  and gates headless in the root.
+
+**No-device isolation for the gate.**  The UTM guest has a virtual
+soundcard: its `/dev/dsp` + `/dev/mixer*` nodes live in the rootfs's
+shared `/dev`, and the alsa config (`/etc/alsa/conf.d` symlinks the
+`50-oss` fragment; a hand-written `/etc/asound.conf` routes the
+default to it) would hand PortAudio a working device and switch
+`resoundaudio` to the with-device branch CI (no runner device) never
+exercises.  `gate-vm.sh` therefore neutralises both sides,
+reversibly:
+
+- `LD_PRELOAD=/tmp/opencode/audio-node-shim.so` (built from
+  `audio-node-shim.c` + `shim.map` beside it) makes the gate
+  processes see no audio nodes.  The version tags in `shim.map` must
+  match the callers' references (libasound and PortAudio reference
+  `open@GLIBC_2.17` / `fopen@GLIBC_2.17`): glibc versioned symbols
+  only bind to definitions carrying the same tag, and callers built
+  with LFS go through `open64`/`fopen` internally.
+- `/etc/asound.conf` is renamed `.gate-disabled`, and
+  `/etc/alsa/conf.d/50-oss.conf` (a `libasound2-plugins` symlink)
+  replaced by an empty file — `pcm.oss` must not be openable, or the
+  phantom survives (a missing fragment file kills the whole config
+  load, which makes `Pa_Initialize` fail outright).
+- If a process in the root should use the UTM card again (e.g. a
+  user-facing app run), restore both; a PortAudio-only client still
+  gets the card through the OSS hostapi either way.
 
 ## CI (`.github/workflows/build.yml`)
 
@@ -101,18 +153,33 @@ make -f GNUmakefile            # in-tree: Resound.app + obj/
   MacBook (its `uname -m` says x86_64 and that is normal — do
   not doubt it).  Xcode 3.2.6 / gcc 4.2.1; the checkout is
   `~/work/resound-1998`.  **The machine has no git binary**:
-  source changes go over the 8377 channel — a
-  `python3 -m http.server 8377` serving `/home/lars/tmp-mac/`,
-  and the Mac curls the files in.  The ssh helpers (`macssh.py`
-  text, `macbin.py` raw bytes — they carry the machine
-  credentials, so never copy them into the repository) live in
-  `/home/lars/tmp-mac/` (pending-work notes: `NOTES.md` there);
-  after a reboot of this box, restart the server:
+  source changes go over the 8377 channel — an in-root
+  `python3 -m http.server 8377` on the agent box serving
+  `/tmp/tmp-mac` (start it with `/tmp/opencode/chan-vm.sh`),
+  and the machine curls the files in.  The ssh helpers
+  (`macssh.py` text, `macbin.py` raw bytes — they carry the
+  machine credentials, so never copy them into the repository)
+  live in `/tmp/tmp-mac` (`~/tmp-mac` -> it; pending-work notes:
+  `NOTES.md` there); after a reboot of this box, restart the
+  server:
 
   ```sh
-  cd /home/lars/tmp-mac && nohup python3 -m http.server 8377 \
-    --bind 0.0.0.0 >/dev/null 2>&1 &
+  nohup sh -c 'echo <pw> | sudo -S chroot /compat/linux \
+    /bin/bash /tmp/opencode/chan-vm.sh' >/dev/null 2>&1 &
   ```
+
+  (NextBSD has no bash binary, only /bin/sh — use sh on the
+  userland side; /bin/bash is only inside the compat root.)
+
+  The channel clients hardcode the agent host — retarget it on a
+  LAN change (192.168.2.171 while at home; it moves on travel).
+- The 10.6.8 UTM VM: `opencode@192.168.2.130`
+  (`VirtualSnowLeopard.local`), the same old-ssh login as the MBP;
+  it is an OpenCore hackintosh that **crashes from time to time** —
+  treat it as flaky hardware: re-check reachability before each
+  session, retry transfers (the channel pulls are idempotent), and
+  never park durable state on it.  The physical MBP stays in
+  Hamburg until Friday, then the 10.6 work moves to this VM.
 - **Never inline `$VAR` or `~` in remote commands** — the ssh layer
   rewrites them; serve a script file instead and run it.
 - gcc 4.2 ObjC is C89: no in-`for` declarations, no `+new`, no
@@ -147,6 +214,16 @@ make -f GNUmakefile            # in-tree: Resound.app + obj/
   source-only MusicKit change (a new `patches/MusicKit-*.diff`, a
   submodule bump) therefore keeps the stale frameworks — rebuild them
   explicitly after touching MusicKit.
+- The prefix was built on a Debian **bookworm** system, so its
+  libraries NEED bookworm-versioned runtimes (ICU 72, ffmpeg 5.1:
+  avcodec59/avutil57/avformat59/swresample4/swscale6, libao4).  The
+  compat root is trixie (ICU 76, ffmpeg 7): the bookworm versions are
+  installed side-by-side from the Debian bookworm archive, which stays
+  in `/etc/apt/sources.list.d/bookworm-debian.list`.  Verify the
+  closure with `/tmp/opencode/needs.sh`; a bare `ldd` additionally
+  lists the prefix-internal libraries (base/gui/objc) — those resolve
+  only through `LD_LIBRARY_PATH`, which is the intended no-rpath
+  design, not a problem.
 
 ## Documentation and ADRs
 
