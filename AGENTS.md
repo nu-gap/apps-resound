@@ -61,15 +61,15 @@ and `/sys` with NextBSD.  `/Local/Users` is **invisible** inside it,
 so the build inputs live in real `/tmp` directories with symlinks in
 `~` (the home layout stays as it is):
 
-- `/tmp/Development/apps-resound` — the repo (`~/Development` -> it)
-- `/tmp/opencode/gnustep` — the GNUstep prefix (libobjc2,
+- `/home/opencode/Development/apps-resound` — the repo (`~/Development` -> it)
+- `/home/opencode/gnustep` — the GNUstep prefix (libobjc2,
   gnustep-make, base 1.31.1, gui 0.32, SndKit + MKPerformSndMIDI
   built with MusicKit-0010; its `GNUstep.conf` already addresses
-  `/tmp/opencode/gnustep`); `~/opencode/gnustep` -> it
-- `/tmp/tmp-mac` — the 10.6 channel files (`~/tmp-mac` -> it)
+  `/home/opencode/gnustep`); `~/opencode/gnustep` -> it
+- `/home/opencode/tmp-mac` — the 10.6 channel files (`~/tmp-mac` -> it)
 
 If `/tmp` is ever cleared (NextBSD may wipe `/private/tmp` at
-reboot), recover: re-clone the repo into `/tmp/Development/`,
+reboot), recover: re-clone the repo into `/home/opencode/Development/`,
 `tar xzf ~/opencode/prefix-backup.tar.gz -C /tmp/opencode` and
 `tar xzf ~/opencode/channel-backup.tar.gz -C /tmp`, then re-create
 the `~` symlinks.
@@ -79,7 +79,7 @@ In-root recipes (they source the prefix `GNUstep.sh`, export
 no rpath and resolve only through the environment — then work in the
 repo), invoked from the NextBSD side:
 
-    echo <pw> | sudo -S chroot /compat/linux /bin/bash /tmp/opencode/build-vm.sh
+    echo <pw> | sudo -S chroot /compat/linux /bin/bash /home/opencode/build-vm.sh
 
 - `build-vm.sh` — `make -f GNUmakefile`, in-tree: Resound.app + obj/.
   Prerequisite: the SndKit chain in the prefix
@@ -90,7 +90,7 @@ repo), invoked from the NextBSD side:
   `resoundaudio`, `resoundnib --load` and the `resoundmenu` probe
   under xvfb, with the no-device isolation below.
 - `chan-vm.sh` — the 8377 channel server (in-root python3, serving
-  `/tmp/tmp-mac`).
+  `/home/opencode/tmp-mac`).
 - `./Resound.app/Resound` needs a display — the user-facing desktop
   path (NextBSD GNUstep via pkg) is separate work; the agent builds
   and gates headless in the root.
@@ -104,7 +104,7 @@ default to it) would hand PortAudio a working device and switch
 exercises.  `gate-vm.sh` therefore neutralises both sides,
 reversibly:
 
-- `LD_PRELOAD=/tmp/opencode/audio-node-shim.so` (built from
+- `LD_PRELOAD=/home/opencode/audio-node-shim.so` (built from
   `audio-node-shim.c` + `shim.map` beside it) makes the gate
   processes see no audio nodes.  The version tags in `shim.map` must
   match the callers' references (libasound and PortAudio reference
@@ -155,17 +155,17 @@ reversibly:
   `~/work/resound-1998`.  **The machine has no git binary**:
   source changes go over the 8377 channel — an in-root
   `python3 -m http.server 8377` on the agent box serving
-  `/tmp/tmp-mac` (start it with `/tmp/opencode/chan-vm.sh`),
+  `/home/opencode/tmp-mac` (start it with `/home/opencode/chan-vm.sh`),
   and the machine curls the files in.  The ssh helpers
   (`macssh.py` text, `macbin.py` raw bytes — they carry the
   machine credentials, so never copy them into the repository)
-  live in `/tmp/tmp-mac` (`~/tmp-mac` -> it; pending-work notes:
+  live in `/home/opencode/tmp-mac` (`~/tmp-mac` -> it; pending-work notes:
   `NOTES.md` there); after a reboot of this box, restart the
   server:
 
   ```sh
   nohup sh -c 'echo <pw> | sudo -S chroot /compat/linux \
-    /bin/bash /tmp/opencode/chan-vm.sh' >/dev/null 2>&1 &
+    /bin/bash /home/opencode/chan-vm.sh' >/dev/null 2>&1 &
   ```
 
   (NextBSD has no bash binary, only /bin/sh — use sh on the
@@ -220,7 +220,7 @@ reversibly:
   compat root is trixie (ICU 76, ffmpeg 7): the bookworm versions are
   installed side-by-side from the Debian bookworm archive, which stays
   in `/etc/apt/sources.list.d/bookworm-debian.list`.  Verify the
-  closure with `/tmp/opencode/needs.sh`; a bare `ldd` additionally
+  closure with `/home/opencode/needs.sh`; a bare `ldd` additionally
   lists the prefix-internal libraries (base/gui/objc) — those resolve
   only through `LD_LIBRARY_PATH`, which is the intended no-rpath
   design, not a problem.
