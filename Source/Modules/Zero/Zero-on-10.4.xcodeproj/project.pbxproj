@@ -1,0 +1,325 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 42;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		F58320AE30D3374B01A802B8 /* ZeroModule.m in Sources */ = {isa = PBXBuildFile; fileRef = F58320AD30D3374B01A802B8 /* ZeroModule.m */; settings = {ATTRIBUTES = (); }; };
+		F58320B130D3374B01A802B8 /* Module.h in Headers */ = {isa = PBXBuildFile; fileRef = F58320B030D3374B01A802B8 /* Module.h */; };
+		F58320B330D3374B01A802B8 /* ModuleMenuNode.h in Headers */ = {isa = PBXBuildFile; fileRef = F58320B230D3374B01A802B8 /* ModuleMenuNode.h */; };
+		F58320B530D3374B01A802B8 /* ModuleProtocol.h in Headers */ = {isa = PBXBuildFile; fileRef = F58320B430D3374B01A802B8 /* ModuleProtocol.h */; };
+		F58320B730D3374B01A802B8 /* ZeroModule.h in Headers */ = {isa = PBXBuildFile; fileRef = F58320B630D3374B01A802B8 /* ZeroModule.h */; };
+		F58320BA30D3374B01A802B8 /* ModuleInfo.rtfd in Resources */ = {isa = PBXBuildFile; fileRef = F58320B930D3374B01A802B8 /* ModuleInfo.rtfd */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXBundleTarget section */
+		F58320A930D3374B01A802B8 /* Zero (Bundle) */ = {
+			isa = PBXBundleTarget;
+			buildConfigurationList = 468D7D3230D33C770022A32F /* Build configuration list for PBXBundleTarget "Zero (Bundle)" */;
+			buildPhases = (
+				F58320A430D3374B01A802B8 /* Headers */,
+				F58320A530D3374B01A802B8 /* Resources */,
+				F58320A630D3374B01A802B8 /* Sources */,
+				F58320A730D3374B01A802B8 /* Frameworks */,
+				F58320A830D3374B01A802B8 /* Rez */,
+			);
+			dependencies = (
+			);
+			name = "Zero (Bundle)";
+			productInstallPath = "$(HOME)/Library";
+			productName = "Zero (Bundle)";
+			productReference = F58320AA30D3374B01A802B8 /* Zero.bundle */;
+			productSettingsXML = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>
+<!DOCTYPE plist PUBLIC \"-//Apple Computer//DTD PLIST 1.0//EN\" \"http://www.apple.com/DTDs/PropertyList-1.0.dtd\">
+<plist version=\"1.0\">
+<dict>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>English</string>
+	<key>CFBundleExecutable</key>
+	<string>Zero</string>
+	<key>CFBundleGetInfoString</key>
+	<string></string>
+	<key>CFBundleIconFile</key>
+	<string></string>
+	<key>CFBundleIdentifier</key>
+	<string></string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundleName</key>
+	<string></string>
+	<key>CFBundlePackageType</key>
+	<string>BNDL</string>
+	<key>CFBundleShortVersionString</key>
+	<string></string>
+	<key>CFBundleSignature</key>
+	<string>????</string>
+	<key>CFBundleVersion</key>
+	<string>0.0.1d1</string>
+	<key>NSExtensions</key>
+	<dict/>
+</dict>
+</plist>
+";
+		};
+/* End PBXBundleTarget section */
+
+/* Begin PBXFileReference section */
+		F58320AA30D3374B01A802B8 /* Zero.bundle */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; path = Zero.bundle; sourceTree = BUILT_PRODUCTS_DIR; };
+		F58320AD30D3374B01A802B8 /* ZeroModule.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = ZeroModule.m; sourceTree = "<group>"; };
+		F58320B030D3374B01A802B8 /* Module.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Module.h; sourceTree = "<group>"; };
+		F58320B230D3374B01A802B8 /* ModuleMenuNode.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ModuleMenuNode.h; sourceTree = "<group>"; };
+		F58320B430D3374B01A802B8 /* ModuleProtocol.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ModuleProtocol.h; sourceTree = "<group>"; };
+		F58320B630D3374B01A802B8 /* ZeroModule.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ZeroModule.h; sourceTree = "<group>"; };
+		F58320B930D3374B01A802B8 /* ModuleInfo.rtfd */ = {isa = PBXFileReference; lastKnownFileType = wrapper.rtfd; path = ModuleInfo.rtfd; sourceTree = "<group>"; };
+		F58320BC30D3374B01A802B8 /* Makefile.preamble */ = {isa = PBXFileReference; lastKnownFileType = text; path = Makefile.preamble; sourceTree = "<group>"; };
+		F58320BD30D3374B01A802B8 /* Makefile */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.make; path = Makefile; sourceTree = "<group>"; };
+		F58320BE30D3374B01A802B8 /* Makefile.postamble */ = {isa = PBXFileReference; lastKnownFileType = text; path = Makefile.postamble; sourceTree = "<group>"; };
+		F58320BF30D3374B01A802B8 /* Import Log.rtf */ = {isa = PBXFileReference; lastKnownFileType = file; name = "Import Log.rtf"; path = "/Volumes/Macintosh HD/Users/opencode/work/resound-1998/Source/Modules/Zero/Import Log.rtf"; sourceTree = "<absolute>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		F58320A730D3374B01A802B8 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		F58320A030D3374B01A802B8 /* Zero */ = {
+			isa = PBXGroup;
+			children = (
+				F58320AC30D3374B01A802B8 /* Classes */,
+				F58320AF30D3374B01A802B8 /* Headers */,
+				F58320B830D3374B01A802B8 /* Resources */,
+				F58320BB30D3374B01A802B8 /* Supporting Files */,
+				F58320BF30D3374B01A802B8 /* Import Log.rtf */,
+				F58320AB30D3374B01A802B8 /* Products */,
+			);
+			name = Zero;
+			sourceTree = "<group>";
+		};
+		F58320AB30D3374B01A802B8 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				F58320AA30D3374B01A802B8 /* Zero.bundle */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		F58320AC30D3374B01A802B8 /* Classes */ = {
+			isa = PBXGroup;
+			children = (
+				F58320AD30D3374B01A802B8 /* ZeroModule.m */,
+			);
+			name = Classes;
+			sourceTree = "<group>";
+		};
+		F58320AF30D3374B01A802B8 /* Headers */ = {
+			isa = PBXGroup;
+			children = (
+				F58320B030D3374B01A802B8 /* Module.h */,
+				F58320B230D3374B01A802B8 /* ModuleMenuNode.h */,
+				F58320B430D3374B01A802B8 /* ModuleProtocol.h */,
+				F58320B630D3374B01A802B8 /* ZeroModule.h */,
+			);
+			name = Headers;
+			sourceTree = "<group>";
+		};
+		F58320B830D3374B01A802B8 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				F58320B930D3374B01A802B8 /* ModuleInfo.rtfd */,
+			);
+			name = Resources;
+			sourceTree = "<group>";
+		};
+		F58320BB30D3374B01A802B8 /* Supporting Files */ = {
+			isa = PBXGroup;
+			children = (
+				F58320BC30D3374B01A802B8 /* Makefile.preamble */,
+				F58320BD30D3374B01A802B8 /* Makefile */,
+				F58320BE30D3374B01A802B8 /* Makefile.postamble */,
+			);
+			name = "Supporting Files";
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXHeadersBuildPhase section */
+		F58320A430D3374B01A802B8 /* Headers */ = {
+			isa = PBXHeadersBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F58320B130D3374B01A802B8 /* Module.h in Headers */,
+				F58320B330D3374B01A802B8 /* ModuleMenuNode.h in Headers */,
+				F58320B530D3374B01A802B8 /* ModuleProtocol.h in Headers */,
+				F58320B730D3374B01A802B8 /* ZeroModule.h in Headers */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXHeadersBuildPhase section */
+
+/* Begin PBXProject section */
+		F58320C030D3374B01A802B8 /* Project object */ = {
+			isa = PBXProject;
+			buildConfigurationList = 468D7D3630D33C770022A32F /* Build configuration list for PBXProject "Zero-on-10.4" */;
+			hasScannedForEncodings = 0;
+			mainGroup = F58320A030D3374B01A802B8 /* Zero */;
+			productRefGroup = F58320AB30D3374B01A802B8 /* Products */;
+			projectDirPath = "";
+			targets = (
+				F58320A930D3374B01A802B8 /* Zero (Bundle) */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		F58320A530D3374B01A802B8 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F58320BA30D3374B01A802B8 /* ModuleInfo.rtfd in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXRezBuildPhase section */
+		F58320A830D3374B01A802B8 /* Rez */ = {
+			isa = PBXRezBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXRezBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		F58320A630D3374B01A802B8 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F58320AE30D3374B01A802B8 /* ZeroModule.m in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		468D7D3330D33C770022A32F /* Development */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				COPY_PHASE_STRIP = NO;
+				FRAMEWORK_SEARCH_PATHS = "\"$(SYSTEM_LIBRARY_DIR)/PrivateFrameworks\"";
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_ENABLE_FIX_AND_CONTINUE = YES;
+				GCC_GENERATE_DEBUGGING_SYMBOLS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				INSTALL_PATH = "$(HOME)/Library";
+				OTHER_CFLAGS = "";
+				OTHER_LDFLAGS = "";
+				OTHER_REZFLAGS = "";
+				PRODUCT_NAME = Zero;
+				SECTORDER_FLAGS = "";
+				WARNING_CFLAGS = (
+					"-Wmost",
+					"-Wno-four-char-constants",
+					"-Wno-unknown-pragmas",
+				);
+				WRAPPER_EXTENSION = bundle;
+				ZERO_LINK = YES;
+			};
+			name = Development;
+		};
+		468D7D3430D33C770022A32F /* Deployment */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				COPY_PHASE_STRIP = YES;
+				FRAMEWORK_SEARCH_PATHS = "\"$(SYSTEM_LIBRARY_DIR)/PrivateFrameworks\"";
+				GCC_ENABLE_FIX_AND_CONTINUE = NO;
+				INSTALL_PATH = "$(HOME)/Library";
+				OTHER_CFLAGS = "";
+				OTHER_LDFLAGS = "";
+				OTHER_REZFLAGS = "";
+				PRODUCT_NAME = Zero;
+				SECTORDER_FLAGS = "";
+				WARNING_CFLAGS = (
+					"-Wmost",
+					"-Wno-four-char-constants",
+					"-Wno-unknown-pragmas",
+				);
+				WRAPPER_EXTENSION = bundle;
+				ZERO_LINK = NO;
+			};
+			name = Deployment;
+		};
+		468D7D3530D33C770022A32F /* Default */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				FRAMEWORK_SEARCH_PATHS = "\"$(SYSTEM_LIBRARY_DIR)/PrivateFrameworks\"";
+				INSTALL_PATH = "$(HOME)/Library";
+				OTHER_CFLAGS = "";
+				OTHER_LDFLAGS = "";
+				OTHER_REZFLAGS = "";
+				PRODUCT_NAME = Zero;
+				SECTORDER_FLAGS = "";
+				WARNING_CFLAGS = (
+					"-Wmost",
+					"-Wno-four-char-constants",
+					"-Wno-unknown-pragmas",
+				);
+				WRAPPER_EXTENSION = bundle;
+			};
+			name = Default;
+		};
+		468D7D3730D33C770022A32F /* Development */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+			};
+			name = Development;
+		};
+		468D7D3830D33C770022A32F /* Deployment */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+			};
+			name = Deployment;
+		};
+		468D7D3930D33C770022A32F /* Default */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+			};
+			name = Default;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		468D7D3230D33C770022A32F /* Build configuration list for PBXBundleTarget "Zero (Bundle)" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				468D7D3330D33C770022A32F /* Development */,
+				468D7D3430D33C770022A32F /* Deployment */,
+				468D7D3530D33C770022A32F /* Default */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Default;
+		};
+		468D7D3630D33C770022A32F /* Build configuration list for PBXProject "Zero-on-10.4" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				468D7D3730D33C770022A32F /* Development */,
+				468D7D3830D33C770022A32F /* Deployment */,
+				468D7D3930D33C770022A32F /* Default */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Default;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = F58320C030D3374B01A802B8 /* Project object */;
+}

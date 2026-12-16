@@ -1,0 +1,337 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 42;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		F583204530D336CE01A802B8 /* MathModule.m in Sources */ = {isa = PBXBuildFile; fileRef = F583204430D336CE01A802B8 /* MathModule.m */; settings = {ATTRIBUTES = (); }; };
+		F583204830D336CE01A802B8 /* MathModule.h in Headers */ = {isa = PBXBuildFile; fileRef = F583204730D336CE01A802B8 /* MathModule.h */; };
+		F583204A30D336CE01A802B8 /* Module.h in Headers */ = {isa = PBXBuildFile; fileRef = F583204930D336CE01A802B8 /* Module.h */; };
+		F583204C30D336CE01A802B8 /* ModuleMenuNode.h in Headers */ = {isa = PBXBuildFile; fileRef = F583204B30D336CE01A802B8 /* ModuleMenuNode.h */; };
+		F583204E30D336CE01A802B8 /* ModuleProtocol.h in Headers */ = {isa = PBXBuildFile; fileRef = F583204D30D336CE01A802B8 /* ModuleProtocol.h */; };
+		F583205130D336CE01A802B8 /* Math.nib in Resources */ = {isa = PBXBuildFile; fileRef = F583205030D336CE01A802B8 /* Math.nib */; };
+		F583205430D336CE01A802B8 /* ModuleInfo.rtfd in Resources */ = {isa = PBXBuildFile; fileRef = F583205330D336CE01A802B8 /* ModuleInfo.rtfd */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXBundleTarget section */
+		F583204030D336CE01A802B8 /* Math (Bundle) */ = {
+			isa = PBXBundleTarget;
+			buildConfigurationList = 468D7CFF30D33C180022A32F /* Build configuration list for PBXBundleTarget "Math (Bundle)" */;
+			buildPhases = (
+				F583203B30D336CE01A802B8 /* Headers */,
+				F583203C30D336CE01A802B8 /* Resources */,
+				F583203D30D336CE01A802B8 /* Sources */,
+				F583203E30D336CE01A802B8 /* Frameworks */,
+				F583203F30D336CE01A802B8 /* Rez */,
+			);
+			dependencies = (
+			);
+			name = "Math (Bundle)";
+			productInstallPath = "$(HOME)/Library";
+			productName = "Math (Bundle)";
+			productReference = F583204130D336CE01A802B8 /* Math.bundle */;
+			productSettingsXML = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>
+<!DOCTYPE plist PUBLIC \"-//Apple Computer//DTD PLIST 1.0//EN\" \"http://www.apple.com/DTDs/PropertyList-1.0.dtd\">
+<plist version=\"1.0\">
+<dict>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>English</string>
+	<key>CFBundleExecutable</key>
+	<string>Math</string>
+	<key>CFBundleGetInfoString</key>
+	<string></string>
+	<key>CFBundleIconFile</key>
+	<string></string>
+	<key>CFBundleIdentifier</key>
+	<string></string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundleName</key>
+	<string></string>
+	<key>CFBundlePackageType</key>
+	<string>BNDL</string>
+	<key>CFBundleShortVersionString</key>
+	<string></string>
+	<key>CFBundleSignature</key>
+	<string>????</string>
+	<key>CFBundleVersion</key>
+	<string>0.0.1d1</string>
+	<key>NSExtensions</key>
+	<dict/>
+</dict>
+</plist>
+";
+		};
+/* End PBXBundleTarget section */
+
+/* Begin PBXFileReference section */
+		F583204130D336CE01A802B8 /* Math.bundle */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; path = Math.bundle; sourceTree = BUILT_PRODUCTS_DIR; };
+		F583204430D336CE01A802B8 /* MathModule.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = MathModule.m; sourceTree = "<group>"; };
+		F583204730D336CE01A802B8 /* MathModule.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = MathModule.h; sourceTree = "<group>"; };
+		F583204930D336CE01A802B8 /* Module.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Module.h; sourceTree = "<group>"; };
+		F583204B30D336CE01A802B8 /* ModuleMenuNode.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ModuleMenuNode.h; sourceTree = "<group>"; };
+		F583204D30D336CE01A802B8 /* ModuleProtocol.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ModuleProtocol.h; sourceTree = "<group>"; };
+		F583205030D336CE01A802B8 /* Math.nib */ = {isa = PBXFileReference; lastKnownFileType = wrapper.nib; path = Math.nib; sourceTree = "<group>"; };
+		F583205330D336CE01A802B8 /* ModuleInfo.rtfd */ = {isa = PBXFileReference; lastKnownFileType = wrapper.rtfd; path = ModuleInfo.rtfd; sourceTree = "<group>"; };
+		F583205630D336CE01A802B8 /* Makefile.preamble */ = {isa = PBXFileReference; lastKnownFileType = text; path = Makefile.preamble; sourceTree = "<group>"; };
+		F583205730D336CE01A802B8 /* Makefile */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.make; path = Makefile; sourceTree = "<group>"; };
+		F583205830D336CE01A802B8 /* Makefile.postamble */ = {isa = PBXFileReference; lastKnownFileType = text; path = Makefile.postamble; sourceTree = "<group>"; };
+		F583205930D336CE01A802B8 /* Import Log.rtf */ = {isa = PBXFileReference; lastKnownFileType = file; name = "Import Log.rtf"; path = "/Volumes/Macintosh HD/Users/opencode/work/resound-1998/Source/Modules/Math/Import Log.rtf"; sourceTree = "<absolute>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		F583203E30D336CE01A802B8 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		F583203730D336CE01A802B8 /* Math */ = {
+			isa = PBXGroup;
+			children = (
+				F583204330D336CE01A802B8 /* Classes */,
+				F583204630D336CE01A802B8 /* Headers */,
+				F583204F30D336CE01A802B8 /* Interfaces */,
+				F583205230D336CE01A802B8 /* Resources */,
+				F583205530D336CE01A802B8 /* Supporting Files */,
+				F583205930D336CE01A802B8 /* Import Log.rtf */,
+				F583204230D336CE01A802B8 /* Products */,
+			);
+			name = Math;
+			sourceTree = "<group>";
+		};
+		F583204230D336CE01A802B8 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				F583204130D336CE01A802B8 /* Math.bundle */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		F583204330D336CE01A802B8 /* Classes */ = {
+			isa = PBXGroup;
+			children = (
+				F583204430D336CE01A802B8 /* MathModule.m */,
+			);
+			name = Classes;
+			sourceTree = "<group>";
+		};
+		F583204630D336CE01A802B8 /* Headers */ = {
+			isa = PBXGroup;
+			children = (
+				F583204730D336CE01A802B8 /* MathModule.h */,
+				F583204930D336CE01A802B8 /* Module.h */,
+				F583204B30D336CE01A802B8 /* ModuleMenuNode.h */,
+				F583204D30D336CE01A802B8 /* ModuleProtocol.h */,
+			);
+			name = Headers;
+			sourceTree = "<group>";
+		};
+		F583204F30D336CE01A802B8 /* Interfaces */ = {
+			isa = PBXGroup;
+			children = (
+				F583205030D336CE01A802B8 /* Math.nib */,
+			);
+			name = Interfaces;
+			sourceTree = "<group>";
+		};
+		F583205230D336CE01A802B8 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				F583205330D336CE01A802B8 /* ModuleInfo.rtfd */,
+			);
+			name = Resources;
+			sourceTree = "<group>";
+		};
+		F583205530D336CE01A802B8 /* Supporting Files */ = {
+			isa = PBXGroup;
+			children = (
+				F583205630D336CE01A802B8 /* Makefile.preamble */,
+				F583205730D336CE01A802B8 /* Makefile */,
+				F583205830D336CE01A802B8 /* Makefile.postamble */,
+			);
+			name = "Supporting Files";
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXHeadersBuildPhase section */
+		F583203B30D336CE01A802B8 /* Headers */ = {
+			isa = PBXHeadersBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F583204830D336CE01A802B8 /* MathModule.h in Headers */,
+				F583204A30D336CE01A802B8 /* Module.h in Headers */,
+				F583204C30D336CE01A802B8 /* ModuleMenuNode.h in Headers */,
+				F583204E30D336CE01A802B8 /* ModuleProtocol.h in Headers */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXHeadersBuildPhase section */
+
+/* Begin PBXProject section */
+		F583205A30D336CE01A802B8 /* Project object */ = {
+			isa = PBXProject;
+			buildConfigurationList = 468D7D0330D33C180022A32F /* Build configuration list for PBXProject "Math-on-10.4" */;
+			hasScannedForEncodings = 0;
+			mainGroup = F583203730D336CE01A802B8 /* Math */;
+			productRefGroup = F583204230D336CE01A802B8 /* Products */;
+			projectDirPath = "";
+			targets = (
+				F583204030D336CE01A802B8 /* Math (Bundle) */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		F583203C30D336CE01A802B8 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F583205130D336CE01A802B8 /* Math.nib in Resources */,
+				F583205430D336CE01A802B8 /* ModuleInfo.rtfd in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXRezBuildPhase section */
+		F583203F30D336CE01A802B8 /* Rez */ = {
+			isa = PBXRezBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXRezBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		F583203D30D336CE01A802B8 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F583204530D336CE01A802B8 /* MathModule.m in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		468D7D0030D33C180022A32F /* Development */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				COPY_PHASE_STRIP = NO;
+				FRAMEWORK_SEARCH_PATHS = "\"$(SYSTEM_LIBRARY_DIR)/PrivateFrameworks\"";
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_ENABLE_FIX_AND_CONTINUE = YES;
+				GCC_GENERATE_DEBUGGING_SYMBOLS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				INSTALL_PATH = "$(HOME)/Library";
+				OTHER_CFLAGS = "";
+				OTHER_LDFLAGS = "";
+				OTHER_REZFLAGS = "";
+				PRODUCT_NAME = Math;
+				SECTORDER_FLAGS = "";
+				WARNING_CFLAGS = (
+					"-Wmost",
+					"-Wno-four-char-constants",
+					"-Wno-unknown-pragmas",
+				);
+				WRAPPER_EXTENSION = bundle;
+				ZERO_LINK = YES;
+			};
+			name = Development;
+		};
+		468D7D0130D33C180022A32F /* Deployment */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				COPY_PHASE_STRIP = YES;
+				FRAMEWORK_SEARCH_PATHS = "\"$(SYSTEM_LIBRARY_DIR)/PrivateFrameworks\"";
+				GCC_ENABLE_FIX_AND_CONTINUE = NO;
+				INSTALL_PATH = "$(HOME)/Library";
+				OTHER_CFLAGS = "";
+				OTHER_LDFLAGS = "";
+				OTHER_REZFLAGS = "";
+				PRODUCT_NAME = Math;
+				SECTORDER_FLAGS = "";
+				WARNING_CFLAGS = (
+					"-Wmost",
+					"-Wno-four-char-constants",
+					"-Wno-unknown-pragmas",
+				);
+				WRAPPER_EXTENSION = bundle;
+				ZERO_LINK = NO;
+			};
+			name = Deployment;
+		};
+		468D7D0230D33C180022A32F /* Default */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				FRAMEWORK_SEARCH_PATHS = "\"$(SYSTEM_LIBRARY_DIR)/PrivateFrameworks\"";
+				INSTALL_PATH = "$(HOME)/Library";
+				OTHER_CFLAGS = "";
+				OTHER_LDFLAGS = "";
+				OTHER_REZFLAGS = "";
+				PRODUCT_NAME = Math;
+				SECTORDER_FLAGS = "";
+				WARNING_CFLAGS = (
+					"-Wmost",
+					"-Wno-four-char-constants",
+					"-Wno-unknown-pragmas",
+				);
+				WRAPPER_EXTENSION = bundle;
+			};
+			name = Default;
+		};
+		468D7D0430D33C180022A32F /* Development */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+			};
+			name = Development;
+		};
+		468D7D0530D33C180022A32F /* Deployment */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+			};
+			name = Deployment;
+		};
+		468D7D0630D33C180022A32F /* Default */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+			};
+			name = Default;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		468D7CFF30D33C180022A32F /* Build configuration list for PBXBundleTarget "Math (Bundle)" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				468D7D0030D33C180022A32F /* Development */,
+				468D7D0130D33C180022A32F /* Deployment */,
+				468D7D0230D33C180022A32F /* Default */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Default;
+		};
+		468D7D0330D33C180022A32F /* Build configuration list for PBXProject "Math-on-10.4" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				468D7D0430D33C180022A32F /* Development */,
+				468D7D0530D33C180022A32F /* Deployment */,
+				468D7D0630D33C180022A32F /* Default */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Default;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = F583205A30D336CE01A802B8 /* Project object */;
+}

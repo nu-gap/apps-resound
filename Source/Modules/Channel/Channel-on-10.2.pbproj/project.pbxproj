@@ -1,0 +1,296 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 38;
+	objects = {
+		F5831F4F30D335B501A802B8 = {
+			children = (
+				F5831F5B30D335B501A802B8,
+				F5831F5E30D335B501A802B8,
+				F5831F6730D335B501A802B8,
+				F5831F6A30D335B501A802B8,
+				F5831F6E30D335B501A802B8,
+				F5831F5A30D335B501A802B8,
+			);
+			isa = PBXGroup;
+			name = Channel;
+			refType = 4;
+		};
+		F5831F5130D335B501A802B8 = {
+			buildRules = (
+			);
+			buildSettings = {
+				COPY_PHASE_STRIP = NO;
+			};
+			isa = PBXBuildStyle;
+			name = Development;
+		};
+		F5831F5230D335B501A802B8 = {
+			buildRules = (
+			);
+			buildSettings = {
+				COPY_PHASE_STRIP = YES;
+			};
+			isa = PBXBuildStyle;
+			name = Deployment;
+		};
+		F5831F5330D335B501A802B8 = {
+			buildActionMask = 2147483647;
+			files = (
+				F5831F6030D335B501A802B8,
+				F5831F6230D335B501A802B8,
+				F5831F6430D335B501A802B8,
+				F5831F6630D335B501A802B8,
+			);
+			isa = PBXHeadersBuildPhase;
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F5831F5430D335B501A802B8 = {
+			buildActionMask = 2147483647;
+			files = (
+				F5831F6930D335B501A802B8,
+			);
+			isa = PBXResourcesBuildPhase;
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F5831F5530D335B501A802B8 = {
+			buildActionMask = 2147483647;
+			files = (
+				F5831F5D30D335B501A802B8,
+			);
+			isa = PBXSourcesBuildPhase;
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F5831F5630D335B501A802B8 = {
+			buildActionMask = 2147483647;
+			files = (
+			);
+			isa = PBXFrameworksBuildPhase;
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F5831F5730D335B501A802B8 = {
+			buildActionMask = 2147483647;
+			files = (
+			);
+			isa = PBXRezBuildPhase;
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F5831F5830D335B501A802B8 = {
+			buildPhases = (
+				F5831F5330D335B501A802B8,
+				F5831F5430D335B501A802B8,
+				F5831F5530D335B501A802B8,
+				F5831F5630D335B501A802B8,
+				F5831F5730D335B501A802B8,
+			);
+			buildSettings = {
+				FRAMEWORK_SEARCH_PATHS = "\"$(SYSTEM_LIBRARY_DIR)/PrivateFrameworks\"";
+				HEADER_SEARCH_PATHS = "";
+				INSTALL_PATH = "$(HOME)/Library";
+				OPTIMIZATION_CFLAGS = "";
+				OTHER_CFLAGS = "";
+				OTHER_LDFLAGS = "";
+				OTHER_REZFLAGS = "";
+				PRODUCT_NAME = Channel;
+				SECTORDER_FLAGS = "";
+				WARNING_CFLAGS = "-Wmost -Wno-four-char-constants -Wno-unknown-pragmas";
+				WRAPPER_EXTENSION = bundle;
+			};
+			dependencies = (
+			);
+			isa = PBXBundleTarget;
+			name = "Channel (Bundle)";
+			productInstallPath = "$(HOME)/Library";
+			productName = "Channel (Bundle)";
+			productReference = F5831F5930D335B501A802B8;
+			productSettingsXML = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>
+<!DOCTYPE plist PUBLIC \"-//Apple Computer//DTD PLIST 1.0//EN\" \"http://www.apple.com/DTDs/PropertyList-1.0.dtd\">
+<plist version=\"1.0\">
+<dict>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>English</string>
+	<key>CFBundleExecutable</key>
+	<string>Channel</string>
+	<key>CFBundleGetInfoString</key>
+	<string></string>
+	<key>CFBundleIconFile</key>
+	<string></string>
+	<key>CFBundleIdentifier</key>
+	<string></string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundleName</key>
+	<string></string>
+	<key>CFBundlePackageType</key>
+	<string>BNDL</string>
+	<key>CFBundleShortVersionString</key>
+	<string></string>
+	<key>CFBundleSignature</key>
+	<string>????</string>
+	<key>CFBundleVersion</key>
+	<string>0.0.1d1</string>
+	<key>NSExtensions</key>
+	<dict/>
+</dict>
+</plist>
+";
+			shouldUseHeadermap = 0;
+		};
+		F5831F5930D335B501A802B8 = {
+			isa = PBXBundleReference;
+			path = Channel.bundle;
+			refType = 3;
+		};
+		F5831F5A30D335B501A802B8 = {
+			children = (
+				F5831F5930D335B501A802B8,
+			);
+			isa = PBXGroup;
+			name = Products;
+			refType = 4;
+		};
+		F5831F5B30D335B501A802B8 = {
+			children = (
+				F5831F5C30D335B501A802B8,
+			);
+			isa = PBXGroup;
+			name = Classes;
+			refType = 4;
+		};
+		F5831F5C30D335B501A802B8 = {
+			isa = PBXFileReference;
+			path = ChannelModule.m;
+			refType = 4;
+		};
+		F5831F5D30D335B501A802B8 = {
+			fileRef = F5831F5C30D335B501A802B8;
+			isa = PBXBuildFile;
+			settings = {
+				ATTRIBUTES = (
+					Debug,
+				);
+			};
+		};
+		F5831F5E30D335B501A802B8 = {
+			children = (
+				F5831F5F30D335B501A802B8,
+				F5831F6130D335B501A802B8,
+				F5831F6330D335B501A802B8,
+				F5831F6530D335B501A802B8,
+			);
+			isa = PBXGroup;
+			name = Headers;
+			refType = 4;
+		};
+		F5831F5F30D335B501A802B8 = {
+			isa = PBXFileReference;
+			path = ChannelModule.h;
+			refType = 4;
+		};
+		F5831F6030D335B501A802B8 = {
+			fileRef = F5831F5F30D335B501A802B8;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F5831F6130D335B501A802B8 = {
+			isa = PBXFileReference;
+			path = Module.h;
+			refType = 4;
+		};
+		F5831F6230D335B501A802B8 = {
+			fileRef = F5831F6130D335B501A802B8;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F5831F6330D335B501A802B8 = {
+			isa = PBXFileReference;
+			path = ModuleMenuNode.h;
+			refType = 4;
+		};
+		F5831F6430D335B501A802B8 = {
+			fileRef = F5831F6330D335B501A802B8;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F5831F6530D335B501A802B8 = {
+			isa = PBXFileReference;
+			path = ModuleProtocol.h;
+			refType = 4;
+		};
+		F5831F6630D335B501A802B8 = {
+			fileRef = F5831F6530D335B501A802B8;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F5831F6730D335B501A802B8 = {
+			children = (
+				F5831F6830D335B501A802B8,
+			);
+			isa = PBXGroup;
+			name = Resources;
+			refType = 4;
+		};
+		F5831F6830D335B501A802B8 = {
+			isa = PBXFileReference;
+			path = ModuleInfo.rtfd;
+			refType = 4;
+		};
+		F5831F6930D335B501A802B8 = {
+			fileRef = F5831F6830D335B501A802B8;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F5831F6A30D335B501A802B8 = {
+			children = (
+				F5831F6B30D335B501A802B8,
+				F5831F6C30D335B501A802B8,
+				F5831F6D30D335B501A802B8,
+			);
+			isa = PBXGroup;
+			name = "Supporting Files";
+			refType = 4;
+		};
+		F5831F6B30D335B501A802B8 = {
+			isa = PBXFileReference;
+			path = Makefile.preamble;
+			refType = 4;
+		};
+		F5831F6C30D335B501A802B8 = {
+			isa = PBXFileReference;
+			path = Makefile;
+			refType = 4;
+		};
+		F5831F6D30D335B501A802B8 = {
+			isa = PBXFileReference;
+			path = Makefile.postamble;
+			refType = 4;
+		};
+		F5831F6E30D335B501A802B8 = {
+			isa = PBXFileReference;
+			name = "Import Log.rtf";
+			path = "/Volumes/Macintosh HD/Users/opencode/work/resound-1998/Source/Modules/Channel/Import Log.rtf";
+			refType = 0;
+		};
+		F5831F6F30D335B501A802B8 = {
+			buildStyles = (
+				F5831F5130D335B501A802B8,
+				F5831F5230D335B501A802B8,
+			);
+			isa = PBXProject;
+			mainGroup = F5831F4F30D335B501A802B8;
+			productRefGroup = F5831F5A30D335B501A802B8;
+			projectDirPath = "";
+			targets = (
+				F5831F5830D335B501A802B8,
+			);
+		};
+	};
+	rootObject = F5831F6F30D335B501A802B8;
+}

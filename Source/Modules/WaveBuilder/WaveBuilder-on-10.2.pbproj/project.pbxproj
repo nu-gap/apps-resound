@@ -1,0 +1,315 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 38;
+	objects = {
+		F583207C30D3372001A802B8 = {
+			children = (
+				F583208830D3372001A802B8,
+				F583208B30D3372001A802B8,
+				F583209430D3372001A802B8,
+				F583209730D3372001A802B8,
+				F583209A30D3372001A802B8,
+				F583209E30D3372001A802B8,
+				F583208730D3372001A802B8,
+			);
+			isa = PBXGroup;
+			name = WaveBuilder;
+			refType = 4;
+		};
+		F583207E30D3372001A802B8 = {
+			buildRules = (
+			);
+			buildSettings = {
+				COPY_PHASE_STRIP = NO;
+			};
+			isa = PBXBuildStyle;
+			name = Development;
+		};
+		F583207F30D3372001A802B8 = {
+			buildRules = (
+			);
+			buildSettings = {
+				COPY_PHASE_STRIP = YES;
+			};
+			isa = PBXBuildStyle;
+			name = Deployment;
+		};
+		F583208030D3372001A802B8 = {
+			buildActionMask = 2147483647;
+			files = (
+				F583208D30D3372001A802B8,
+				F583208F30D3372001A802B8,
+				F583209130D3372001A802B8,
+				F583209330D3372001A802B8,
+			);
+			isa = PBXHeadersBuildPhase;
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F583208130D3372001A802B8 = {
+			buildActionMask = 2147483647;
+			files = (
+				F583209630D3372001A802B8,
+				F583209930D3372001A802B8,
+			);
+			isa = PBXResourcesBuildPhase;
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F583208230D3372001A802B8 = {
+			buildActionMask = 2147483647;
+			files = (
+				F583208A30D3372001A802B8,
+			);
+			isa = PBXSourcesBuildPhase;
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F583208330D3372001A802B8 = {
+			buildActionMask = 2147483647;
+			files = (
+			);
+			isa = PBXFrameworksBuildPhase;
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F583208430D3372001A802B8 = {
+			buildActionMask = 2147483647;
+			files = (
+			);
+			isa = PBXRezBuildPhase;
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F583208530D3372001A802B8 = {
+			buildPhases = (
+				F583208030D3372001A802B8,
+				F583208130D3372001A802B8,
+				F583208230D3372001A802B8,
+				F583208330D3372001A802B8,
+				F583208430D3372001A802B8,
+			);
+			buildSettings = {
+				FRAMEWORK_SEARCH_PATHS = "\"$(SYSTEM_LIBRARY_DIR)/PrivateFrameworks\"";
+				OPTIMIZATION_CFLAGS = "";
+				OTHER_CFLAGS = "";
+				OTHER_LDFLAGS = "";
+				OTHER_REZFLAGS = "";
+				PRODUCT_NAME = WaveBuilder;
+				SECTORDER_FLAGS = "";
+				WARNING_CFLAGS = "-Wmost -Wno-four-char-constants -Wno-unknown-pragmas";
+				WRAPPER_EXTENSION = bundle;
+			};
+			dependencies = (
+			);
+			isa = PBXBundleTarget;
+			name = "WaveBuilder (Bundle)";
+			productInstallPath = "$(USER_LIBRARY_DIR)/Bundles";
+			productName = "WaveBuilder (Bundle)";
+			productReference = F583208630D3372001A802B8;
+			productSettingsXML = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>
+<!DOCTYPE plist PUBLIC \"-//Apple Computer//DTD PLIST 1.0//EN\" \"http://www.apple.com/DTDs/PropertyList-1.0.dtd\">
+<plist version=\"1.0\">
+<dict>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>English</string>
+	<key>CFBundleExecutable</key>
+	<string>WaveBuilder</string>
+	<key>CFBundleGetInfoString</key>
+	<string></string>
+	<key>CFBundleIconFile</key>
+	<string></string>
+	<key>CFBundleIdentifier</key>
+	<string></string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundleName</key>
+	<string></string>
+	<key>CFBundlePackageType</key>
+	<string>BNDL</string>
+	<key>CFBundleShortVersionString</key>
+	<string></string>
+	<key>CFBundleSignature</key>
+	<string>????</string>
+	<key>CFBundleVersion</key>
+	<string>0.0.1d1</string>
+	<key>NSExtensions</key>
+	<dict/>
+</dict>
+</plist>
+";
+			shouldUseHeadermap = 0;
+		};
+		F583208630D3372001A802B8 = {
+			isa = PBXBundleReference;
+			path = WaveBuilder.bundle;
+			refType = 3;
+		};
+		F583208730D3372001A802B8 = {
+			children = (
+				F583208630D3372001A802B8,
+			);
+			isa = PBXGroup;
+			name = Products;
+			refType = 4;
+		};
+		F583208830D3372001A802B8 = {
+			children = (
+				F583208930D3372001A802B8,
+			);
+			isa = PBXGroup;
+			name = Classes;
+			refType = 4;
+		};
+		F583208930D3372001A802B8 = {
+			isa = PBXFileReference;
+			path = WaveBuilderModule.m;
+			refType = 4;
+		};
+		F583208A30D3372001A802B8 = {
+			fileRef = F583208930D3372001A802B8;
+			isa = PBXBuildFile;
+			settings = {
+				ATTRIBUTES = (
+					Debug,
+				);
+			};
+		};
+		F583208B30D3372001A802B8 = {
+			children = (
+				F583208C30D3372001A802B8,
+				F583208E30D3372001A802B8,
+				F583209030D3372001A802B8,
+				F583209230D3372001A802B8,
+			);
+			isa = PBXGroup;
+			name = Headers;
+			refType = 4;
+		};
+		F583208C30D3372001A802B8 = {
+			isa = PBXFileReference;
+			path = Module.h;
+			refType = 4;
+		};
+		F583208D30D3372001A802B8 = {
+			fileRef = F583208C30D3372001A802B8;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F583208E30D3372001A802B8 = {
+			isa = PBXFileReference;
+			path = ModuleMenuNode.h;
+			refType = 4;
+		};
+		F583208F30D3372001A802B8 = {
+			fileRef = F583208E30D3372001A802B8;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F583209030D3372001A802B8 = {
+			isa = PBXFileReference;
+			path = ModuleProtocol.h;
+			refType = 4;
+		};
+		F583209130D3372001A802B8 = {
+			fileRef = F583209030D3372001A802B8;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F583209230D3372001A802B8 = {
+			isa = PBXFileReference;
+			path = WaveBuilderModule.h;
+			refType = 4;
+		};
+		F583209330D3372001A802B8 = {
+			fileRef = F583209230D3372001A802B8;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F583209430D3372001A802B8 = {
+			children = (
+				F583209530D3372001A802B8,
+			);
+			isa = PBXGroup;
+			name = Interfaces;
+			refType = 4;
+		};
+		F583209530D3372001A802B8 = {
+			isa = PBXFileReference;
+			path = WaveBuilder.nib;
+			refType = 4;
+		};
+		F583209630D3372001A802B8 = {
+			fileRef = F583209530D3372001A802B8;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F583209730D3372001A802B8 = {
+			children = (
+				F583209830D3372001A802B8,
+			);
+			isa = PBXGroup;
+			name = Resources;
+			refType = 4;
+		};
+		F583209830D3372001A802B8 = {
+			isa = PBXFileReference;
+			path = ModuleInfo.rtfd;
+			refType = 4;
+		};
+		F583209930D3372001A802B8 = {
+			fileRef = F583209830D3372001A802B8;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F583209A30D3372001A802B8 = {
+			children = (
+				F583209B30D3372001A802B8,
+				F583209C30D3372001A802B8,
+				F583209D30D3372001A802B8,
+			);
+			isa = PBXGroup;
+			name = "Supporting Files";
+			refType = 4;
+		};
+		F583209B30D3372001A802B8 = {
+			isa = PBXFileReference;
+			path = Makefile;
+			refType = 4;
+		};
+		F583209C30D3372001A802B8 = {
+			isa = PBXFileReference;
+			path = Makefile.postamble;
+			refType = 4;
+		};
+		F583209D30D3372001A802B8 = {
+			isa = PBXFileReference;
+			path = Makefile.preamble;
+			refType = 4;
+		};
+		F583209E30D3372001A802B8 = {
+			isa = PBXFileReference;
+			name = "Import Log.rtf";
+			path = "/Volumes/Macintosh HD/Users/opencode/work/resound-1998/Source/Modules/WaveBuilder/Import Log.rtf";
+			refType = 0;
+		};
+		F583209F30D3372001A802B8 = {
+			buildStyles = (
+				F583207E30D3372001A802B8,
+				F583207F30D3372001A802B8,
+			);
+			isa = PBXProject;
+			mainGroup = F583207C30D3372001A802B8;
+			productRefGroup = F583208730D3372001A802B8;
+			projectDirPath = "";
+			targets = (
+				F583208530D3372001A802B8,
+			);
+		};
+	};
+	rootObject = F583209F30D3372001A802B8;
+}

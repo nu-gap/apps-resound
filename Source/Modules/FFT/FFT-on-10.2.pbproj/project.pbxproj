@@ -1,0 +1,408 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 38;
+	objects = {
+		F5831FB930D3364801A802B8 = {
+			children = (
+				F5831FC530D3364801A802B8,
+				F5831FCC30D3364801A802B8,
+				F5831FDB30D3364801A802B8,
+				F5831FDE30D3364801A802B8,
+				F5831FE130D3364801A802B8,
+				F5831FE430D3364801A802B8,
+				F5831FE830D3364801A802B8,
+				F5831FC430D3364801A802B8,
+			);
+			isa = PBXGroup;
+			name = FFT;
+			refType = 4;
+		};
+		F5831FBB30D3364801A802B8 = {
+			buildRules = (
+			);
+			buildSettings = {
+				COPY_PHASE_STRIP = NO;
+			};
+			isa = PBXBuildStyle;
+			name = Development;
+		};
+		F5831FBC30D3364801A802B8 = {
+			buildRules = (
+			);
+			buildSettings = {
+				COPY_PHASE_STRIP = YES;
+			};
+			isa = PBXBuildStyle;
+			name = Deployment;
+		};
+		F5831FBD30D3364801A802B8 = {
+			buildActionMask = 2147483647;
+			files = (
+				F5831FCE30D3364801A802B8,
+				F5831FD030D3364801A802B8,
+				F5831FD230D3364801A802B8,
+				F5831FD430D3364801A802B8,
+				F5831FD630D3364801A802B8,
+				F5831FD830D3364801A802B8,
+				F5831FDA30D3364801A802B8,
+			);
+			isa = PBXHeadersBuildPhase;
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F5831FBE30D3364801A802B8 = {
+			buildActionMask = 2147483647;
+			files = (
+				F5831FDD30D3364801A802B8,
+				F5831FE030D3364801A802B8,
+				F5831FE330D3364801A802B8,
+			);
+			isa = PBXResourcesBuildPhase;
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F5831FBF30D3364801A802B8 = {
+			buildActionMask = 2147483647;
+			files = (
+				F5831FC730D3364801A802B8,
+				F5831FC930D3364801A802B8,
+				F5831FCB30D3364801A802B8,
+			);
+			isa = PBXSourcesBuildPhase;
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F5831FC030D3364801A802B8 = {
+			buildActionMask = 2147483647;
+			files = (
+			);
+			isa = PBXFrameworksBuildPhase;
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F5831FC130D3364801A802B8 = {
+			buildActionMask = 2147483647;
+			files = (
+			);
+			isa = PBXRezBuildPhase;
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F5831FC230D3364801A802B8 = {
+			buildPhases = (
+				F5831FBD30D3364801A802B8,
+				F5831FBE30D3364801A802B8,
+				F5831FBF30D3364801A802B8,
+				F5831FC030D3364801A802B8,
+				F5831FC130D3364801A802B8,
+			);
+			buildSettings = {
+				FRAMEWORK_SEARCH_PATHS = "\"$(SYSTEM_LIBRARY_DIR)/PrivateFrameworks\"";
+				INSTALL_PATH = "$(HOME)/Library";
+				OPTIMIZATION_CFLAGS = "";
+				OTHER_CFLAGS = "";
+				OTHER_LDFLAGS = "";
+				OTHER_REZFLAGS = "";
+				PRODUCT_NAME = FFT;
+				SECTORDER_FLAGS = "";
+				WARNING_CFLAGS = "-Wmost -Wno-four-char-constants -Wno-unknown-pragmas";
+				WRAPPER_EXTENSION = bundle;
+			};
+			dependencies = (
+			);
+			isa = PBXBundleTarget;
+			name = "FFT (Bundle)";
+			productInstallPath = "$(HOME)/Library";
+			productName = "FFT (Bundle)";
+			productReference = F5831FC330D3364801A802B8;
+			productSettingsXML = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>
+<!DOCTYPE plist PUBLIC \"-//Apple Computer//DTD PLIST 1.0//EN\" \"http://www.apple.com/DTDs/PropertyList-1.0.dtd\">
+<plist version=\"1.0\">
+<dict>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>English</string>
+	<key>CFBundleExecutable</key>
+	<string>FFT</string>
+	<key>CFBundleGetInfoString</key>
+	<string></string>
+	<key>CFBundleIconFile</key>
+	<string></string>
+	<key>CFBundleIdentifier</key>
+	<string></string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundleName</key>
+	<string></string>
+	<key>CFBundlePackageType</key>
+	<string>BNDL</string>
+	<key>CFBundleShortVersionString</key>
+	<string></string>
+	<key>CFBundleSignature</key>
+	<string>????</string>
+	<key>CFBundleVersion</key>
+	<string>0.0.1d1</string>
+	<key>NSExtensions</key>
+	<dict/>
+</dict>
+</plist>
+";
+			shouldUseHeadermap = 0;
+		};
+		F5831FC330D3364801A802B8 = {
+			isa = PBXBundleReference;
+			path = FFT.bundle;
+			refType = 3;
+		};
+		F5831FC430D3364801A802B8 = {
+			children = (
+				F5831FC330D3364801A802B8,
+			);
+			isa = PBXGroup;
+			name = Products;
+			refType = 4;
+		};
+		F5831FC530D3364801A802B8 = {
+			children = (
+				F5831FC630D3364801A802B8,
+				F5831FC830D3364801A802B8,
+				F5831FCA30D3364801A802B8,
+			);
+			isa = PBXGroup;
+			name = Classes;
+			refType = 4;
+		};
+		F5831FC630D3364801A802B8 = {
+			isa = PBXFileReference;
+			path = DiscreteGraphView.m;
+			refType = 4;
+		};
+		F5831FC730D3364801A802B8 = {
+			fileRef = F5831FC630D3364801A802B8;
+			isa = PBXBuildFile;
+			settings = {
+				ATTRIBUTES = (
+					Debug,
+				);
+			};
+		};
+		F5831FC830D3364801A802B8 = {
+			isa = PBXFileReference;
+			path = FFTController.m;
+			refType = 4;
+		};
+		F5831FC930D3364801A802B8 = {
+			fileRef = F5831FC830D3364801A802B8;
+			isa = PBXBuildFile;
+			settings = {
+				ATTRIBUTES = (
+					Debug,
+				);
+			};
+		};
+		F5831FCA30D3364801A802B8 = {
+			isa = PBXFileReference;
+			path = FFTModule.m;
+			refType = 4;
+		};
+		F5831FCB30D3364801A802B8 = {
+			fileRef = F5831FCA30D3364801A802B8;
+			isa = PBXBuildFile;
+			settings = {
+				ATTRIBUTES = (
+					Debug,
+				);
+			};
+		};
+		F5831FCC30D3364801A802B8 = {
+			children = (
+				F5831FCD30D3364801A802B8,
+				F5831FCF30D3364801A802B8,
+				F5831FD130D3364801A802B8,
+				F5831FD330D3364801A802B8,
+				F5831FD530D3364801A802B8,
+				F5831FD730D3364801A802B8,
+				F5831FD930D3364801A802B8,
+			);
+			isa = PBXGroup;
+			name = Headers;
+			refType = 4;
+		};
+		F5831FCD30D3364801A802B8 = {
+			isa = PBXFileReference;
+			path = DiscreteGraphView.h;
+			refType = 4;
+		};
+		F5831FCE30D3364801A802B8 = {
+			fileRef = F5831FCD30D3364801A802B8;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F5831FCF30D3364801A802B8 = {
+			isa = PBXFileReference;
+			path = FFTModule.h;
+			refType = 4;
+		};
+		F5831FD030D3364801A802B8 = {
+			fileRef = F5831FCF30D3364801A802B8;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F5831FD130D3364801A802B8 = {
+			isa = PBXFileReference;
+			path = Module.h;
+			refType = 4;
+		};
+		F5831FD230D3364801A802B8 = {
+			fileRef = F5831FD130D3364801A802B8;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F5831FD330D3364801A802B8 = {
+			isa = PBXFileReference;
+			path = ModuleMenuNode.h;
+			refType = 4;
+		};
+		F5831FD430D3364801A802B8 = {
+			fileRef = F5831FD330D3364801A802B8;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F5831FD530D3364801A802B8 = {
+			isa = PBXFileReference;
+			path = ModuleProtocol.h;
+			refType = 4;
+		};
+		F5831FD630D3364801A802B8 = {
+			fileRef = F5831FD530D3364801A802B8;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F5831FD730D3364801A802B8 = {
+			isa = PBXFileReference;
+			path = ModuleSound.h;
+			refType = 4;
+		};
+		F5831FD830D3364801A802B8 = {
+			fileRef = F5831FD730D3364801A802B8;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F5831FD930D3364801A802B8 = {
+			isa = PBXFileReference;
+			path = FFTController.h;
+			refType = 4;
+		};
+		F5831FDA30D3364801A802B8 = {
+			fileRef = F5831FD930D3364801A802B8;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F5831FDB30D3364801A802B8 = {
+			children = (
+				F5831FDC30D3364801A802B8,
+			);
+			isa = PBXGroup;
+			name = Interfaces;
+			refType = 4;
+		};
+		F5831FDC30D3364801A802B8 = {
+			isa = PBXFileReference;
+			path = FFT.nib;
+			refType = 4;
+		};
+		F5831FDD30D3364801A802B8 = {
+			fileRef = F5831FDC30D3364801A802B8;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F5831FDE30D3364801A802B8 = {
+			children = (
+				F5831FDF30D3364801A802B8,
+			);
+			isa = PBXGroup;
+			name = Images;
+			refType = 4;
+		};
+		F5831FDF30D3364801A802B8 = {
+			isa = PBXFileReference;
+			path = FFTCursor.tiff;
+			refType = 4;
+		};
+		F5831FE030D3364801A802B8 = {
+			fileRef = F5831FDF30D3364801A802B8;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F5831FE130D3364801A802B8 = {
+			children = (
+				F5831FE230D3364801A802B8,
+			);
+			isa = PBXGroup;
+			name = Resources;
+			refType = 4;
+		};
+		F5831FE230D3364801A802B8 = {
+			isa = PBXFileReference;
+			path = ModuleInfo.rtfd;
+			refType = 4;
+		};
+		F5831FE330D3364801A802B8 = {
+			fileRef = F5831FE230D3364801A802B8;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F5831FE430D3364801A802B8 = {
+			children = (
+				F5831FE530D3364801A802B8,
+				F5831FE630D3364801A802B8,
+				F5831FE730D3364801A802B8,
+			);
+			isa = PBXGroup;
+			name = "Supporting Files";
+			refType = 4;
+		};
+		F5831FE530D3364801A802B8 = {
+			isa = PBXFileReference;
+			path = Makefile.preamble;
+			refType = 4;
+		};
+		F5831FE630D3364801A802B8 = {
+			isa = PBXFileReference;
+			path = Makefile;
+			refType = 4;
+		};
+		F5831FE730D3364801A802B8 = {
+			isa = PBXFileReference;
+			path = Makefile.postamble;
+			refType = 4;
+		};
+		F5831FE830D3364801A802B8 = {
+			isa = PBXFileReference;
+			name = "Import Log.rtf";
+			path = "/Volumes/Macintosh HD/Users/opencode/work/resound-1998/Source/Modules/FFT/Import Log.rtf";
+			refType = 0;
+		};
+		F5831FE930D3364801A802B8 = {
+			buildStyles = (
+				F5831FBB30D3364801A802B8,
+				F5831FBC30D3364801A802B8,
+			);
+			isa = PBXProject;
+			mainGroup = F5831FB930D3364801A802B8;
+			productRefGroup = F5831FC430D3364801A802B8;
+			projectDirPath = "";
+			targets = (
+				F5831FC230D3364801A802B8,
+			);
+		};
+	};
+	rootObject = F5831FE930D3364801A802B8;
+}
