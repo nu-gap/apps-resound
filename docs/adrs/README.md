@@ -40,13 +40,14 @@ by NNNN** rather than deleted.
 | [0026](0026-capture-completion-gated-on-capture.md) | Gate capture completion on the recorder, not the `recording` flag (the 1998 `didPlay:` clears the flag mid-capture; 1998's buffer-full auto-stop never consulted it — the capture was silently lost) | accepted |
 | [0027](0027-stream-shutdown-from-the-audio-callback.md) | Shut the stream down from the start/stop thread, never from the audio callback (SndKit's count-0 auto-stop called `stopStreaming` from its own callback — a guaranteed AB-BA deadlock that wedged every later capture; upstream patch MusicKit-0010) | accepted |
 | [0028](0028-agent-tree-in-the-compat-rootfs.md) | The agent working tree lives in the compat rootfs (`/home/opencode`), not in `/tmp` (a 12-15 rebuild wiped the `private/tmp` dataset and the whole working set with it; the rootfs home is on the NextBSD disk and persists) | accepted |
+| [0029](0029-runtime-re-attach-gorm-images.md) | Re-attach the gorm-dropped images at runtime in `ResoundNibs` (Console transport states, Module/error `Resound`, About `ResoundInfo`); the `.gorm` archives stay untouched | accepted |
 
 ## How the ADRs relate to the other documents
 
 - `../RESOUND_SNDKIT_PLAN.md` — the audio-migration plan: the context and
   the phase structure ADRs 0001, 0002, 0013, 0014, 0015, and 0019 were
-  made in; its NIB section is the home of ADRs 0008, 0009, and 0022; it
-  keeps the granular status, the ADRs keep the decisions.
+  made in; its NIB section is the home of ADRs 0008, 0009, 0022, and
+  0029; it keeps the granular status, the ADRs keep the decisions.
 - `../GNUSTEP_BUILD.md` — the build system, the CI, and the file-by-file
   source classification behind ADRs 0003, 0005, 0006, and 0007.
 - `../UPSTREAM_PATCHES.md` — the full patch records (symptom, explanation,

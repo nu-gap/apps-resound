@@ -173,6 +173,9 @@ return p;
 
 - (void)applicationDidFinishLaunching:(NSNotification *)aNotification
 {
+    /* NSApplicationMain loads the main model (Resound.gorm) directly,
+       not through ResoundNibs: restore its dropped gorm images here. */
+    [ResoundNibs restoreNibImages];
     [mainMenu setAutoenablesItems:NO];  /* better than put it in -init */
 
 #ifndef NOT_COMPILING_WITH_MODULES

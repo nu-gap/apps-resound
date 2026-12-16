@@ -45,4 +45,21 @@
    per-platform resolution - and any future re-nib ladder - lives. */
 + (NSString *) nibResourceNamed: (NSString *)name;
 
+/* Re-attach the image resources the .gorm conversion dropped.
+   gormtool had no Resources/ beside the 1998 .nib folders, so every
+   NSNibCustomResource image reference became the GNUstep placeholder
+   image.  The original TIFFs are in the bundle's Resources/.  Walk
+   the app's loaded windows and replace placeholders with the named
+   images the 1998 nibs referenced (Console transport button states,
+   the Module/error icons, the main model's About panel).  Idempotent;
+   runs automatically after loadNibNamed:owner: and is also called
+   from FileController's launch path for the main model, which
+   NSApplicationMain loads directly.  GNUstep gorm compensation only;
+   a no-op on native builds (where the nib carries its own images). */
++ (void) restoreNibImages;
+
+/* Number of placeholder images still attached to controls in the
+   app's loaded windows (0 = restored; used by the test tools). */
++ (NSUInteger) placeholderImageCount;
+
 @end

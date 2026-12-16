@@ -114,6 +114,7 @@ int main (int argc, char **argv)
 {
     NSAutoreleasePool *pool = [[NSAutoreleasePool alloc] init];
     NSApplication *app = [NSApplication sharedApplication];
+    int imageFailures = 0;
 
     /* The app loads its main model from its own bundle
        (Resources/Resound.gorm).  A test tool's main bundle is the
@@ -216,6 +217,12 @@ int main (int argc, char **argv)
                 delegateAfter ? [[[delegateAfter class] description] UTF8String]
                 : "(nil)",
                 (unsigned long)[[app windows] count]);
+        {
+            int placeholders = (int) [ResoundNibs placeholderImageCount];
+            printf ("restored gorm images: placeholders=%d\n", placeholders);
+            if (placeholders != 0)
+                imageFailures = 1;
+        }
         NSEnumerator *wEnum = [[app windows] objectEnumerator];
         NSWindow *w = nil;
         while ((w = [wEnum nextObject]) != nil)
@@ -309,5 +316,5 @@ int main (int argc, char **argv)
         }
 
     [pool drain];
-    return 0;
+    return imageFailures ? 1 : 0;
 }

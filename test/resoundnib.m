@@ -25,7 +25,11 @@
  *       succeed, and the graceful "missing class" failure is what is
  *       expected until the owning unit lands.  A crash is always a
  *       failure.  The ported console classes are compiled in, so the
- *       console must load here.
+ *       console must load here.  After a successful load the child
+ *       runs the same image-restoration step the app runs and
+ *       requires the four image-bearing gorms (Console, Module,
+ *       error, Resound) to carry the TIFF-derived images the 1998
+ *       nibs referenced - no GNUstep placeholder may remain.
  *
  *   resoundnib --load-one <gorm-dir>   internal; the child process.
  *
@@ -248,9 +252,154 @@ static int classesResolvable(NSString *gormDir)
     return 1;
 }
 
+/* The four gorm twins that lost their image resources (see
+ * ResoundNibs.h): after restoration, check that the expected logical
+ * image names sit on the expected controls, not merely that the
+ * placeholder is gone. */
+static int namedImageViewCount(NSView *view, NSString *name, NSSize size)
+{
+    int count = 0;
+    if ([view isKindOfClass: [NSImageView class]])
+        {
+        NSImage *image = [(NSImageView *) view image];
+        NSSize frameSize = [view frame].size;
+        if (image != nil && [[image name] isEqualToString: name]
+            && frameSize.width == size.width
+            && frameSize.height == size.height)
+            count++;
+        }
+    {
+        NSEnumerator *en = [[view subviews] objectEnumerator];
+        NSView *sub;
+        while ((sub = [en nextObject]) != nil)
+            count += namedImageViewCount(sub, name, size);
+    }
+    return count;
+}
+
+static int transportCellCount(NSView *view, NSInteger tag,
+                              NSString *normalName, NSString *alternateName)
+{
+    int count = 0;
+    if ([view isKindOfClass: [NSMatrix class]])
+        {
+        NSEnumerator *en = [[(NSMatrix *) view cells] objectEnumerator];
+        id c;
+        while ((c = [en nextObject]) != nil)
+            {
+            if ([c isKindOfClass: [NSButtonCell class]])
+                {
+                NSButtonCell *cell = (NSButtonCell *) c;
+                NSImage *image = [cell image];
+                NSImage *alternate = [cell alternateImage];
+                if ([cell tag] == tag
+                    && image != nil && alternate != nil
+                    && [[image name] isEqualToString: normalName]
+                    && [[alternate name] isEqualToString: alternateName])
+                    count++;
+                }
+            }
+        }
+    {
+        NSEnumerator *en = [[view subviews] objectEnumerator];
+        NSView *sub;
+        while ((sub = [en nextObject]) != nil)
+            count += transportCellCount(sub, tag, normalName, alternateName);
+    }
+    return count;
+}
+
+static int expectedImageFailures(NSString *stem)
+{
+    int failures = 0;
+    if ([stem isEqualToString: @"Console"])
+        {
+        NSString *normal[4] = { @"NotRecording", @"NotPlaying",
+                                @"NotStopped", @"PauseOff" };
+        NSString *alternate[4] = { @"Recording", @"Playing",
+                                   @"Stopped", @"PauseOn" };
+        int i;
+        for (i = 0; i < 4; i++)
+            {
+            int found = 0;
+            NSEnumerator *wen = [[NSApp windows] objectEnumerator];
+            NSWindow *w;
+            while ((w = [wen nextObject]) != nil)
+                found += transportCellCount([w contentView], i,
+                                            normal[i], alternate[i]);
+            if (found != 1)
+                {
+                printf("FAIL %s: transport cell tag %d has %d/%d "
+                       "expected image pairs\n", [stem UTF8String], i,
+                       found, 1);
+                failures++;
+                }
+            }
+        }
+    else if ([stem isEqualToString: @"Module"]
+             || [stem isEqualToString: @"error"])
+        {
+        int found = 0;
+        NSEnumerator *wen = [[NSApp windows] objectEnumerator];
+        NSWindow *w;
+        while ((w = [wen nextObject]) != nil)
+            found += namedImageViewCount([w contentView], @"Resound",
+                                         NSMakeSize(52.0, 52.0));
+        if (found != 1)
+            {
+            printf("FAIL %s: expected one 52x52 Resound image view, "
+                   "found %d\n", [stem UTF8String], found);
+            failures++;
+            }
+        }
+    else if ([stem isEqualToString: @"Resound"])
+        {
+        int found = 0;
+        NSEnumerator *wen = [[NSApp windows] objectEnumerator];
+        NSWindow *w;
+        while ((w = [wen nextObject]) != nil)
+            found += namedImageViewCount([w contentView], @"ResoundInfo",
+                                         NSMakeSize(500.0, 300.0));
+        if (found != 1)
+            {
+            printf("FAIL %s: expected one 500x300 ResoundInfo image "
+                   "view, found %d\n", [stem UTF8String], found);
+            failures++;
+            }
+        }
+    return failures;
+}
+
+/* Test tools have their own main bundle, while the app's images live
+ * in the repo's Resources directory (or a built Resound.app).  Walk up
+ * from the gorm being loaded and register the nearest Resources
+ * directory that carries the TIFFs; ResoundNibs's image lookup falls
+ * back to +allBundles, as it does for the app bundle at runtime. */
+static void registerImageResources(NSString *gormDir)
+{
+    NSFileManager *fm = [NSFileManager defaultManager];
+    NSString *dir = [gormDir stringByDeletingLastPathComponent];
+    while (dir != nil && [dir length] > 1)
+        {
+        NSString *candidate = [dir stringByAppendingPathComponent: @"Resources"];
+        NSString *marker = [candidate stringByAppendingPathComponent: @"Resound.tiff"];
+        if ([fm fileExistsAtPath: marker])
+            {
+            (void) [NSBundle bundleWithPath: candidate];
+            return;
+            }
+        NSString *parent = [dir stringByDeletingLastPathComponent];
+        if (parent == nil || [parent isEqualToString: dir])
+            break;
+        dir = parent;
+        }
+}
+
 static int runLoadOne(NSString *gormDir)
 {
     NSAutoreleasePool *pool = [[NSAutoreleasePool alloc] init];
+
+    registerImageResources(gormDir);
 
     /* A gorm folder is a model inside its parent directory; loading
      * goes through the same NSBundle primitive the app's
@@ -261,7 +410,6 @@ static int runLoadOne(NSString *gormDir)
     NSString *stem = [[[gormDir lastPathComponent]
                        stringByDeletingPathExtension] retain];
     NSString *name = [ResoundNibs nibResourceNamed: stem];
-    [stem release];
 
     unsigned long before = [[NSApp windows] count];
     ProbeOwner *owner = [[ProbeOwner alloc] init];
@@ -278,15 +426,37 @@ static int runLoadOne(NSString *gormDir)
                [[localException reason] UTF8String]);
     NS_ENDHANDLER
 
+    /* The app's ResoundNibs loadNibNamed: runs this after a load;
+     * this path calls loadNibFile: directly, so run the same step. */
+    if (loaded)
+        [ResoundNibs restoreNibImages];
+
     unsigned long after = [[NSApp windows] count];
+    NSUInteger placeholders = [ResoundNibs placeholderImageCount];
     int classesOk = classesResolvable(gormDir);
-    printf("RNI name=%s loaded=%d windows=%lu classes_ok=%d\n",
-           [stem UTF8String], loaded, after - before, classesOk);
+    printf("RNI name=%s loaded=%d windows=%lu classes_ok=%d "
+           "placeholders=%lu\n",
+           [stem UTF8String], loaded, after - before, classesOk,
+           (unsigned long) placeholders);
+    if (loaded)
+        {
+        if (placeholders != 0)
+            {
+            printf("FAIL %s: %lu placeholder image(s) remain\n",
+                   [stem UTF8String], (unsigned long) placeholders);
+            classesOk = -1;     /* force the failure below */
+            }
+        if (expectedImageFailures(stem) != 0)
+            classesOk = -1;
+        }
     /* The expectation: if every class the archive names is resolvable
      * in this process, the load must have succeeded; otherwise the
      * graceful missing-class failure is what is due until the owning
      * unit lands.  A crash is reported the same way (non-zero exit). */
+    [stem release];
     [pool release];
+    if (classesOk == -1)
+        return 1;
     return (!loaded && classesOk) ? 1 : 0;
 }
 

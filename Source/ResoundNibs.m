@@ -28,13 +28,230 @@
 
 #import "ResoundNibs.h"
 
+#ifdef GNUSTEP
+/* The four image-bearing gorm twins: their 1998 nibs referenced the
+   TIFFs through NSNibCustomResource, which the conversion to .gorm
+   could not resolve (the 1998 nib folders carry no Resources/).  The
+   converted archives therefore hold the GNUstep placeholder image.
+   The original asset names and geometry, from the 1998 nibs:
+     Console.gorm  NSMatrix transport buttons, tags 0..3:
+                   NotRecording/Recording, NotPlaying/Playing,
+                   NotStopped/Stopped, PauseOff/PauseOn
+     Module.gorm   Loading panel NSImageView (52x52): Resound
+     error.gorm    error window NSImageView (52x52): Resound
+     Resound.gorm  About panel NSImageView (500x300): ResoundInfo
+   The values are re-attached to the live objects by logical name
+   after load; the converted archives stay untouched. */
+
+static BOOL
+placeholderImage(NSImage *image)
+{
+	return image != nil && [[image name] isEqualToString: @"GNUstep"];
+}
+
+/* [NSImage imageNamed:] consults the process's main bundle only.  In
+   the app that is Resound.app; in test tools that load the app bundle
+   or a Resources directory explicitly, the bundle is registered in
+   -allBundles instead, so fall back to it there. */
+static NSImage *
+namedImage(NSString *name)
+{
+	NSImage *image = [NSImage imageNamed: name];
+
+	if (image != nil)
+		return image;
+	{
+		NSEnumerator *en = [[NSBundle allBundles] objectEnumerator];
+		NSBundle *bundle;
+
+		while ((bundle = [en nextObject]) != nil)
+			{
+			NSString *path = [bundle pathForImageResource: name];
+
+			if ([path length] != 0)
+				{
+				image = [[NSImage alloc] initByReferencingFile: path];
+				if (image != nil)
+					{
+					[image setName: name];
+					return [image autorelease];
+					}
+				}
+			}
+	}
+	return nil;
+}
+
+static void
+restoreImagesInView(NSView *view)
+{
+	if (view == nil)
+		return;
+
+	if ([view isKindOfClass: [NSImageView class]])
+		{
+		NSImageView *imageView = (NSImageView *) view;
+
+		if (placeholderImage([imageView image]))
+			{
+			NSSize size = [imageView frame].size;
+			NSString *name = nil;
+
+			if (size.width == 500.0 && size.height == 300.0)
+				name = @"ResoundInfo";
+			else if (size.width == 52.0 && size.height == 52.0)
+				name = @"Resound";
+			if (name != nil)
+				{
+				NSImage *image = namedImage(name);
+
+				if (image != nil)
+					[imageView setImage: image];
+				}
+			}
+		}
+	else if ([view isKindOfClass: [NSMatrix class]])
+		{
+		NSMatrix *matrix = (NSMatrix *) view;
+		NSEnumerator *en = [[matrix cells] objectEnumerator];
+		id c;
+
+		while ((c = [en nextObject]) != nil)
+			{
+			NSButtonCell *cell;
+			NSString *normalName = nil;
+			NSString *alternateName = nil;
+
+			if (![c isKindOfClass: [NSButtonCell class]])
+				continue;
+			cell = (NSButtonCell *) c;
+			if (!placeholderImage([cell image])
+			    && !placeholderImage([cell alternateImage]))
+				continue;
+			switch ([cell tag])
+				{
+				case 0:
+					normalName = @"NotRecording";
+					alternateName = @"Recording";
+					break;
+				case 1:
+					normalName = @"NotPlaying";
+					alternateName = @"Playing";
+					break;
+				case 2:
+					normalName = @"NotStopped";
+					alternateName = @"Stopped";
+					break;
+				case 3:
+					normalName = @"PauseOff";
+					alternateName = @"PauseOn";
+					break;
+				default:
+					break;
+				}
+			if (normalName != nil && alternateName != nil)
+				{
+				NSImage *normal = namedImage(normalName);
+				NSImage *alternate = namedImage(alternateName);
+
+				if (normal != nil && alternate != nil)
+					{
+					[cell setImage: normal];
+					[cell setAlternateImage: alternate];
+					[matrix updateCell: cell];
+					}
+				}
+			}
+		}
+
+	{
+		NSEnumerator *en = [[view subviews] objectEnumerator];
+		NSView *sub;
+
+		while ((sub = [en nextObject]) != nil)
+			restoreImagesInView(sub);
+	}
+}
+
+static NSUInteger
+placeholdersInView(NSView *view)
+{
+	NSUInteger count = 0;
+
+	if (view == nil)
+		return 0;
+	if ([view isKindOfClass: [NSImageView class]])
+		{
+		if (placeholderImage([(NSImageView *) view image]))
+			count++;
+		}
+	else if ([view isKindOfClass: [NSMatrix class]])
+		{
+		NSEnumerator *en = [[(NSMatrix *) view cells] objectEnumerator];
+		id c;
+
+		while ((c = [en nextObject]) != nil)
+			{
+			if ([c isKindOfClass: [NSButtonCell class]])
+				{
+				if (placeholderImage([(NSButtonCell *) c image]))
+					count++;
+				if (placeholderImage([(NSButtonCell *) c
+						alternateImage]))
+					count++;
+				}
+			}
+		}
+	{
+		NSEnumerator *en = [[view subviews] objectEnumerator];
+		NSView *sub;
+
+		while ((sub = [en nextObject]) != nil)
+			count += placeholdersInView(sub);
+	}
+	return count;
+}
+#endif
+
 @implementation ResoundNibs
 
 + (BOOL) loadNibNamed: (NSString *)name
 		 owner: (id)owner
 {
-	return [NSBundle loadNibNamed: [self nibResourceNamed: name]
-	   owner: owner];
+	BOOL loaded = [NSBundle loadNibNamed: [self nibResourceNamed: name]
+				       owner: owner];
+
+#ifdef GNUSTEP
+	if (loaded)
+		[self restoreNibImages];
+#endif
+	return loaded;
+}
+
++ (void) restoreNibImages
+{
+#ifdef GNUSTEP
+	NSEnumerator *en = [[NSApp windows] objectEnumerator];
+	NSWindow *window;
+
+	while ((window = [en nextObject]) != nil)
+		restoreImagesInView([window contentView]);
+#endif
+}
+
++ (NSUInteger) placeholderImageCount
+{
+#ifdef GNUSTEP
+	NSUInteger count = 0;
+	NSEnumerator *en = [[NSApp windows] objectEnumerator];
+	NSWindow *window;
+
+	while ((window = [en nextObject]) != nil)
+		count += placeholdersInView([window contentView]);
+	return count;
+#else
+	return 0;
+#endif
 }
 
 + (NSString *) nibResourceNamed: (NSString *)name
