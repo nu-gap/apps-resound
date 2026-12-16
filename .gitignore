@@ -9,3 +9,4 @@ Source/Modules/*/*.rmod/
 *.mode1v3
 *.pbxuser
 *.mode1
+opencode.json
