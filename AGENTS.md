@@ -50,36 +50,50 @@ GNUstep app layout):
 
 The agent box is a NextBSD 27 ARM64 VM (macOS-like userland, home
 `/Local/Users/opencode`, no `/home`, no native compiler toolchain).
-Linux userland — the GNUstep build, the test tools, the 8377 channel
-server, xvfb — runs in the Devuan 6 "excalibur" compat root
+`opencode` runs natively in the userland (a linux ELF through the
+Linuxulator — the v2 background-service futex bug was fixed upstream
+in NextBSD, so the plain TUI works; no `--standalone` workaround).
+Everything *built* — the GNUstep build, the test tools, the 8377
+channel server, xvfb — runs in the Devuan 6 "excalibur" compat root
 `/compat/linux` (glibc 2.41; the CI system-dependency set, see
 `docs/GNUSTEP_BUILD.md`, is installed there; `opencode` is in
 `wheel`/`admin`, root via `sudo -S`).
 
-The root is a sealed chroot: it shares only `/tmp`, `/dev`, `/proc`
-and `/sys` with NextBSD.  `/Local/Users` is **invisible** inside it,
-so the build inputs live in real `/tmp` directories with symlinks in
-`~` (the home layout stays as it is):
+The working tree lives **inside the rootfs** (ADR 0028): the root
+is a directory on the NextBSD disk, on the ZFS dataset the 12-15
+box rebuild left intact (`/Local` and the rootfs both survived;
+the `private/tmp` dataset — what `/tmp` is — went with the rebuild
+and took the old `/tmp` tree with it).  Nothing the agent needs
+is in `/tmp` any more (plain scratch space).  The paths:
 
-- `/home/opencode/Development/apps-resound` — the repo (`~/Development` -> it)
+- `/home/opencode/Development/apps-resound` — the repo (userland
+  view: `/compat/linux/home/opencode/Development/apps-resound`)
 - `/home/opencode/gnustep` — the GNUstep prefix (libobjc2,
   gnustep-make, base 1.31.1, gui 0.32, SndKit + MKPerformSndMIDI
-  built with MusicKit-0010; its `GNUstep.conf` already addresses
-  `/home/opencode/gnustep`); `~/opencode/gnustep` -> it
-- `/home/opencode/tmp-mac` — the 10.6 channel files (`~/tmp-mac` -> it)
+  built with MusicKit-0010; its `GNUstep.conf` addresses
+  `/home/opencode/gnustep`)
+- `/home/opencode/tmp-mac` — the 10.6 channel files
+- `/home/opencode/{build,gate,chan}-vm.sh`, `needs.sh`,
+  `audio-node-shim.{c,so}` + `shim.map` — the in-root recipes, the
+  prefix-closure checker and the gate shim
 
-If `/tmp` is ever cleared (NextBSD may wipe `/private/tmp` at
-reboot), recover: re-clone the repo into `/home/opencode/Development/`,
-`tar xzf ~/opencode/prefix-backup.tar.gz -C /tmp/opencode` and
-`tar xzf ~/opencode/channel-backup.tar.gz -C /tmp`, then re-create
-the `~` symlinks.
+(The rootfs `opencode` user is the same uid 5002 as the userland
+user, so files made on one side are usable on the other.  No home
+symlinks exist any more — the tree is reached via `/compat/linux/...`.)
+
+Disaster recovery (a full box rebuild, not a reboot): the home tars
+`~/opencode/prefix-backup.tar.gz` + `channel-backup.tar.gz` plus a
+fresh clone — a copy of both is kept on the Pi under
+`~/opencode-backups/` (refresh them after big prefix/channel
+changes).
 
 In-root recipes (they source the prefix `GNUstep.sh`, export
 `GNUSTEP_CONFIG_FILE` + `LD_LIBRARY_PATH` — the prefix libraries have
 no rpath and resolve only through the environment — then work in the
 repo), invoked from the NextBSD side:
 
-    echo <pw> | sudo -S chroot /compat/linux /bin/bash /home/opencode/build-vm.sh
+    echo <pw> | sudo -S chroot /compat/linux \
+      /bin/bash /home/opencode/build-vm.sh
 
 - `build-vm.sh` — `make -f GNUmakefile`, in-tree: Resound.app + obj/.
   Prerequisite: the SndKit chain in the prefix
@@ -155,13 +169,14 @@ reversibly:
   `~/work/resound-1998`.  **The machine has no git binary**:
   source changes go over the 8377 channel — an in-root
   `python3 -m http.server 8377` on the agent box serving
-  `/home/opencode/tmp-mac` (start it with `/home/opencode/chan-vm.sh`),
-  and the machine curls the files in.  The ssh helpers
-  (`macssh.py` text, `macbin.py` raw bytes — they carry the
-  machine credentials, so never copy them into the repository)
-  live in `/home/opencode/tmp-mac` (`~/tmp-mac` -> it; pending-work notes:
-  `NOTES.md` there); after a reboot of this box, restart the
-  server:
+  `/home/opencode/tmp-mac` (start it with
+  `/home/opencode/chan-vm.sh`), and the machine curls the files in.
+  The ssh helpers (`macssh.py` text, `macbin.py` raw bytes — they
+  carry the machine credentials, so never copy them into the
+  repository) live in `/home/opencode/tmp-mac` (pending-work notes:
+  `NOTES.md` there); if the server is not running (it is a process
+  and dies with the box — the files do not need recovering), start
+  it:
 
   ```sh
   nohup sh -c 'echo <pw> | sudo -S chroot /compat/linux \

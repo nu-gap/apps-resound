@@ -39,6 +39,7 @@ by NNNN** rather than deleted.
 | [0025](0025-record-timer-scheduling-on-106.md) | Retain the capture timer: 10.6 *and* GNUstep base autorelease every `timerWithTimeInterval:` variant (scheduled or not) — without the retain the pool's pending release double-frees the timer after `_finishRecording` (the user's exact end-of-recording trap) | accepted |
 | [0026](0026-capture-completion-gated-on-capture.md) | Gate capture completion on the recorder, not the `recording` flag (the 1998 `didPlay:` clears the flag mid-capture; 1998's buffer-full auto-stop never consulted it — the capture was silently lost) | accepted |
 | [0027](0027-stream-shutdown-from-the-audio-callback.md) | Shut the stream down from the start/stop thread, never from the audio callback (SndKit's count-0 auto-stop called `stopStreaming` from its own callback — a guaranteed AB-BA deadlock that wedged every later capture; upstream patch MusicKit-0010) | accepted |
+| [0028](0028-agent-tree-in-the-compat-rootfs.md) | The agent working tree lives in the compat rootfs (`/home/opencode`), not in `/tmp` (a 12-15 rebuild wiped the `private/tmp` dataset and the whole working set with it; the rootfs home is on the NextBSD disk and persists) | accepted |
 
 ## How the ADRs relate to the other documents
 
@@ -51,6 +52,8 @@ by NNNN** rather than deleted.
 - `../UPSTREAM_PATCHES.md` — the full patch records (symptom, explanation,
   diff, upstream status) behind ADRs 0010, 0011, and 0012.
 - `../README_SCREENSHOT.md` — the screenshot pipeline behind ADR 0018.
+- `../AGENTS.md` — the agent-box layout and in-root recipes behind
+  ADR 0028.
 
 A new ADR gets the next number whenever a new decision of this kind is
 made — a replacement framework, a build-system change, a CI gate, a
