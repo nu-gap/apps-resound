@@ -17,28 +17,30 @@
 		F5831FD630D3364801A802B8 /* ModuleProtocol.h in Headers */ = {isa = PBXBuildFile; fileRef = F5831FD530D3364801A802B8 /* ModuleProtocol.h */; };
 		F5831FD830D3364801A802B8 /* ModuleSound.h in Headers */ = {isa = PBXBuildFile; fileRef = F5831FD730D3364801A802B8 /* ModuleSound.h */; };
 		F5831FDA30D3364801A802B8 /* FFTController.h in Headers */ = {isa = PBXBuildFile; fileRef = F5831FD930D3364801A802B8 /* FFTController.h */; };
-		F5831FDD30D3364801A802B8 /* FFT.nib in Resources */ = {isa = PBXBuildFile; fileRef = F5831FDC30D3364801A802B8 /* FFT.nib */; };
 		F5831FE030D3364801A802B8 /* FFTCursor.tiff in Resources */ = {isa = PBXBuildFile; fileRef = F5831FDF30D3364801A802B8 /* FFTCursor.tiff */; };
 		F5831FE330D3364801A802B8 /* ModuleInfo.rtfd in Resources */ = {isa = PBXBuildFile; fileRef = F5831FE230D3364801A802B8 /* ModuleInfo.rtfd */; };
+		468DA00131a802b800000001 /* FFT.10.6.nib in Resources */ = {isa = PBXBuildFile; fileRef = 468DA00131a802b800000002 /* FFT.10.6.nib */; };
+		468DA00131a802b800000029 /* SndKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 468DA00131a802b80000002a /* SndKit.framework */; };
+		468DA00131a802b800000027 /* MKPerformSndMIDI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 468DA00131a802b800000028 /* MKPerformSndMIDI.framework */; };
 /* End PBXBuildFile section */
 
-/* Begin PBXBundleTarget section */
+/* Begin PBXNativeTarget section */
 		F5831FC230D3364801A802B8 /* FFT (Bundle) */ = {
-			isa = PBXBundleTarget;
+			isa = PBXNativeTarget;
 			buildConfigurationList = 468D7CCC30D33BB30022A32F /* Build configuration list for PBXBundleTarget "FFT (Bundle)" */;
 			buildPhases = (
 				F5831FBD30D3364801A802B8 /* Headers */,
 				F5831FBE30D3364801A802B8 /* Resources */,
 				F5831FBF30D3364801A802B8 /* Sources */,
 				F5831FC030D3364801A802B8 /* Frameworks */,
-				F5831FC130D3364801A802B8 /* Rez */,
 			);
 			dependencies = (
 			);
 			name = "FFT (Bundle)";
 			productInstallPath = "$(HOME)/Library";
 			productName = "FFT (Bundle)";
-			productReference = F5831FC330D3364801A802B8 /* FFT.bundle */;
+			productType = "com.apple.product-type.bundle";
+			productReference = F5831FC330D3364801A802B8 /* FFT.rmod */;
 			productSettingsXML = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>
 <!DOCTYPE plist PUBLIC \"-//Apple Computer//DTD PLIST 1.0//EN\" \"http://www.apple.com/DTDs/PropertyList-1.0.dtd\">
 <plist version=\"1.0\">
@@ -57,6 +59,8 @@
 	<string>6.0</string>
 	<key>CFBundleName</key>
 	<string></string>
+	<key>NSPrincipalClass</key>
+	<string>FFTModule</string>
 	<key>CFBundlePackageType</key>
 	<string>BNDL</string>
 	<key>CFBundleShortVersionString</key>
@@ -71,10 +75,14 @@
 </plist>
 ";
 		};
-/* End PBXBundleTarget section */
+/* End PBXNativeTarget section */
 
 /* Begin PBXFileReference section */
-		F5831FC330D3364801A802B8 /* FFT.bundle */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; path = FFT.bundle; sourceTree = BUILT_PRODUCTS_DIR; };
+		468DA00131a802b800000103 /* FFT-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = FFT-Info.plist; sourceTree = "<group>"; };
+		468DA00131a802b800000028 /* MKPerformSndMIDI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = MKPerformSndMIDI.framework; path = ../../../third_party/MusicKit/MusicKit/build/Deployment/MKPerformSndMIDI.framework; sourceTree = SOURCE_ROOT; };
+		468DA00131a802b80000002a /* SndKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SndKit.framework; path = ../../../third_party/MusicKit/MusicKit/build/Deployment/SndKit.framework; sourceTree = SOURCE_ROOT; };
+
+		F5831FC330D3364801A802B8 /* FFT.rmod */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; path = FFT.rmod; sourceTree = BUILT_PRODUCTS_DIR; };
 		F5831FC630D3364801A802B8 /* DiscreteGraphView.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = DiscreteGraphView.m; sourceTree = "<group>"; };
 		F5831FC830D3364801A802B8 /* FFTController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = FFTController.m; sourceTree = "<group>"; };
 		F5831FCA30D3364801A802B8 /* FFTModule.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = FFTModule.m; sourceTree = "<group>"; };
@@ -92,6 +100,7 @@
 		F5831FE630D3364801A802B8 /* Makefile */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.make; path = Makefile; sourceTree = "<group>"; };
 		F5831FE730D3364801A802B8 /* Makefile.postamble */ = {isa = PBXFileReference; lastKnownFileType = text; path = Makefile.postamble; sourceTree = "<group>"; };
 		F5831FE830D3364801A802B8 /* Import Log.rtf */ = {isa = PBXFileReference; lastKnownFileType = file; name = "Import Log.rtf"; path = "/Volumes/Macintosh HD/Users/opencode/work/resound-1998/Source/Modules/FFT/Import Log.rtf"; sourceTree = "<absolute>"; };
+		468DA00131a802b800000002 /* FFT.10.6.nib */ = {isa = PBXFileReference; lastKnownFileType = wrapper.nib; path = FFT.10.6.nib; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -99,6 +108,8 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				468DA00131a802b800000029 /* SndKit.framework in Frameworks */,
+				468DA00131a802b800000027 /* MKPerformSndMIDI.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -123,7 +134,7 @@
 		F5831FC430D3364801A802B8 /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				F5831FC330D3364801A802B8 /* FFT.bundle */,
+				F5831FC330D3364801A802B8 /* FFT.rmod */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -156,6 +167,7 @@
 			isa = PBXGroup;
 			children = (
 				F5831FDC30D3364801A802B8 /* FFT.nib */,
+				468DA00131a802b800000002 /* FFT.10.6.nib */,
 			);
 			name = Interfaces;
 			sourceTree = "<group>";
@@ -179,6 +191,7 @@
 		F5831FE430D3364801A802B8 /* Supporting Files */ = {
 			isa = PBXGroup;
 			children = (
+				468DA00131a802b800000103 /* FFT-Info.plist */,
 				F5831FE530D3364801A802B8 /* Makefile.preamble */,
 				F5831FE630D3364801A802B8 /* Makefile */,
 				F5831FE730D3364801A802B8 /* Makefile.postamble */,
@@ -224,23 +237,14 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				F5831FDD30D3364801A802B8 /* FFT.nib in Resources */,
 				F5831FE030D3364801A802B8 /* FFTCursor.tiff in Resources */,
 				F5831FE330D3364801A802B8 /* ModuleInfo.rtfd in Resources */,
+				468DA00131a802b800000001 /* FFT.10.6.nib in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXResourcesBuildPhase section */
 
-/* Begin PBXRezBuildPhase section */
-		F5831FC130D3364801A802B8 /* Rez */ = {
-			isa = PBXRezBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-/* End PBXRezBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
 		F5831FBF30D3364801A802B8 /* Sources */ = {
@@ -260,14 +264,19 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				COPY_PHASE_STRIP = NO;
-				FRAMEWORK_SEARCH_PATHS = "\"$(SYSTEM_LIBRARY_DIR)/PrivateFrameworks\"";
+				FRAMEWORK_SEARCH_PATHS = (
+					"\"$(SYSTEM_LIBRARY_DIR)/PrivateFrameworks\"",
+					"../../../third_party/MusicKit/MusicKit/build/Deployment",
+				);
+				HEADER_SEARCH_PATHS = "$(SRCROOT)/../..";
+				INFOPLIST_FILE = "FFT-Info.plist";
 				GCC_DYNAMIC_NO_PIC = NO;
 				GCC_ENABLE_FIX_AND_CONTINUE = YES;
 				GCC_GENERATE_DEBUGGING_SYMBOLS = YES;
 				GCC_OPTIMIZATION_LEVEL = 0;
 				INSTALL_PATH = "$(HOME)/Library";
 				OTHER_CFLAGS = "";
-				OTHER_LDFLAGS = "";
+				OTHER_LDFLAGS = "-undefined dynamic_lookup";
 				OTHER_REZFLAGS = "";
 				PRODUCT_NAME = FFT;
 				SECTORDER_FLAGS = "";
@@ -276,7 +285,7 @@
 					"-Wno-four-char-constants",
 					"-Wno-unknown-pragmas",
 				);
-				WRAPPER_EXTENSION = bundle;
+				WRAPPER_EXTENSION = rmod;
 				ZERO_LINK = YES;
 			};
 			name = Development;
@@ -285,11 +294,16 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				COPY_PHASE_STRIP = YES;
-				FRAMEWORK_SEARCH_PATHS = "\"$(SYSTEM_LIBRARY_DIR)/PrivateFrameworks\"";
+				FRAMEWORK_SEARCH_PATHS = (
+					"\"$(SYSTEM_LIBRARY_DIR)/PrivateFrameworks\"",
+					"../../../third_party/MusicKit/MusicKit/build/Deployment",
+				);
+				HEADER_SEARCH_PATHS = "$(SRCROOT)/../..";
+				INFOPLIST_FILE = "FFT-Info.plist";
 				GCC_ENABLE_FIX_AND_CONTINUE = NO;
 				INSTALL_PATH = "$(HOME)/Library";
 				OTHER_CFLAGS = "";
-				OTHER_LDFLAGS = "";
+				OTHER_LDFLAGS = "-undefined dynamic_lookup";
 				OTHER_REZFLAGS = "";
 				PRODUCT_NAME = FFT;
 				SECTORDER_FLAGS = "";
@@ -298,7 +312,7 @@
 					"-Wno-four-char-constants",
 					"-Wno-unknown-pragmas",
 				);
-				WRAPPER_EXTENSION = bundle;
+				WRAPPER_EXTENSION = rmod;
 				ZERO_LINK = NO;
 			};
 			name = Deployment;
@@ -306,10 +320,15 @@
 		468D7CCF30D33BB30022A32F /* Default */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				FRAMEWORK_SEARCH_PATHS = "\"$(SYSTEM_LIBRARY_DIR)/PrivateFrameworks\"";
+				FRAMEWORK_SEARCH_PATHS = (
+					"\"$(SYSTEM_LIBRARY_DIR)/PrivateFrameworks\"",
+					"../../../third_party/MusicKit/MusicKit/build/Deployment",
+				);
+				HEADER_SEARCH_PATHS = "$(SRCROOT)/../..";
+				INFOPLIST_FILE = "FFT-Info.plist";
 				INSTALL_PATH = "$(HOME)/Library";
 				OTHER_CFLAGS = "";
-				OTHER_LDFLAGS = "";
+				OTHER_LDFLAGS = "-undefined dynamic_lookup";
 				OTHER_REZFLAGS = "";
 				PRODUCT_NAME = FFT;
 				SECTORDER_FLAGS = "";
@@ -318,7 +337,7 @@
 					"-Wno-four-char-constants",
 					"-Wno-unknown-pragmas",
 				);
-				WRAPPER_EXTENSION = bundle;
+				WRAPPER_EXTENSION = rmod;
 			};
 			name = Default;
 		};

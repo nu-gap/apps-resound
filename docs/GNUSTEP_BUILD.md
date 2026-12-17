@@ -529,6 +529,93 @@ archives and the re-saved keyed ones, verified in the GUI
 (menu, document window, Sound Inspector, Console, Record,
 Volume, Preferences, About).
 
+### The 10.6 module line
+
+The ten module projects (`Source/Modules/<Mod>/<Mod>-on-10.4.xcodeproj`,
+the 2004 conversions of the 1998 `.pbproj`s) build on the same
+machine and toolchain, per module:
+
+```sh
+xcodebuild -project Source/Modules/FFT/FFT-on-10.4.xcodeproj \
+  -target FFT -configuration Deployment build
+```
+
+but the 1998 project shape did not survive the move to 3.2.6 -
+**ADR 0030**.  The changes, and the reason each was needed:
+
+- **Jam targets will not build** ("Jam is deprecated and has been
+  removed; targets that use Jam must be upgraded to native targets"):
+  `PBXBundleTarget` → `PBXNativeTarget`, the (empty)
+  `PBXRezBuildPhase` removed, `productType =
+  com.apple.product-type.bundle` added (a native target without one
+  refuses to build).  `BUNDLE_EXTENSION = rmod` and the 1998 display
+  names stay, so the product is still `build/Deployment/<Mod>.rmod`.
+- **Each module gained an `Info.plist`** (`<Mod>-Info.plist` via
+  `INFOPLIST_FILE`, the app precedent `Resound.app-Info.plist`): the
+  1998 Jam bundles had no Info file of any kind, and
+  `NSBundle principalClass` returns nil without one.  The file holds
+  the 1998 `productSettingsXML` keys plus the module class as
+  `NSPrincipalClass` (nine are `<Mod>Module`; EchoChamber carries no
+  suffix) - what the 1998 Info lacked and 10.6 does not infer.  The
+  `productSettingsXML` stays in the project file and is not used
+  once `INFOPLIST_FILE` is set.
+- **The 1998 NIBs left the `Resources` phase** of the seven panel
+  modules (the app bundle precedent, ADR 0022): the 1998 container
+  (`classes.nib`/`objects.nib` directory) predates Interface Builder
+  2.0, and xcodebuild's `StripNIB` step runs `ibtool --strip` over
+  it, failing the build ("please upgrade this document to at least
+  Interface Builder 2.0"); the IB 2.0 keyed archives (the
+  `.10.6.nib` re-saves) are copied without a strip step.  The 1998
+  files stay in the tree and the navigator (ADR 0003), simply
+  unshipped.
+- **Explicit `FRAMEWORK_SEARCH_PATHS`** for the in-tree
+  `third_party/MusicKit/MusicKit/build/Deployment`: 3.2.6 does not
+  propagate a *bundle* target's Frameworks phase to the compiler's
+  or the linker's search paths, while the identical phase resolves
+  everything for the application target (the app sets no explicit
+  paths).  Compile-time only - see the next item.
+- **`OTHER_LDFLAGS = "-undefined dynamic_lookup"`, nothing else.**
+  The 1998 module Makefiles link no frameworks (a
+  `FRAMEWORK_PATHS` search line only); Jam linked in the flat
+  namespace and every symbol - SndKit, the host base classes, the
+  app's `fft` - resolved at load time from the host.  The flag is
+  the direct mapping of that contract, and the built rmod
+  references `libSystem` only.  Linking the in-tree frameworks
+  instead would be wrong, not just redundant: their install names
+  point at a `/Library/Frameworks` location this machine never had
+  (dyld refuses the rmod at `dlopen`), and even a satisfiable
+  install name would load a second `Snd` class into the host's
+  process - the class duplication the flat namespace exists to
+  prevent.
+- **`HEADER_SEARCH_PATHS = "$(SRCROOT)/../.."`** for the port-added
+  `#import "ResoundNibs.h"` (the 1998 sources never imported the
+  app's; ADR 0003 mapping).
+- **No `RESOUND_NIB_VERSION` in the module projects** (they do not
+  compile `ResoundNibs.m`): the version ladder of ADR 0022 resolves
+  at *runtime* for the module line - the app's `ResoundNibs` (built
+  with the define) checks the owner's bundle, i.e. the module
+  bundle, for the `.10.6` variant and falls back to the 1998 name.
+
+**Verification (10.6.8, the channel, 2026-12-17).**  Ten `BUILD
+SUCCEEDED` after a full `rm -rf` of the module `build` dirs; the
+headless `modprobe` (a minimal host: the two frameworks via a
+`/tmp` copy with the install names and SndKit's own
+MKPerformSndMIDI reference rewritten by `install_name_tool` - the
+in-tree originals stay untouched for the app's embed phase, ADR
+0023 - plus the `Module*` base classes, `ResoundNibs` and `fft.c`)
+exercises every rmod the way the app's `ModuleController` does:
+bundle, `principalClass`, `init`, the menu-node tree walk (Channel
+7, Math 7, Filter 4, WaveBuilder 4, the rest 2 nodes), and the seven
+panel loads - all resolve to the `.10.6` re-saves and decode,
+`MODPROBE RUN DONE fails=0`.  The three panel-less modules
+(Channel, Mix, Zero) exercise the node tree only.
+
+The toolchain gotchas this line ran into, in one place: 10.6
+`plutil` has no `-p` (use `-convert xml1 … -o`); 10.6 `ld` wants
+`-F<path>` with no space; `xcodebuild 3.2.6` has neither
+`-showBuildSettings` nor `-verbose`; and the `gcc` for the probe
+must be `-arch i386` (the frameworks are i386-only).
+
 ## Continuous integration (GitHub Actions)
 
 `.github/workflows/build.yml` builds the app on every push. Because the

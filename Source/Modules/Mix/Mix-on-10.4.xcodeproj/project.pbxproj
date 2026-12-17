@@ -13,25 +13,27 @@
 		F583207030D336F901A802B8 /* ModuleMenuNode.h in Headers */ = {isa = PBXBuildFile; fileRef = F583206F30D336F901A802B8 /* ModuleMenuNode.h */; };
 		F583207230D336F901A802B8 /* ModuleProtocol.h in Headers */ = {isa = PBXBuildFile; fileRef = F583207130D336F901A802B8 /* ModuleProtocol.h */; };
 		F583207530D336F901A802B8 /* ModuleInfo.rtfd in Resources */ = {isa = PBXBuildFile; fileRef = F583207430D336F901A802B8 /* ModuleInfo.rtfd */; };
+		468DA00131a802b800000035 /* SndKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 468DA00131a802b800000036 /* SndKit.framework */; };
+		468DA00131a802b800000033 /* MKPerformSndMIDI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 468DA00131a802b800000034 /* MKPerformSndMIDI.framework */; };
 /* End PBXBuildFile section */
 
-/* Begin PBXBundleTarget section */
+/* Begin PBXNativeTarget section */
 		F583206430D336F901A802B8 /* Mix (Bundle) */ = {
-			isa = PBXBundleTarget;
+			isa = PBXNativeTarget;
 			buildConfigurationList = 468D7D1030D33C3B0022A32F /* Build configuration list for PBXBundleTarget "Mix (Bundle)" */;
 			buildPhases = (
 				F583205F30D336F901A802B8 /* Headers */,
 				F583206030D336F901A802B8 /* Resources */,
 				F583206130D336F901A802B8 /* Sources */,
 				F583206230D336F901A802B8 /* Frameworks */,
-				F583206330D336F901A802B8 /* Rez */,
 			);
 			dependencies = (
 			);
 			name = "Mix (Bundle)";
 			productInstallPath = "$(HOME)/Library";
 			productName = "Mix (Bundle)";
-			productReference = F583206530D336F901A802B8 /* Mix.bundle */;
+			productType = "com.apple.product-type.bundle";
+			productReference = F583206530D336F901A802B8 /* Mix.rmod */;
 			productSettingsXML = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>
 <!DOCTYPE plist PUBLIC \"-//Apple Computer//DTD PLIST 1.0//EN\" \"http://www.apple.com/DTDs/PropertyList-1.0.dtd\">
 <plist version=\"1.0\">
@@ -50,6 +52,8 @@
 	<string>6.0</string>
 	<key>CFBundleName</key>
 	<string></string>
+	<key>NSPrincipalClass</key>
+	<string>MixModule</string>
 	<key>CFBundlePackageType</key>
 	<string>BNDL</string>
 	<key>CFBundleShortVersionString</key>
@@ -64,10 +68,14 @@
 </plist>
 ";
 		};
-/* End PBXBundleTarget section */
+/* End PBXNativeTarget section */
 
 /* Begin PBXFileReference section */
-		F583206530D336F901A802B8 /* Mix.bundle */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; path = Mix.bundle; sourceTree = BUILT_PRODUCTS_DIR; };
+		468DA00131a802b800000107 /* Mix-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Mix-Info.plist; sourceTree = "<group>"; };
+		468DA00131a802b800000034 /* MKPerformSndMIDI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = MKPerformSndMIDI.framework; path = ../../../third_party/MusicKit/MusicKit/build/Deployment/MKPerformSndMIDI.framework; sourceTree = SOURCE_ROOT; };
+		468DA00131a802b800000036 /* SndKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SndKit.framework; path = ../../../third_party/MusicKit/MusicKit/build/Deployment/SndKit.framework; sourceTree = SOURCE_ROOT; };
+
+		F583206530D336F901A802B8 /* Mix.rmod */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; path = Mix.rmod; sourceTree = BUILT_PRODUCTS_DIR; };
 		F583206830D336F901A802B8 /* MixModule.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = MixModule.m; sourceTree = "<group>"; };
 		F583206B30D336F901A802B8 /* MixModule.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = MixModule.h; sourceTree = "<group>"; };
 		F583206D30D336F901A802B8 /* Module.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Module.h; sourceTree = "<group>"; };
@@ -85,6 +93,8 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				468DA00131a802b800000035 /* SndKit.framework in Frameworks */,
+				468DA00131a802b800000033 /* MKPerformSndMIDI.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -107,7 +117,7 @@
 		F583206630D336F901A802B8 /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				F583206530D336F901A802B8 /* Mix.bundle */,
+				F583206530D336F901A802B8 /* Mix.rmod */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -142,6 +152,7 @@
 		F583207630D336F901A802B8 /* Supporting Files */ = {
 			isa = PBXGroup;
 			children = (
+				468DA00131a802b800000107 /* Mix-Info.plist */,
 				F583207730D336F901A802B8 /* Makefile.preamble */,
 				F583207830D336F901A802B8 /* Makefile */,
 				F583207930D336F901A802B8 /* Makefile.postamble */,
@@ -190,15 +201,6 @@
 		};
 /* End PBXResourcesBuildPhase section */
 
-/* Begin PBXRezBuildPhase section */
-		F583206330D336F901A802B8 /* Rez */ = {
-			isa = PBXRezBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-/* End PBXRezBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
 		F583206130D336F901A802B8 /* Sources */ = {
@@ -216,14 +218,19 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				COPY_PHASE_STRIP = NO;
-				FRAMEWORK_SEARCH_PATHS = "\"$(SYSTEM_LIBRARY_DIR)/PrivateFrameworks/\"";
+				FRAMEWORK_SEARCH_PATHS = (
+					"\"$(SYSTEM_LIBRARY_DIR)/PrivateFrameworks\"",
+					"../../../third_party/MusicKit/MusicKit/build/Deployment",
+				);
+				HEADER_SEARCH_PATHS = "$(SRCROOT)/../..";
+				INFOPLIST_FILE = "Mix-Info.plist";
 				GCC_DYNAMIC_NO_PIC = NO;
 				GCC_ENABLE_FIX_AND_CONTINUE = YES;
 				GCC_GENERATE_DEBUGGING_SYMBOLS = YES;
 				GCC_OPTIMIZATION_LEVEL = 0;
 				INSTALL_PATH = "$(HOME)/Library";
 				OTHER_CFLAGS = "";
-				OTHER_LDFLAGS = "";
+				OTHER_LDFLAGS = "-undefined dynamic_lookup";
 				OTHER_REZFLAGS = "";
 				PRODUCT_NAME = Mix;
 				SECTORDER_FLAGS = "";
@@ -232,7 +239,7 @@
 					"-Wno-four-char-constants",
 					"-Wno-unknown-pragmas",
 				);
-				WRAPPER_EXTENSION = bundle;
+				WRAPPER_EXTENSION = rmod;
 				ZERO_LINK = YES;
 			};
 			name = Development;
@@ -241,11 +248,16 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				COPY_PHASE_STRIP = YES;
-				FRAMEWORK_SEARCH_PATHS = "\"$(SYSTEM_LIBRARY_DIR)/PrivateFrameworks/\"";
+				FRAMEWORK_SEARCH_PATHS = (
+					"\"$(SYSTEM_LIBRARY_DIR)/PrivateFrameworks\"",
+					"../../../third_party/MusicKit/MusicKit/build/Deployment",
+				);
+				HEADER_SEARCH_PATHS = "$(SRCROOT)/../..";
+				INFOPLIST_FILE = "Mix-Info.plist";
 				GCC_ENABLE_FIX_AND_CONTINUE = NO;
 				INSTALL_PATH = "$(HOME)/Library";
 				OTHER_CFLAGS = "";
-				OTHER_LDFLAGS = "";
+				OTHER_LDFLAGS = "-undefined dynamic_lookup";
 				OTHER_REZFLAGS = "";
 				PRODUCT_NAME = Mix;
 				SECTORDER_FLAGS = "";
@@ -254,7 +266,7 @@
 					"-Wno-four-char-constants",
 					"-Wno-unknown-pragmas",
 				);
-				WRAPPER_EXTENSION = bundle;
+				WRAPPER_EXTENSION = rmod;
 				ZERO_LINK = NO;
 			};
 			name = Deployment;
@@ -262,10 +274,15 @@
 		468D7D1330D33C3B0022A32F /* Default */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				FRAMEWORK_SEARCH_PATHS = "\"$(SYSTEM_LIBRARY_DIR)/PrivateFrameworks/\"";
+				FRAMEWORK_SEARCH_PATHS = (
+					"\"$(SYSTEM_LIBRARY_DIR)/PrivateFrameworks\"",
+					"../../../third_party/MusicKit/MusicKit/build/Deployment",
+				);
+				HEADER_SEARCH_PATHS = "$(SRCROOT)/../..";
+				INFOPLIST_FILE = "Mix-Info.plist";
 				INSTALL_PATH = "$(HOME)/Library";
 				OTHER_CFLAGS = "";
-				OTHER_LDFLAGS = "";
+				OTHER_LDFLAGS = "-undefined dynamic_lookup";
 				OTHER_REZFLAGS = "";
 				PRODUCT_NAME = Mix;
 				SECTORDER_FLAGS = "";
@@ -274,7 +291,7 @@
 					"-Wno-four-char-constants",
 					"-Wno-unknown-pragmas",
 				);
-				WRAPPER_EXTENSION = bundle;
+				WRAPPER_EXTENSION = rmod;
 			};
 			name = Default;
 		};

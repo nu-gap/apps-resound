@@ -41,6 +41,7 @@ by NNNN** rather than deleted.
 | [0027](0027-stream-shutdown-from-the-audio-callback.md) | Shut the stream down from the start/stop thread, never from the audio callback (SndKit's count-0 auto-stop called `stopStreaming` from its own callback — a guaranteed AB-BA deadlock that wedged every later capture; upstream patch MusicKit-0010) | accepted |
 | [0028](0028-agent-tree-in-the-compat-rootfs.md) | The agent working tree lives in the compat rootfs (`/home/opencode`), not in `/tmp` (a 12-15 rebuild wiped the `private/tmp` dataset and the whole working set with it; the rootfs home is on the NextBSD disk and persists) | accepted |
 | [0029](0029-runtime-re-attach-gorm-images.md) | Re-attach the gorm-dropped images at runtime in `ResoundNibs` (Console transport states, Module/error `Resound`, About `ResoundInfo`); the `.gorm` archives stay untouched | accepted |
+| [0030](0030-module-106-native-bundle-targets.md) | The 10.6 module line: ten native bundle targets (`rmod`, explicit `NSPrincipalClass` via a per-module `Info.plist`); the 1998 pre-IB-2 NIBs stay in the tree but out of the 10.6 bundle; host-provided classes stay a load-time contract; the module NIB ladder resolves at runtime (supersedes ADR 0022's compile-time selection for the module line) | accepted |
 
 ## How the ADRs relate to the other documents
 

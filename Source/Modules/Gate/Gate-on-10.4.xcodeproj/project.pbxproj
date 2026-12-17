@@ -12,27 +12,29 @@
 		F583202630D3369D01A802B8 /* Module.h in Headers */ = {isa = PBXBuildFile; fileRef = F583202530D3369D01A802B8 /* Module.h */; };
 		F583202830D3369D01A802B8 /* ModuleMenuNode.h in Headers */ = {isa = PBXBuildFile; fileRef = F583202730D3369D01A802B8 /* ModuleMenuNode.h */; };
 		F583202A30D3369D01A802B8 /* ModuleProtocol.h in Headers */ = {isa = PBXBuildFile; fileRef = F583202930D3369D01A802B8 /* ModuleProtocol.h */; };
-		F583202D30D3369D01A802B8 /* Gate.nib in Resources */ = {isa = PBXBuildFile; fileRef = F583202C30D3369D01A802B8 /* Gate.nib */; };
 		F583203030D3369D01A802B8 /* ModuleInfo.rtfd in Resources */ = {isa = PBXBuildFile; fileRef = F583202F30D3369D01A802B8 /* ModuleInfo.rtfd */; };
+		468DA00131a802b800000001 /* Gate.10.6.nib in Resources */ = {isa = PBXBuildFile; fileRef = 468DA00131a802b800000002 /* Gate.10.6.nib */; };
+		468DA00131a802b80000002f /* SndKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 468DA00131a802b800000030 /* SndKit.framework */; };
+		468DA00131a802b80000002d /* MKPerformSndMIDI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 468DA00131a802b80000002e /* MKPerformSndMIDI.framework */; };
 /* End PBXBuildFile section */
 
-/* Begin PBXBundleTarget section */
+/* Begin PBXNativeTarget section */
 		F583201C30D3369D01A802B8 /* Gate (Bundle) */ = {
-			isa = PBXBundleTarget;
+			isa = PBXNativeTarget;
 			buildConfigurationList = 468D7CEE30D33BEF0022A32F /* Build configuration list for PBXBundleTarget "Gate (Bundle)" */;
 			buildPhases = (
 				F583201730D3369D01A802B8 /* Headers */,
 				F583201830D3369D01A802B8 /* Resources */,
 				F583201930D3369D01A802B8 /* Sources */,
 				F583201A30D3369D01A802B8 /* Frameworks */,
-				F583201B30D3369D01A802B8 /* Rez */,
 			);
 			dependencies = (
 			);
 			name = "Gate (Bundle)";
 			productInstallPath = "$(HOME)/Library";
 			productName = "Gate (Bundle)";
-			productReference = F583201D30D3369D01A802B8 /* Gate.bundle */;
+			productType = "com.apple.product-type.bundle";
+			productReference = F583201D30D3369D01A802B8 /* Gate.rmod */;
 			productSettingsXML = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>
 <!DOCTYPE plist PUBLIC \"-//Apple Computer//DTD PLIST 1.0//EN\" \"http://www.apple.com/DTDs/PropertyList-1.0.dtd\">
 <plist version=\"1.0\">
@@ -51,6 +53,8 @@
 	<string>6.0</string>
 	<key>CFBundleName</key>
 	<string></string>
+	<key>NSPrincipalClass</key>
+	<string>GateModule</string>
 	<key>CFBundlePackageType</key>
 	<string>BNDL</string>
 	<key>CFBundleShortVersionString</key>
@@ -65,10 +69,14 @@
 </plist>
 ";
 		};
-/* End PBXBundleTarget section */
+/* End PBXNativeTarget section */
 
 /* Begin PBXFileReference section */
-		F583201D30D3369D01A802B8 /* Gate.bundle */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; path = Gate.bundle; sourceTree = BUILT_PRODUCTS_DIR; };
+		468DA00131a802b800000105 /* Gate-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Gate-Info.plist; sourceTree = "<group>"; };
+		468DA00131a802b80000002e /* MKPerformSndMIDI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = MKPerformSndMIDI.framework; path = ../../../third_party/MusicKit/MusicKit/build/Deployment/MKPerformSndMIDI.framework; sourceTree = SOURCE_ROOT; };
+		468DA00131a802b800000030 /* SndKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SndKit.framework; path = ../../../third_party/MusicKit/MusicKit/build/Deployment/SndKit.framework; sourceTree = SOURCE_ROOT; };
+
+		F583201D30D3369D01A802B8 /* Gate.rmod */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; path = Gate.rmod; sourceTree = BUILT_PRODUCTS_DIR; };
 		F583202030D3369D01A802B8 /* GateModule.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = GateModule.m; sourceTree = "<group>"; };
 		F583202330D3369D01A802B8 /* GateModule.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = GateModule.h; sourceTree = "<group>"; };
 		F583202530D3369D01A802B8 /* Module.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Module.h; sourceTree = "<group>"; };
@@ -80,6 +88,7 @@
 		F583203330D3369D01A802B8 /* Makefile */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.make; path = Makefile; sourceTree = "<group>"; };
 		F583203430D3369D01A802B8 /* Makefile.postamble */ = {isa = PBXFileReference; lastKnownFileType = text; path = Makefile.postamble; sourceTree = "<group>"; };
 		F583203530D3369E01A802B8 /* Import Log.rtf */ = {isa = PBXFileReference; lastKnownFileType = file; name = "Import Log.rtf"; path = "/Volumes/Macintosh HD/Users/opencode/work/resound-1998/Source/Modules/Gate/Import Log.rtf"; sourceTree = "<absolute>"; };
+		468DA00131a802b800000002 /* Gate.10.6.nib */ = {isa = PBXFileReference; lastKnownFileType = wrapper.nib; path = Gate.10.6.nib; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -87,6 +96,8 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				468DA00131a802b80000002f /* SndKit.framework in Frameworks */,
+				468DA00131a802b80000002d /* MKPerformSndMIDI.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -110,7 +121,7 @@
 		F583201E30D3369D01A802B8 /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				F583201D30D3369D01A802B8 /* Gate.bundle */,
+				F583201D30D3369D01A802B8 /* Gate.rmod */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -138,6 +149,7 @@
 			isa = PBXGroup;
 			children = (
 				F583202C30D3369D01A802B8 /* Gate.nib */,
+				468DA00131a802b800000002 /* Gate.10.6.nib */,
 			);
 			name = Interfaces;
 			sourceTree = "<group>";
@@ -153,6 +165,7 @@
 		F583203130D3369D01A802B8 /* Supporting Files */ = {
 			isa = PBXGroup;
 			children = (
+				468DA00131a802b800000105 /* Gate-Info.plist */,
 				F583203230D3369D01A802B8 /* Makefile.preamble */,
 				F583203330D3369D01A802B8 /* Makefile */,
 				F583203430D3369D01A802B8 /* Makefile.postamble */,
@@ -195,22 +208,13 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				F583202D30D3369D01A802B8 /* Gate.nib in Resources */,
 				F583203030D3369D01A802B8 /* ModuleInfo.rtfd in Resources */,
+				468DA00131a802b800000001 /* Gate.10.6.nib in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXResourcesBuildPhase section */
 
-/* Begin PBXRezBuildPhase section */
-		F583201B30D3369D01A802B8 /* Rez */ = {
-			isa = PBXRezBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-/* End PBXRezBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
 		F583201930D3369D01A802B8 /* Sources */ = {
@@ -228,14 +232,19 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				COPY_PHASE_STRIP = NO;
-				FRAMEWORK_SEARCH_PATHS = "\"$(SYSTEM_LIBRARY_DIR)/PrivateFrameworks\"";
+				FRAMEWORK_SEARCH_PATHS = (
+					"\"$(SYSTEM_LIBRARY_DIR)/PrivateFrameworks\"",
+					"../../../third_party/MusicKit/MusicKit/build/Deployment",
+				);
+				HEADER_SEARCH_PATHS = "$(SRCROOT)/../..";
+				INFOPLIST_FILE = "Gate-Info.plist";
 				GCC_DYNAMIC_NO_PIC = NO;
 				GCC_ENABLE_FIX_AND_CONTINUE = YES;
 				GCC_GENERATE_DEBUGGING_SYMBOLS = YES;
 				GCC_OPTIMIZATION_LEVEL = 0;
 				INSTALL_PATH = "$(HOME)/Library";
 				OTHER_CFLAGS = "";
-				OTHER_LDFLAGS = "";
+				OTHER_LDFLAGS = "-undefined dynamic_lookup";
 				OTHER_REZFLAGS = "";
 				PRODUCT_NAME = Gate;
 				SECTORDER_FLAGS = "";
@@ -244,7 +253,7 @@
 					"-Wno-four-char-constants",
 					"-Wno-unknown-pragmas",
 				);
-				WRAPPER_EXTENSION = bundle;
+				WRAPPER_EXTENSION = rmod;
 				ZERO_LINK = YES;
 			};
 			name = Development;
@@ -253,11 +262,16 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				COPY_PHASE_STRIP = YES;
-				FRAMEWORK_SEARCH_PATHS = "\"$(SYSTEM_LIBRARY_DIR)/PrivateFrameworks\"";
+				FRAMEWORK_SEARCH_PATHS = (
+					"\"$(SYSTEM_LIBRARY_DIR)/PrivateFrameworks\"",
+					"../../../third_party/MusicKit/MusicKit/build/Deployment",
+				);
+				HEADER_SEARCH_PATHS = "$(SRCROOT)/../..";
+				INFOPLIST_FILE = "Gate-Info.plist";
 				GCC_ENABLE_FIX_AND_CONTINUE = NO;
 				INSTALL_PATH = "$(HOME)/Library";
 				OTHER_CFLAGS = "";
-				OTHER_LDFLAGS = "";
+				OTHER_LDFLAGS = "-undefined dynamic_lookup";
 				OTHER_REZFLAGS = "";
 				PRODUCT_NAME = Gate;
 				SECTORDER_FLAGS = "";
@@ -266,7 +280,7 @@
 					"-Wno-four-char-constants",
 					"-Wno-unknown-pragmas",
 				);
-				WRAPPER_EXTENSION = bundle;
+				WRAPPER_EXTENSION = rmod;
 				ZERO_LINK = NO;
 			};
 			name = Deployment;
@@ -274,10 +288,15 @@
 		468D7CF130D33BEF0022A32F /* Default */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				FRAMEWORK_SEARCH_PATHS = "\"$(SYSTEM_LIBRARY_DIR)/PrivateFrameworks\"";
+				FRAMEWORK_SEARCH_PATHS = (
+					"\"$(SYSTEM_LIBRARY_DIR)/PrivateFrameworks\"",
+					"../../../third_party/MusicKit/MusicKit/build/Deployment",
+				);
+				HEADER_SEARCH_PATHS = "$(SRCROOT)/../..";
+				INFOPLIST_FILE = "Gate-Info.plist";
 				INSTALL_PATH = "$(HOME)/Library";
 				OTHER_CFLAGS = "";
-				OTHER_LDFLAGS = "";
+				OTHER_LDFLAGS = "-undefined dynamic_lookup";
 				OTHER_REZFLAGS = "";
 				PRODUCT_NAME = Gate;
 				SECTORDER_FLAGS = "";
@@ -286,7 +305,7 @@
 					"-Wno-four-char-constants",
 					"-Wno-unknown-pragmas",
 				);
-				WRAPPER_EXTENSION = bundle;
+				WRAPPER_EXTENSION = rmod;
 			};
 			name = Default;
 		};

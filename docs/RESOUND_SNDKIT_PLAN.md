@@ -234,16 +234,21 @@ Yes, the NIB migration was considered only in passing and warranted a dedicated 
 
 - [x] **GNUstep/Linux** (2026-11-29): build SndKit + `MKPerformSndMIDI_portaudio` backend; build Resound against it; verify playback/recording, modules, file I/O.  Every half is verified in CI: file I/O by `resoundio` (44 checks) + `sndsmoke` (Phase 1), the ten modules by `resoundmodule` + `resoundmenu` (Phase 3), and playback / global mute / post-fader / metering / the SndStreamRecorder capture by `resoundaudio` (Phase 5; `docs/GNUSTEP_BUILD.md` § SndKit stream-layer behaviour).  One environmental asterisk: the recording *pipeline* is verified end to end (with no real microphone behind the input the capture is digital silence through a fully working path - the capture reloads, `didStartRecording` arrives, the verdict is reported), but the *acoustic* half - a real microphone - needs a machine with one.
 - [x] **MacOS X** (2026-11-30): build SndKit + `MKPerformSndMIDI_MacOSX` (CoreAudio) backend via the canonical `MusicKit.xcodeproj` on a 10.6.8 machine (Xcode 3.2.6, the `Deployment` configuration; `docs/GNUSTEP_BUILD.md` § macOS), zero source changes (one project-file patch: `MusicKit-0007`, the stale VST references); verify the full `resoundaudio` tool against real hardware - playback (the in-memory tone through the built-in output, 173 buffers, meter peak 0.2500), the global mute, the post-fader, and the microphone capture fileless through a bare `SndStreamInput` tap (130 captured buffers at a non-zero level, the stream muted for the window).  One deviation from the 10.4 floor as originally written: the project's stated floor is 10.4 (`sourceforge.net/p/musickit/mailman/message/24116217`; the historical Rhapsody / X Server 1.2 target stays out of scope, the 1998 SoundKit build is the historical reference there), but the `Legacy Deployment` configuration pins the 10.4u SDK, which GCC 4.2 refuses, so 10.6.8 is the effective floor on this toolchain; the 10.4u-SDK attempt with a clang toolchain is this item's open follow-up.
-- [ ] **Module nibs for 10.6 Mac**: the seven modules with control
-  panels (EchoChamber, Envelope, FFT, Filter, Gate, Math, WaveBuilder)
-  carry 1998-format nibs; the 10.6 line needs an Interface-Builder
-  re-save of each (the conversion can only happen on the 10.6 machine,
-  Xcode 3.2.6 there): save as `<name>.10.6.nib`, declare it in the
-  module's `GNUmakefile` (the gorm twin stays for the GNUstep build),
-  rebuild the bundle.  The three modules without panels (Channel, Mix,
-  Zero) need no nib conversion.  Tracked as the module phase of the
-  10.6 target in `docs/GNUSTEP_BUILD.md` (modules) and the channel
-  notes (`~/work` sync list).
+- [x] **Module nibs for 10.6 Mac** (2026-12-17): the seven
+  panel modules' `.10.6.nib` re-saves are in the tree (the item's
+  `GNUmakefile` wording is superseded - the 10.6 line builds the
+  module *projects*, not the GNUstep makefiles, which stay the
+  GNUstep-side recipe) and the ten rmods build native on 10.6.8 -
+  **ADR 0030**: Jam → native bundle targets, per-module `Info.plist`
+  with the `NSPrincipalClass`, the 1998 pre-IB-2 NIBs out of the
+  10.6 bundles, `-undefined dynamic_lookup` for the 1998
+  flat-namespace link, and the module NIB ladder resolved at runtime
+  through the app's `ResoundNibs` owner-bundle check (the modules do
+  not compile it, so ADR 0022's compile-time selection does not
+  apply).  Verified: ten `BUILD SUCCEEDED` (clean rebuild) + the
+  headless `modprobe` over all ten rmods, `fails=0` (seven panel
+  loads to the `.10.6` re-saves, the three panel-less node trees);
+  `docs/GNUSTEP_BUILD.md` § 10.6 module line.
 - [ ] **Modern macOS**: assess CoreAudio API drift / Apple Silicon / GNUstep-on-Apple-Silicon status; plan migration.
 - [x] Regression tests (2026-11-29): every listed area has a fatal CI gate - open/save round-trips (`.snd`/`.au`, `.wav`, `.aiff`) by `resoundio` (44 checks) + `sndsmoke`, the ten modules (FFT, EchoChamber, Filter, Gate, Math, Mix, WaveBuilder, Zero, Envelope, Channel) by `resoundmodule` (+ `resoundmenu` for the app-side panel loads), recording / playback / volume / mute / metering by `resoundaudio` - the stream half runs the no-device contract on the cardless runner, the real-microphone asterisk of the GNUstep/Linux item above applies to the acoustic half of recording, and the console-format conversion (`linear16` etc.) is the app's SoundManager unit-1b flow, engine-verified.
 

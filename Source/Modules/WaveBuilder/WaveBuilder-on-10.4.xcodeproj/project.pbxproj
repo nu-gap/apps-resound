@@ -12,27 +12,29 @@
 		F583208F30D3372001A802B8 /* ModuleMenuNode.h in Headers */ = {isa = PBXBuildFile; fileRef = F583208E30D3372001A802B8 /* ModuleMenuNode.h */; };
 		F583209130D3372001A802B8 /* ModuleProtocol.h in Headers */ = {isa = PBXBuildFile; fileRef = F583209030D3372001A802B8 /* ModuleProtocol.h */; };
 		F583209330D3372001A802B8 /* WaveBuilderModule.h in Headers */ = {isa = PBXBuildFile; fileRef = F583209230D3372001A802B8 /* WaveBuilderModule.h */; };
-		F583209630D3372001A802B8 /* WaveBuilder.nib in Resources */ = {isa = PBXBuildFile; fileRef = F583209530D3372001A802B8 /* WaveBuilder.nib */; };
 		F583209930D3372001A802B8 /* ModuleInfo.rtfd in Resources */ = {isa = PBXBuildFile; fileRef = F583209830D3372001A802B8 /* ModuleInfo.rtfd */; };
+		468DA00131a802b800000001 /* WaveBuilder.10.6.nib in Resources */ = {isa = PBXBuildFile; fileRef = 468DA00131a802b800000002 /* WaveBuilder.10.6.nib */; };
+		468DA00131a802b800000038 /* SndKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 468DA00131a802b800000039 /* SndKit.framework */; };
+		468DA00131a802b800000036 /* MKPerformSndMIDI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 468DA00131a802b800000037 /* MKPerformSndMIDI.framework */; };
 /* End PBXBuildFile section */
 
-/* Begin PBXBundleTarget section */
+/* Begin PBXNativeTarget section */
 		F583208530D3372001A802B8 /* WaveBuilder (Bundle) */ = {
-			isa = PBXBundleTarget;
+			isa = PBXNativeTarget;
 			buildConfigurationList = 468D7D2130D33C5C0022A32F /* Build configuration list for PBXBundleTarget "WaveBuilder (Bundle)" */;
 			buildPhases = (
 				F583208030D3372001A802B8 /* Headers */,
 				F583208130D3372001A802B8 /* Resources */,
 				F583208230D3372001A802B8 /* Sources */,
 				F583208330D3372001A802B8 /* Frameworks */,
-				F583208430D3372001A802B8 /* Rez */,
 			);
 			dependencies = (
 			);
 			name = "WaveBuilder (Bundle)";
 			productInstallPath = "$(USER_LIBRARY_DIR)/Bundles";
 			productName = "WaveBuilder (Bundle)";
-			productReference = F583208630D3372001A802B8 /* WaveBuilder.bundle */;
+			productType = "com.apple.product-type.bundle";
+			productReference = F583208630D3372001A802B8 /* WaveBuilder.rmod */;
 			productSettingsXML = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>
 <!DOCTYPE plist PUBLIC \"-//Apple Computer//DTD PLIST 1.0//EN\" \"http://www.apple.com/DTDs/PropertyList-1.0.dtd\">
 <plist version=\"1.0\">
@@ -51,6 +53,8 @@
 	<string>6.0</string>
 	<key>CFBundleName</key>
 	<string></string>
+	<key>NSPrincipalClass</key>
+	<string>WaveBuilderModule</string>
 	<key>CFBundlePackageType</key>
 	<string>BNDL</string>
 	<key>CFBundleShortVersionString</key>
@@ -65,10 +69,14 @@
 </plist>
 ";
 		};
-/* End PBXBundleTarget section */
+/* End PBXNativeTarget section */
 
 /* Begin PBXFileReference section */
-		F583208630D3372001A802B8 /* WaveBuilder.bundle */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; path = WaveBuilder.bundle; sourceTree = BUILT_PRODUCTS_DIR; };
+		468DA00131a802b800000108 /* WaveBuilder-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = WaveBuilder-Info.plist; sourceTree = "<group>"; };
+		468DA00131a802b800000037 /* MKPerformSndMIDI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = MKPerformSndMIDI.framework; path = ../../../third_party/MusicKit/MusicKit/build/Deployment/MKPerformSndMIDI.framework; sourceTree = SOURCE_ROOT; };
+		468DA00131a802b800000039 /* SndKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SndKit.framework; path = ../../../third_party/MusicKit/MusicKit/build/Deployment/SndKit.framework; sourceTree = SOURCE_ROOT; };
+
+		F583208630D3372001A802B8 /* WaveBuilder.rmod */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; path = WaveBuilder.rmod; sourceTree = BUILT_PRODUCTS_DIR; };
 		F583208930D3372001A802B8 /* WaveBuilderModule.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = WaveBuilderModule.m; sourceTree = "<group>"; };
 		F583208C30D3372001A802B8 /* Module.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Module.h; sourceTree = "<group>"; };
 		F583208E30D3372001A802B8 /* ModuleMenuNode.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ModuleMenuNode.h; sourceTree = "<group>"; };
@@ -80,6 +88,7 @@
 		F583209C30D3372001A802B8 /* Makefile.postamble */ = {isa = PBXFileReference; lastKnownFileType = text; path = Makefile.postamble; sourceTree = "<group>"; };
 		F583209D30D3372001A802B8 /* Makefile.preamble */ = {isa = PBXFileReference; lastKnownFileType = text; path = Makefile.preamble; sourceTree = "<group>"; };
 		F583209E30D3372001A802B8 /* Import Log.rtf */ = {isa = PBXFileReference; lastKnownFileType = file; name = "Import Log.rtf"; path = "/Volumes/Macintosh HD/Users/opencode/work/resound-1998/Source/Modules/WaveBuilder/Import Log.rtf"; sourceTree = "<absolute>"; };
+		468DA00131a802b800000002 /* WaveBuilder.10.6.nib */ = {isa = PBXFileReference; lastKnownFileType = wrapper.nib; path = WaveBuilder.10.6.nib; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -87,6 +96,8 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				468DA00131a802b800000038 /* SndKit.framework in Frameworks */,
+				468DA00131a802b800000036 /* MKPerformSndMIDI.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -110,7 +121,7 @@
 		F583208730D3372001A802B8 /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				F583208630D3372001A802B8 /* WaveBuilder.bundle */,
+				F583208630D3372001A802B8 /* WaveBuilder.rmod */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -138,6 +149,7 @@
 			isa = PBXGroup;
 			children = (
 				F583209530D3372001A802B8 /* WaveBuilder.nib */,
+				468DA00131a802b800000002 /* WaveBuilder.10.6.nib */,
 			);
 			name = Interfaces;
 			sourceTree = "<group>";
@@ -153,6 +165,7 @@
 		F583209A30D3372001A802B8 /* Supporting Files */ = {
 			isa = PBXGroup;
 			children = (
+				468DA00131a802b800000108 /* WaveBuilder-Info.plist */,
 				F583209B30D3372001A802B8 /* Makefile */,
 				F583209C30D3372001A802B8 /* Makefile.postamble */,
 				F583209D30D3372001A802B8 /* Makefile.preamble */,
@@ -195,22 +208,13 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				F583209630D3372001A802B8 /* WaveBuilder.nib in Resources */,
 				F583209930D3372001A802B8 /* ModuleInfo.rtfd in Resources */,
+				468DA00131a802b800000001 /* WaveBuilder.10.6.nib in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXResourcesBuildPhase section */
 
-/* Begin PBXRezBuildPhase section */
-		F583208430D3372001A802B8 /* Rez */ = {
-			isa = PBXRezBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-/* End PBXRezBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
 		F583208230D3372001A802B8 /* Sources */ = {
@@ -228,13 +232,18 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				COPY_PHASE_STRIP = NO;
-				FRAMEWORK_SEARCH_PATHS = "\"$(SYSTEM_LIBRARY_DIR)/PrivateFrameworks\"";
+				FRAMEWORK_SEARCH_PATHS = (
+					"\"$(SYSTEM_LIBRARY_DIR)/PrivateFrameworks\"",
+					"../../../third_party/MusicKit/MusicKit/build/Deployment",
+				);
+				HEADER_SEARCH_PATHS = "$(SRCROOT)/../..";
+				INFOPLIST_FILE = "WaveBuilder-Info.plist";
 				GCC_DYNAMIC_NO_PIC = NO;
 				GCC_ENABLE_FIX_AND_CONTINUE = YES;
 				GCC_GENERATE_DEBUGGING_SYMBOLS = YES;
 				GCC_OPTIMIZATION_LEVEL = 0;
 				OTHER_CFLAGS = "";
-				OTHER_LDFLAGS = "";
+				OTHER_LDFLAGS = "-undefined dynamic_lookup";
 				OTHER_REZFLAGS = "";
 				PRODUCT_NAME = WaveBuilder;
 				SECTORDER_FLAGS = "";
@@ -243,7 +252,7 @@
 					"-Wno-four-char-constants",
 					"-Wno-unknown-pragmas",
 				);
-				WRAPPER_EXTENSION = bundle;
+				WRAPPER_EXTENSION = rmod;
 				ZERO_LINK = YES;
 			};
 			name = Development;
@@ -252,10 +261,15 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				COPY_PHASE_STRIP = YES;
-				FRAMEWORK_SEARCH_PATHS = "\"$(SYSTEM_LIBRARY_DIR)/PrivateFrameworks\"";
+				FRAMEWORK_SEARCH_PATHS = (
+					"\"$(SYSTEM_LIBRARY_DIR)/PrivateFrameworks\"",
+					"../../../third_party/MusicKit/MusicKit/build/Deployment",
+				);
+				HEADER_SEARCH_PATHS = "$(SRCROOT)/../..";
+				INFOPLIST_FILE = "WaveBuilder-Info.plist";
 				GCC_ENABLE_FIX_AND_CONTINUE = NO;
 				OTHER_CFLAGS = "";
-				OTHER_LDFLAGS = "";
+				OTHER_LDFLAGS = "-undefined dynamic_lookup";
 				OTHER_REZFLAGS = "";
 				PRODUCT_NAME = WaveBuilder;
 				SECTORDER_FLAGS = "";
@@ -264,7 +278,7 @@
 					"-Wno-four-char-constants",
 					"-Wno-unknown-pragmas",
 				);
-				WRAPPER_EXTENSION = bundle;
+				WRAPPER_EXTENSION = rmod;
 				ZERO_LINK = NO;
 			};
 			name = Deployment;
@@ -272,9 +286,14 @@
 		468D7D2430D33C5C0022A32F /* Default */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				FRAMEWORK_SEARCH_PATHS = "\"$(SYSTEM_LIBRARY_DIR)/PrivateFrameworks\"";
+				FRAMEWORK_SEARCH_PATHS = (
+					"\"$(SYSTEM_LIBRARY_DIR)/PrivateFrameworks\"",
+					"../../../third_party/MusicKit/MusicKit/build/Deployment",
+				);
+				HEADER_SEARCH_PATHS = "$(SRCROOT)/../..";
+				INFOPLIST_FILE = "WaveBuilder-Info.plist";
 				OTHER_CFLAGS = "";
-				OTHER_LDFLAGS = "";
+				OTHER_LDFLAGS = "-undefined dynamic_lookup";
 				OTHER_REZFLAGS = "";
 				PRODUCT_NAME = WaveBuilder;
 				SECTORDER_FLAGS = "";
@@ -283,7 +302,7 @@
 					"-Wno-four-char-constants",
 					"-Wno-unknown-pragmas",
 				);
-				WRAPPER_EXTENSION = bundle;
+				WRAPPER_EXTENSION = rmod;
 			};
 			name = Default;
 		};
