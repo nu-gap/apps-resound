@@ -218,7 +218,8 @@ placeholdersInView(NSView *view)
 + (BOOL) loadNibNamed: (NSString *)name
 		 owner: (id)owner
 {
-	BOOL loaded = [NSBundle loadNibNamed: [self nibResourceNamed: name]
+	BOOL loaded = [NSBundle loadNibNamed: [self nibResourceNamed: name
+								       owner: owner]
 				       owner: owner];
 
 #ifdef GNUSTEP
@@ -256,26 +257,40 @@ placeholdersInView(NSView *view)
 
 + (NSString *) nibResourceNamed: (NSString *)name
 {
+	/* No owner: the main-bundle context - the app's own nibs, and
+	   the resoundnib tool's probe of the app bundle's gorms.  The
+	   load call passes its owner (the module case). */
+	return [self nibResourceNamed: name owner: nil];
+}
+
++ (NSString *) nibResourceNamed: (NSString *)name
+		 owner: (id)owner
+{
 #ifdef GNUSTEP
 	/* GNUstep cannot read the 1998 typed-stream .nib; the converted
 	   .gorm (same logical name) does.  Passing the name without an
 	   extension makes the GSModelLoaderFactory try every supported
 	   type, which is also what will happen when a future modern
-	   re-nib under the same name replaces the .gorm. */
+	   re-nib under the same name replaces the .gorm.  The owner is
+	   ignored here: the GNUstep class method (NSBundleAdditions)
+	   resolves the name against the owner's class's bundle itself,
+	   then the main bundle. */
 	return name;
 #else
 	/* Native (Rhapsody / Cocoa): the 1998 typed-stream .nib still
-	   loads, but only for the nine NIBs that contain no
-	   OpenStep-only objects - the four carrying NSIBOutletConnector
-	   (a class the modern runtime does not have) throw
-	   NSArchiverArchiveInconsistency.  The Interface Builder re-saves
-	   fix all of them; they sit in the bundle under the versioned
-	   name "<name>.<version>.nib" (ADR 0022).  Prefer the re-saved
-	   NIB of the build's version when the bundle carries it, fall
-	   back to the 1998 name (the original behaviour) when it does
-	   not.  The modern loader resolves both with and without the
-	   explicit .nib extension, and reads both the 1998 two-file
-	   directory and the re-saved keyed archive. */
+	   loads, but only for the NIBs that contain no OpenStep-only
+	   objects - the four app NIBs carrying NSIBOutletConnector (a
+	   class the modern runtime does not have) throw
+	   NSArchiverArchiveInconsistency, which the Interface Builder
+	   re-saves fix; the module panel NIBs are all decodable (the
+	   10.6 niblprobe matrix, ADR 0030).  The re-saves sit in the
+	   bundle under the versioned name "<name>.<version>.nib"
+	   (ADR 0022).  Prefer the re-saved NIB of the build's version
+	   when the bundle carries it, fall back to the 1998 name (the
+	   original behaviour) when it does not.  The modern loader
+	   resolves both with and without the explicit .nib extension,
+	   and reads both the 1998 two-file directory and the re-saved
+	   keyed archive. */
 	{
 		const char *version;
 #ifdef RESOUND_NIB_VERSION
@@ -286,9 +301,21 @@ placeholdersInView(NSView *view)
 		if (strlen(version) == 0)
 			return [name stringByAppendingPathExtension: @"nib"];
 		{
+			/* The bundle the load reads from: the legacy class
+			   method resolves against the owner's class's bundle
+			   first (the 1998 Rhapsody semantics, mirrored by the
+			   GNUstep NSBundleAdditions and carried in the 10.6
+			   AppKit image - probe-verified, ADR 0030).  The
+			   presence check must look there: the module panel
+			   NIBs live in their module bundles, not in the main
+			   one.  A nil owner (the app's own nibs, the
+			   resoundnib probe) is the main bundle. */
+			NSBundle *bundle = owner
+				? [NSBundle bundleForClass: [owner class]]
+				: [NSBundle mainBundle];
 			NSString *resaved = [NSString stringWithFormat: @"%@.%@", name,
 				[NSString stringWithUTF8String: version]];
-			if ([[NSBundle mainBundle] pathForResource: resaved ofType: @"nib"])
+			if ([bundle pathForResource: resaved ofType: @"nib"])
 				return [resaved stringByAppendingPathExtension: @"nib"];
 		}
 		return [name stringByAppendingPathExtension: @"nib"];

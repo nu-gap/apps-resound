@@ -19,7 +19,9 @@
  *   - native  : "Console.<version>.nib" - the Interface Builder
  *                   re-save for the build's macOS version
  *                   (RESOUND_NIB_VERSION, set per xcodeproj, ADR
- *                   0022) - if the bundle carries it; else
+ *                   0022) - if the bundle the load reads from
+ *                   carries it (the owner's class's bundle; for a
+ *                   module panel load, the module bundle); else
  *                   "Console.nib" (the 1998 file, the original
  *                   behaviour - loads for the NIBs without
  *                   OpenStep-only objects, see ResoundNibs.m)
@@ -36,13 +38,25 @@
 @interface ResoundNibs : NSObject
 
 /* Load the nib with the given logical name (without extension).
-   Identical semantics to [NSBundle loadNibNamed:owner:]. */
+   Identical semantics to [NSBundle loadNibNamed:owner:] - the legacy
+   class method that resolves against the owner's class's bundle
+   (the module bundle for a module panel load; nil owner: the main
+   bundle), reading the resource name this class resolves per
+   platform. */
 + (BOOL) loadNibNamed: (NSString *)name
 		 owner: (id)owner;
 
 /* The physical resource name (with extension where needed) for the
-   logical nib name on this platform.  The single place where the
+   logical nib name on this platform, in the bundle context the load
+   runs in: on native, the versioned-variant presence check is looked
+   up in the owner's class's bundle (nil owner: the main bundle) -
+   the same bundle the load reads from.  The single place where the
    per-platform resolution - and any future re-nib ladder - lives. */
++ (NSString *) nibResourceNamed: (NSString *)name
+		 owner: (id)owner;
+
+/* The main-bundle variant (owner nil): the app's own nibs, and the
+   resoundnib tool's probe of the app bundle's gorms. */
 + (NSString *) nibResourceNamed: (NSString *)name;
 
 /* Re-attach the image resources the .gorm conversion dropped.
