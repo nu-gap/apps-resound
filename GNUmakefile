@@ -143,7 +143,9 @@ Resound_OBJC_LIBS = -lSndKit -lMKPerformSndMIDI -lstdc++ -lm
 # READY (compiles and links against the GNUstep toolchain):
 # All 26 of the 1998 CLASSES files are in the build - the bootstrap
 # four, the SoundKit-port units, the twelve SndKit-leftovers files and
-# the PreferencesManager (both 2026-11-14; see docs/GNUSTEP_BUILD.md):
+# the PreferencesManager (both 2026-11-14; see docs/GNUSTEP_BUILD.md).
+# The 2026-12 port files (ResoundMissingClasses, ModulePortFix) are
+# not 1998 classes: they plug runtime gaps around them (ADR 0031).
 Resound_OBJC_FILES= \
 	Source/Resound_main.m \
 	Source/Extra.m \
@@ -168,6 +170,7 @@ Resound_OBJC_FILES= \
 	Source/InspectorManager.m \
 	Source/MarksInspector.m \
 	Source/Module.m \
+	Source/ModulePortFix.m \
 	Source/ModuleController.m \
 	Source/ModuleSound.m \
 	Source/ModuleSoundView.m \

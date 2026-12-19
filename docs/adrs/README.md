@@ -42,6 +42,7 @@ by NNNN** rather than deleted.
 | [0028](0028-agent-tree-in-the-compat-rootfs.md) | The agent working tree lives in the compat rootfs (`/home/opencode`), not in `/tmp` (a 12-15 rebuild wiped the `private/tmp` dataset and the whole working set with it; the rootfs home is on the NextBSD disk and persists) | accepted |
 | [0029](0029-runtime-re-attach-gorm-images.md) | Re-attach the gorm-dropped images at runtime in `ResoundNibs` (Console transport states, Module/error `Resound`, About `ResoundInfo`); the `.gorm` archives stay untouched | accepted |
 | [0030](0030-module-106-native-bundle-targets.md) | The 10.6 module line: ten native bundle targets (`rmod`, explicit `NSPrincipalClass` via a per-module `Info.plist`); the 1998 pre-IB-2 NIBs stay in the tree but out of the 10.6 bundle; host-provided classes stay a load-time contract; the module NIB ladder resolves at runtime (supersedes ADR 0022's compile-time selection for the module line) | accepted |
+| [0031](0031-module-load-guard-and-trace.md) | Module load: guard the uninitialised `moduleController` ivar (the 1998 zeroed-allocation guarantee, restored in a new port file); the load-sequence trace was built, tested and rejected (in the corrupted state it died before its first line) - the 2026-12-17 five-and-five menu corruption mechanism stays open inside the record until the CI data lands | accepted |
 
 ## How the ADRs relate to the other documents
 
