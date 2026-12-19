@@ -25,6 +25,7 @@ Runs under a display (the main model creates windows).
 
 #import "ResoundNibs.h"
 #import "ModuleController.h"
+#import "ModuleMenuNode.h"
 
 static void dumpIvars (id obj)
 {
@@ -108,6 +109,98 @@ static NSMenuItem *findItemTitled (NSMenu *menu, NSString *title)
             return sub;
     }
     return nil;
+}
+
+/* Diagnostic for the 2026-12-17 CI menu corruption: in the failing
+   runs the Modules submenu carried a module's group twice (or not
+   at all) while the Module Info submenu stayed complete.  This
+   inspects what the module load actually built - each module
+   instance, its menu node root, the root's children (pointer and
+   name), and each node's submenu-array pointer - and flags the
+   signatures a corrupted tree leaves behind: a repeated child
+   pointer (the duplicated group), a zero-child root (the missing
+   module), a submenu-array pointer shared by two nodes (aliased
+   heap storage) and a duplicated module instance (a second
+   loadAModule pass).  Read-only: it inspects, never mutates, and a
+   corrupted node must not take the probe down, so the whole walk
+   is exception-guarded. */
+static void
+dumpModuleTrees (id moduleController)
+{
+    Ivar *iv = nil, *lv = nil, *hv = nil, *sv = nil, *riv = nil;
+    id modules = nil, module = nil, root = nil, child = nil;
+    id csub = nil, rootsub = nil;
+    unsigned int n = 0, i, j, t;
+    const char *cname;
+
+    if (moduleController == nil)
+    {
+        printf ("  moduleController: (nil)\n");
+        return;
+    }
+    iv = class_getInstanceVariable ([moduleController class], "modules");
+    lv = class_getInstanceVariable ([moduleController class], "loaded");
+    hv = class_getInstanceVariable ([moduleController class], "numhelp");
+    modules = iv ? object_getIvar (moduleController, iv) : nil;
+    sv = class_getInstanceVariable ([ModuleMenuNode class], "submenu");
+    n = modules ? [modules count] : 0;
+    cname = [[[moduleController class] description] UTF8String];
+    printf ("  moduleController: %s loaded=%d numhelp=%d modules=%u\n",
+            cname ? cname : "?",
+            lv ? (int) object_getIvar (moduleController, lv) : -1,
+            hv ? (int) object_getIvar (moduleController, hv) : -1,
+            n);
+
+    @try
+        {
+        for (i = 0; i < n; i++)
+        {
+            int dupModule = 0;
+            int children = -1;
+
+            for (j = 0; j < i; j++)
+                if ([modules objectAtIndex: j] == [modules objectAtIndex: i])
+                    dupModule = 1;
+            module = [modules objectAtIndex: i];
+            riv = class_getInstanceVariable ([module class], "rootModuleMenuNode");
+            root = riv ? object_getIvar (module, riv) : nil;
+            children = root ? [root numSubmenus] : -1;
+            rootsub = (root && sv) ? object_getIvar (root, sv) : nil;
+            cname = [[module class] description] ?
+                [[[module class] description] UTF8String] : NULL;
+            if (cname == NULL)
+                cname = "?";
+            printf ("  [%u] %s root=%p children=%d array=%p%s\n",
+                    i, cname, (void *) root, children, (void *) rootsub,
+                    dupModule ? " *** module instance duplicated ***" : "");
+            for (j = 0; root != nil && (int) j < children; j++)
+            {
+                int dup = 0;
+
+                child = [root getSubmenu: (int) j];
+                csub = (child && sv) ? object_getIvar (child, sv) : nil;
+                for (t = 0; (int) t < j; t++)
+                    if ([root getSubmenu: (int) t] == child)
+                        dup = 1;
+                cname = child && [child getNameAsString] != nil
+                    ? [[child getNameAsString] UTF8String] : NULL;
+                if (cname == NULL)
+                    cname = "(unnamed)";
+                printf ("      child[%u] = %p \"%s\" array=%p%s%s\n",
+                        j, (void *) child, cname, (void *) csub,
+                        dup ? " *** DUPLICATE CHILD POINTER ***" : "",
+                        (csub != nil && csub == rootsub)
+                            ? " *** SHARED ARRAY WITH ROOT ***" : "");
+            }
+            if (root != nil && children == 0)
+                printf ("      (root has no children)\n");
+        }
+        }
+    @catch (NSException *e)
+        {
+        printf ("  diagnostic exception: %s\n",
+                e ? [[e name] UTF8String] : "(nil)");
+        }
 }
 
 int main (int argc, char **argv)
@@ -253,6 +346,20 @@ int main (int argc, char **argv)
                         (unsigned long)[[moduleInfo submenu] numberOfItems]);
             else
                 printf ("app menu has no 'Module Info' item\n");
+        }
+
+        /* Diagnostic (the 2026-12-17 CI menu corruption): the
+           ModuleController keeps the loaded module instances -
+           inspect each one's menu node tree (read-only). */
+        {
+            Ivar *mcIvar = nil;
+            id mc = nil;
+            if (delegateAfter != nil)
+                mcIvar = class_getInstanceVariable ([delegateAfter class],
+                                                   "moduleController");
+            mc = mcIvar ? object_getIvar (delegateAfter, mcIvar) : nil;
+            printf ("\n== module load diagnostic ==\n");
+            dumpModuleTrees (mc);
         }
 
         /* --perform <title>: invoke the action of a menu item titled
