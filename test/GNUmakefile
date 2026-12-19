@@ -206,7 +206,6 @@ resoundmenu_OBJC_FILES = resoundmenu.m \
 	../Source/InspectorManager.m \
 	../Source/MarksInspector.m \
 	../Source/Module.m \
-	../Source/ModulePortFix.m \
 	../Source/ModuleController.m \
 	../Source/ModuleSound.m \
 	../Source/ModuleSoundView.m \
