@@ -7,8 +7,9 @@ the guard in force.  The investigation otherwise stands - the 1998
 uninitialised-`moduleController` read is a real latent defect, the
 load-sequence trace is rejected, the probe's final-state diagnostic
 is the instrument, and the 2026-12-17 five-and-five corruption is
-environmental - with the corruption's mechanism verdict open until
-the diagnostic data lands (the follow-up).
+environmental, with the mechanism verdict recorded in the Follow-up
+(closed 2026-12-20): the base `NSDirectoryEnumerator` is the
+instrument, the fix class a GNUstep Base change.
 
 ## Context
 
@@ -216,22 +217,58 @@ failure is the runner state itself, not the guard - a different
 problem, answered by the base pin (the `GNUstep-*` record in
 `../UPSTREAM_PATCHES.md`), not by any code around the module load.
 
-## Follow-up (open)
+## Follow-up (closed 2026-12-20)
 
-The next CI run (the guard reverted, the diagnostic in force)
-records, green or red: the final-state diagnostic (the modules
-array, the node trees, the flags) against the 2026-12-17 log's
-five-and-five menus - and, per the Revert's disambiguation, whether
-the unassisted run completes at all.  The array content is the
-discriminator: **five classes twice** (the box's shape) means the
-load itself split - the duplication is at the enumeration /
-directory level, the fix class being a base pin bump (the
-`GNUstep-*` patch record in `../UPSTREAM_PATCHES.md`, the
-`GNUSTEP_STACK_REV` bump in `../GNUSTEP_BUILD.md`); **ten unique
-modules** with doubled menus means the split is in the menu
-storage layer, the same fix class aimed at the base NSMenu/array
-storage.  When it lands, record the verdict here and supersede this
-record's open part.  The guard is not part of the fix either way
-(it is reverted): the mechanism, whatever it proves to be, is
-environmental, and the 1998 load, unassisted, is what the platform
-runs.
+The discriminator data landed in the CI run `50550478415`
+(commit `7e1c738`, the revert; the clang job is the record):
+
+- The unassisted run **completed** - all three retries, exit 0,
+  no segfault.  Per the Revert's disambiguation the environment
+  is in the corrupted-menu regime; the 2026-12-19 segfault was
+  the guard tipping a survivable window.
+- The final-state diagnostic records **branch 1**: the module
+  array holds **five classes twice** - `FilterModule`,
+  `MixModule`, `WaveBuilderModule`, `EnvelopeModule`,
+  `GateModule`, five separate live objects with healthy node
+  trees - while the other five (`ChannelModule`, `ZeroModule`,
+  `FFTModule`, `MathModule`, `EchoChamberModule`) are absent; the
+  Modules submenu is those same five groups twice (ten items),
+  the Module Info submenu again ten, each once.  The 1998
+  `loadModules` (`Source/ModuleController.m`) walks one
+  `enumeratorAtPath:` result per existing search path and
+  registers exactly what the enumeration hands it: a repeated
+  name loads the module a second time (the "already loaded"
+  check tests the menu-node title, not the file name, and does
+  not catch it).  Five names twice in, five and five out.
+- The agent-box measurement pins the split to the enumeration
+  itself: the module directory holds ten unique entries (raw
+  `getdents`, Python `listdir`), while the base
+  `NSDirectoryEnumerator` over the same directory yields five
+  of the names twice and the other five not at all.  The split
+  is the enumerator's, not the menu storage layer's (branch 2).
+
+**Verdict: branch 1 of the Revert's discriminator.**  The load
+split at the enumeration / directory level, in the base
+`NSDirectoryEnumerator`; the fix class is the one this record's
+open part named - a change inside GNUstep Base, delivered as a
+`libs-base` pin bump where a fixing commit exists after the pin,
+or a `GNUstep-0004` patch where it does not (the
+`../UPSTREAM_PATCHES.md` G4 record, the `GNUSTEP_STACK_REV`
+bump in `.github/workflows/build.yml`, the `../GNUSTEP_BUILD.md`
+row): the source investigation decides which, and records it.
+
+Two caveats stand.  First: the `NSDirectoryEnumerator`
+five-and-five measurement was taken on the agent box, whose
+rootfs was in a known-bad, fluid state (Context) - it is the
+mechanism corroboration, not the platform's record; the CI
+record (the completed run, the five-and-five array) carries the
+verdict.  Second: the box has no prefix any more (the
+2026-12-15 rebuild took it) and cannot build or verify; the
+local verification moves to the Debian-13 ARM64 build VM the
+user provisioned, whose stack build is 1:1 with the workflow
+(trixie apt, the same pins), and the final call is CI's: a
+green run with the complete-menu record.
+
+The guard is not part of the fix either way (it is reverted):
+the mechanism, whatever it proves to be, is environmental, and
+the 1998 load, unassisted, is what the platform runs.
