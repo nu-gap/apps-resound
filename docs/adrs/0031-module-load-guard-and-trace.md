@@ -5,11 +5,14 @@
 section): the 2026-12-19 CI run segfaulted at the module load with
 the guard in force.  The investigation otherwise stands - the 1998
 uninitialised-`moduleController` read is a real latent defect, the
-load-sequence trace is rejected, the probe's final-state diagnostic
-is the instrument, and the 2026-12-17 five-and-five corruption is
-environmental, with the mechanism verdict recorded in the Follow-up
-(closed 2026-12-20): the base `NSDirectoryEnumerator` is the
-instrument, the fix class a GNUstep Base change.
+load-sequence trace is rejected, and the 2026-12-17 five-and-five
+corruption is environmental - but the mechanism verdict recorded in
+the Follow-up (closed 2026-12-20) is **superseded by ADR 0032**:
+the base `NSDirectoryEnumerator` measurement was taken on the
+known-bad agent box and does not reproduce on the clean machine;
+the settled root cause is one layer downstream (the base
+`NSBundle` identifier collision, ADR 0032), and the fix is
+project-level, not a GNUstep Base change.
 
 ## Context
 
@@ -247,15 +250,29 @@ The discriminator data landed in the CI run `50550478415`
   of the names twice and the other five not at all.  The split
   is the enumerator's, not the menu storage layer's (branch 2).
 
-**Verdict: branch 1 of the Revert's discriminator.**  The load
-split at the enumeration / directory level, in the base
-`NSDirectoryEnumerator`; the fix class is the one this record's
-open part named - a change inside GNUstep Base, delivered as a
-`libs-base` pin bump where a fixing commit exists after the pin,
-or a `GNUstep-0004` patch where it does not (the
-`../UPSTREAM_PATCHES.md` G4 record, the `GNUSTEP_STACK_REV`
-bump in `.github/workflows/build.yml`, the `../GNUSTEP_BUILD.md`
-row): the source investigation decides which, and records it.
+**Verdict: branch 1 of the Revert's discriminator - superseded
+by ADR 0032 (2026-12-21).**  As recorded here: the load split at
+the enumeration / directory level, in the base
+`NSDirectoryEnumerator`; the fix class a GNUstep Base change
+(`libs-base` pin bump or `GNUstep-0004` patch, the
+`GNUSTEP_STACK_REV` bump, the `../GNUSTEP_BUILD.md` row).  The
+clean-machine record settled it otherwise (ADR 0032, on the
+Debian-13 ARM64 build VM): the enumeration is healthy in the
+corrupted state - every name once, the raw stream and the
+getdents cross-check both - and the split sits one layer
+downstream, in the base `NSBundle`'s identifier deduplication
+plus its unguarded dealloc removal, triggered by the ten
+modules' shared empty `CFBundleIdentifier` (the 10.6
+`-Info.plist` merge into the GNUstep plist, ADR 0032).  The box
+measurement (the five-and-five enumerator, the known-bad-state
+caveat below) is thereby read as a box artifact, not the
+platform's record; the fix is project-level (the ten module
+GNUmakefiles suppress the auto-detected plist dependency), not a
+base change, and the instrument the verdict's "measure at the
+state" lesson called for is `test/resoundwalk` + `test/walkin.m`
+(built in CI, run non-fatally, the layer record in every run's
+log).  The verdict's content stands as the record of where the
+investigation stood on 2026-12-20.
 
 Two caveats stand.  First: the `NSDirectoryEnumerator`
 five-and-five measurement was taken on the agent box, whose
