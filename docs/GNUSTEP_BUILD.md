@@ -558,7 +558,12 @@ but the 1998 project shape did not survive the move to 3.2.6 -
   `NSPrincipalClass` (nine are `<Mod>Module`; EchoChamber carries no
   suffix) - what the 1998 Info lacked and 10.6 does not infer.  The
   `productSettingsXML` stays in the project file and is not used
-  once `INFOPLIST_FILE` is set.
+  once `INFOPLIST_FILE` is set.  The files live in the same
+  directories the GNUstep build reads, and gnustep-make's plist
+  auto-detection would pick the `<Mod>-Info.plist` form up for the
+  GNUstep `Info-gnustep.plist` merge - the module GNUmakefiles
+  therefore suppress that dependency (ADR 0032); xcodebuild is
+  unaffected (explicit `INFOPLIST_FILE`, no wildcard).
 - **The 1998 NIBs left the `Resources` phase** of the seven panel
   modules (the app bundle precedent, ADR 0022): the 1998 container
   (`classes.nib`/`objects.nib` directory) predates Interface Builder
@@ -774,7 +779,15 @@ load` dlopens the bundle executable; the classes register via the load
 callback).  The recipe for building each module as a gnustep-make
 bundle — with an explicit `NSPrincipalClass` in the generated
 `Resources/Info-gnustep.plist`, the executable at the bundle root, the
-bundle linking the SndKit chain itself — is **ADR 0020**.
+bundle linking the SndKit chain itself — is **ADR 0020**.  The
+generated Info stays the four `NOTE`/`NSExecutable`/`NSMainNibFile`/
+`NSPrincipalClass` keys: each module `GNUmakefile` suppresses
+gnustep-make's plist auto-detection (`GNUSTEP_PLIST_DEPEND =`),
+because the 10.6 line's `<Mod>-Info.plist` files (ADR 0030) sit in
+the same directory and the auto-detector would plmerge their shared
+empty `CFBundleIdentifier` into it - a key the pinned base's
+`NSBundle` uses to deduplicate bundles, with which five of the ten
+modules silently loaded the previous module's bundle (ADR 0032).
 
 **The Zero module unit (2026-11-17, first of the ten).**
 

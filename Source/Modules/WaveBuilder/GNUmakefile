@@ -78,3 +78,28 @@ WaveBuilder_BUNDLE_LIBS =	-lSndKit -lMKPerformSndMIDI \
 WaveBuilder_INSTALL_DIR =	$(GNUSTEP_LIBRARY)/Resound
 
 include $(GNUSTEP_MAKEFILES)/bundle.make
+
+# ADR 0030 (the 10.6 module line) added <Mod>-Info.plist to this
+# directory for xcodebuild's INFOPLIST_FILE.  gnustep-make's plist
+# auto-detection (Instance/rules.make: <x>Info.plist, Info-<x>.plist,
+# <x>-Info.plist, in that order) picks the same file up for the
+# GNUstep build and plmerge's it into the generated
+# Info-gnustep.plist, bringing the 10.6 file's keys - in particular
+# the empty CFBundleIdentifier - along.  All ten modules then carry
+# one and the same empty identifier, and libs-base's NSBundle
+# deduplicates by identifier (-initWithPath: returns the first
+# registered bundle for a duplicate identifier, and the discarded
+# copy's -dealloc removes the winner's _byIdentifier entry): every
+# other module silently resolves to the previous module's bundle
+# object (the 2026-12-17-onward CI corruption - five modules
+# duplicated, five missing; ADR 0032 documents the mechanism).
+#
+# Suppress the auto-detected dependency, restoring the pre-ADR-0030
+# generated Info (NOTE, NSExecutable, NSMainNibFile,
+# NSPrincipalClass - no CFBundleIdentifier: the state the 85 green
+# CI runs had).  The 10.6 line uses its file via an explicit
+# INFOPLIST_FILE and is unaffected.  The stamp string tracks the
+# dependency so a tree that built the merged plist regenerates the
+# clean one without a manual clean.
+GNUSTEP_PLIST_DEPEND =
+GNUSTEP_STAMP_STRING = $(PRINCIPAL_CLASS)-$(MAIN_MODEL_FILE)-$(GNUSTEP_PLIST_DEPEND)
