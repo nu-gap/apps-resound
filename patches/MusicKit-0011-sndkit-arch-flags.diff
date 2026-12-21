@@ -1,0 +1,13 @@
+diff --git a/MusicKit/Frameworks/SndKit/GNUmakefile.preamble.in b/MusicKit/Frameworks/SndKit/GNUmakefile.preamble.in
+index 15521a28..b11c6de6 100644
+--- a/MusicKit/Frameworks/SndKit/GNUmakefile.preamble.in
++++ b/MusicKit/Frameworks/SndKit/GNUmakefile.preamble.in
+@@ -27,7 +27,7 @@ LIBRARIES_DEPEND_UPON += -lMKPerformSndMIDI \
+ 			 -lgnustep-gui \
+ 			 @LIBS@
+ 
+-ADDITIONAL_FLAGS += @DEFS@ -msse
++ADDITIONAL_FLAGS += @DEFS@
+ 
+ ADDITIONAL_CPPFLAGS += @CPPFLAGS@
+ 

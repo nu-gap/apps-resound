@@ -4,13 +4,16 @@ This project carries small port patches for three pinned third-party
 codebases, all kept in `patches/`:
 
 - **leighsmith/MusicKit** (the SndKit source, vendored as the pinned
-  `third_party/MusicKit` submodule): seven fixes, three to build on modern
-  toolchains and non-x86 architectures and to run on machines with half-duplex
-  audio devices, three for runtime correctness of the recording, conversion
-  and pasteboard paths that the port exercises, and one that strips the
-  Xcode project file's stale VST plugin references (the macOS build path;
-  inert on the GNUstep build, which never reads the project file).  Applied
-  by `third_party/build-sndkit.sh` so the submodule stays pristine.
+  `third_party/MusicKit` submodule): eleven fixes - four to build on
+  modern toolchains and non-x86 architectures, one for running on
+  machines with half-duplex audio devices, four for runtime
+  correctness of the recording, conversion and pasteboard paths that
+  the port exercises (including the stream auto-stop deadlock), one
+  one-shot macOS hosttime diagnostic, and one that strips the Xcode
+  project file's stale VST plugin references (the macOS build path;
+  inert on the GNUstep build, which never reads the project file).
+  Applied by `third_party/build-sndkit.sh` so the submodule stays
+  pristine.
 - **the hermetic GNUstep stack** (pinned source commits, built into the CI
   prefix by `.github/workflows/build.yml`; there is no submodule — the CI
   fetches the trees, and the stack build step applies the patches to the fetch):
@@ -35,6 +38,10 @@ patch -p1 < patches/MusicKit-0004-streamrecorder-threshold.diff
 patch -p1 < patches/MusicKit-0005-sndconvert-resample-buffer.diff
 patch -p1 < patches/MusicKit-0006-snd-initwithdata-64bit-swap.diff
 patch -p1 < patches/MusicKit-0007-xcodeproj-vst-stale-refs.diff
+patch -p1 < patches/MusicKit-0008-sndkitconfig.diff
+patch -p1 < patches/MusicKit-0009-macosx-hosttime-diagnostic-once.diff
+patch -p1 < patches/MusicKit-0010-sndstreammanager-callback-stop.diff
+patch -p1 < patches/MusicKit-0011-sndkit-arch-flags.diff
 ```
 
 The GNUstep patches apply from the root of the fetched libs-gui tree
@@ -1041,6 +1048,65 @@ are clean on the GNUstep box.  An AddressSanitizer build
 of the harness *and* of SndKit runs the same iterations
 with no report.  The in-app audio test (`resoundaudio`:
 0 failures) is unchanged.
+
+---
+
+## 11. `SndKit/GNUmakefile.preamble.in`: the GNUstep build hard-codes the x86-only `-msse` (0011)
+
+**Upstream:** not yet submitted (proposed; when it lands,
+drop `patches/MusicKit-0011-sndkit-arch-flags.diff` on the
+submodule bump).  The flag enters the build only through the
+GNUstep path: `./configure` materializes the template into
+`GNUmakefile.preamble`, and gnustep-make passes
+`ADDITIONAL_FLAGS` to every compilation unit.  The macOS
+xcodeproj build (the 10.6 line) never reads the template, so
+it is unaffected either way — every architecture that line
+targets (i386, x86-64) has SSE1 in its baseline ISA.
+
+**Symptom.** A GNUstep build of SndKit on a non-x86
+architecture fails on every `.m` and `.c` of the framework:
+
+```
+gcc:   error: unrecognized command-line option ‘-msse’
+clang: error: unsupported option '-msse' for target
+        'aarch64-unknown-linux-gnu'
+```
+
+(both observed on the Debian 13 ARM64 build VM; the prefix
+build log of 2026-12-20 shows the clang form in the SndKit
+make step of `third_party/build-sndkit.sh`).  On x86-64 the
+same line is accepted and is a no-op — SSE1 is part of the
+x86-64 baseline and the compiler enables it unconditionally
+— so the x86-64 CI line (ubuntu-24.04, both jobs) never hit
+it.
+
+**Diagnosis.** The only SndKit code that actually uses SSE
+is `vDSP.c` (SSE2 vector math through
+`__attribute__((vector_size(16)))`), and two existing guards
+already fence it off from every build this project does:
+MusicKit-0001 wraps the whole file in
+`#if defined(__i386__) || defined(__x86_64__)`, and the
+sole caller (`SndAudioBuffer.m`) compiles its vDSP calls
+only under `__APPLE_CC__` (upstream's `__GNUC__` branch is
+commented out).  On a GNUstep build the flag's only role on
+x86-64 is to be a no-op, and on any other architecture it is
+a hard error.
+
+**Fix.** One line: drop `-msse` from the template.
+`build-sndkit.sh` applies the patch before `./configure`, so
+the materialized preamble no longer carries it; the
+generated flags are identical in effect on x86-64, and the
+framework compiles on aarch64.
+
+**Verification.** `git apply --check` against the pinned
+submodule (the absolute-path form `build-sndkit.sh` uses).
+On the VM, the 2026-12-21 full-prefix rebuild from the
+pinned sources reconfigured and rebuilt SndKit +
+MKPerformSndMIDI with the patch in place (`sndkit-rebuild.log`);
+the whole 2026-12-21 verification battery then ran against
+the rebuilt chain — `resoundaudio` 3/3 rc=0, the module and
+menu probes, the ADR 0032 fix verification — and exercises
+the rebuilt SndKit's audio, file-I/O and panel paths.
 
 ---
 
