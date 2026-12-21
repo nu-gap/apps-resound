@@ -374,6 +374,31 @@ jobs:
           find Source/Modules/Channel/Channel.rmod -maxdepth 3 | sort
           ls -la "$GNUSTEP_PREFIX/lib/GNUstep/Resound"
 
+      - name: Bundle identity probe (ADR 0032)
+        # The bundle-level regression gate for the 2026-12-17
+        # corruption, headless (test/bundlemini --check): every one
+        # of the ten installed rmod bundles must resolve to a
+        # distinct NSBundle object (the corruption was adjacent
+        # paths resolving to the previous bundle's object through
+        # the shared empty CFBundleIdentifier; ADR 0032), the Info
+        # parser must reproduce the on-disk NSPrincipalClass (a
+        # shared object would report the previous module's class),
+        # and the executable path must sit inside the bundle.  The
+        # resoundmenu probe below covers the same regression at the
+        # menu level (plus the lazy panel loads this step cannot
+        # see); this one is instant - no display, no audio, no app
+        # launch - and runs right after the install: fatal, without
+        # retry (nothing in it can flake).
+        run: |
+          set -ex
+          export GNUSTEP_CONFIG_FILE="$GNUSTEP_PREFIX/etc/GNUstep/GNUstep.conf"
+          . "$GNUSTEP_PREFIX/share/GNUstep/Makefiles/GNUstep.sh"
+          make -C test -j"$(nproc)"
+          TOOL=$(find test -type f -name bundlemini | head -n 1)
+          test -n "$TOOL"
+          export LD_LIBRARY_PATH="$GNUSTEP_PREFIX/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+          "$TOOL" --check "$GNUSTEP_PREFIX"/lib/GNUstep/Resound/*.rmod
+
       - name: Module load contract (Phase 3)
         # The ported modules, headless and fatal (test/resoundmodule;
         # the tool dispatches on the bundle's principal class, exactly
@@ -825,6 +850,40 @@ jobs:
           else
             echo "LOUD: probe Change Amplitude failed all 3 attempts"
             exit 1
+          fi
+
+      - name: Module load walk (diagnostic, non-fatal)
+        # The standing in-process instrument (test/resoundwalk +
+        # test/walkin, ADR 0031): the resoundmenu sequence plus the
+        # real app launch, with the walkin record - the raw
+        # enumeration stream, the getdents cross-check, one line
+        # per Module init (the class each bundle actually
+        # instantiated), one line per loadAModule: call, and the
+        # final menu/module record.  Non-fatal on purpose, like the
+        # launch check: it runs the full app under xvfb, so a
+        # display flake must not fail the build - but the log lands
+        # in every run, so the next module-load incident is one log
+        # read, not a week of probing (the ADR 0031 lesson).  The
+        # group count is asserted loudly without failing: the
+        # resoundmenu probe above is the gate, this is the record.
+        run: |
+          set -ex
+          export GNUSTEP_CONFIG_FILE="$GNUSTEP_PREFIX/etc/GNUstep/GNUstep.conf"
+          . "$GNUSTEP_PREFIX/share/GNUstep/Makefiles/GNUstep.sh"
+          make -C test -j"$(nproc)"
+          TOOL=$(find test -type f -name resoundwalk | head -n 1)
+          test -n "$TOOL"
+          export LD_LIBRARY_PATH="$GNUSTEP_PREFIX/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+          rc=0
+          timeout 120 xvfb-run -a bash -c 'openbox >/dev/null 2>&1 & sleep 1; exec "$0" "$@"' "$TOOL" Resound.app >walk.log 2>&1 || rc=$?
+          cat walk.log
+          if [ "$rc" -ne 0 ]; then
+            echo "walk rc=$rc (non-fatal: display-dependent)"
+          fi
+          groups=$(awk '/AFTER launch/{f=1} f' walk.log \
+            | awk '/^- \[(on|off)\] Modules/{m=1;next} m && /^  - /{c++;next} m && /^- /{exit} END{print c+0}')
+          if [ "$groups" != "11" ]; then
+            echo "LOUD: the after-launch Modules menu has $groups groups, expected 11 (non-fatal here; the resoundmenu probe is the gate)"
           fi
 
       - name: SndKit audio verification (Phase 5)
@@ -1672,6 +1731,31 @@ jobs:
           find Source/Modules/Channel/Channel.rmod -maxdepth 3 | sort
           ls -la "$GNUSTEP_PREFIX/lib/GNUstep/Resound"
 
+      - name: Bundle identity probe (ADR 0032)
+        # The bundle-level regression gate for the 2026-12-17
+        # corruption, headless (test/bundlemini --check): every one
+        # of the ten installed rmod bundles must resolve to a
+        # distinct NSBundle object (the corruption was adjacent
+        # paths resolving to the previous bundle's object through
+        # the shared empty CFBundleIdentifier; ADR 0032), the Info
+        # parser must reproduce the on-disk NSPrincipalClass (a
+        # shared object would report the previous module's class),
+        # and the executable path must sit inside the bundle.  The
+        # resoundmenu probe below covers the same regression at the
+        # menu level (plus the lazy panel loads this step cannot
+        # see); this one is instant - no display, no audio, no app
+        # launch - and runs right after the install: fatal, without
+        # retry (nothing in it can flake).
+        run: |
+          set -ex
+          export GNUSTEP_CONFIG_FILE="$GNUSTEP_PREFIX/etc/GNUstep/GNUstep.conf"
+          . "$GNUSTEP_PREFIX/share/GNUstep/Makefiles/GNUstep.sh"
+          make -C test -j"$(nproc)"
+          TOOL=$(find test -type f -name bundlemini | head -n 1)
+          test -n "$TOOL"
+          export LD_LIBRARY_PATH="$GNUSTEP_PREFIX/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+          "$TOOL" --check "$GNUSTEP_PREFIX"/lib/GNUstep/Resound/*.rmod
+
       - name: Module load contract (Phase 3)
         # The ported modules, headless and fatal (test/resoundmodule;
         # the tool dispatches on the bundle's principal class, exactly
@@ -2123,6 +2207,40 @@ jobs:
           else
             echo "LOUD: probe Change Amplitude failed all 3 attempts"
             exit 1
+          fi
+
+      - name: Module load walk (diagnostic, non-fatal)
+        # The standing in-process instrument (test/resoundwalk +
+        # test/walkin, ADR 0031): the resoundmenu sequence plus the
+        # real app launch, with the walkin record - the raw
+        # enumeration stream, the getdents cross-check, one line
+        # per Module init (the class each bundle actually
+        # instantiated), one line per loadAModule: call, and the
+        # final menu/module record.  Non-fatal on purpose, like the
+        # launch check: it runs the full app under xvfb, so a
+        # display flake must not fail the build - but the log lands
+        # in every run, so the next module-load incident is one log
+        # read, not a week of probing (the ADR 0031 lesson).  The
+        # group count is asserted loudly without failing: the
+        # resoundmenu probe above is the gate, this is the record.
+        run: |
+          set -ex
+          export GNUSTEP_CONFIG_FILE="$GNUSTEP_PREFIX/etc/GNUstep/GNUstep.conf"
+          . "$GNUSTEP_PREFIX/share/GNUstep/Makefiles/GNUstep.sh"
+          make -C test -j"$(nproc)"
+          TOOL=$(find test -type f -name resoundwalk | head -n 1)
+          test -n "$TOOL"
+          export LD_LIBRARY_PATH="$GNUSTEP_PREFIX/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+          rc=0
+          timeout 120 xvfb-run -a bash -c 'openbox >/dev/null 2>&1 & sleep 1; exec "$0" "$@"' "$TOOL" Resound.app >walk.log 2>&1 || rc=$?
+          cat walk.log
+          if [ "$rc" -ne 0 ]; then
+            echo "walk rc=$rc (non-fatal: display-dependent)"
+          fi
+          groups=$(awk '/AFTER launch/{f=1} f' walk.log \
+            | awk '/^- \[(on|off)\] Modules/{m=1;next} m && /^  - /{c++;next} m && /^- /{exit} END{print c+0}')
+          if [ "$groups" != "11" ]; then
+            echo "LOUD: the after-launch Modules menu has $groups groups, expected 11 (non-fatal here; the resoundmenu probe is the gate)"
           fi
 
       - name: SndKit audio verification (Phase 5)

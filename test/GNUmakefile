@@ -99,7 +99,7 @@ include $(GNUSTEP_MAKEFILES)/common.make
 
 GNUSTEP_INSTALLATION_DOMAIN =	SYSTEM
 
-TOOL_NAME = sndsmoke resoundio resoundnib resoundaudio resoundmodule resoundmenu
+TOOL_NAME = sndsmoke resoundio resoundnib resoundaudio resoundmodule resoundmenu resoundwalk bundlemini
 
 sndsmoke_OBJC_FILES = sndsmoke.m
 
@@ -218,6 +218,58 @@ resoundmenu_C_FILES = ../Source/fft.c
 
 resoundmenu_TOOL_LIBS = -lSndKit -lMKPerformSndMIDI \
                         -lgnustep-gui -lgnustep-base -lstdc++ -lm
+
+# The walk diagnostic (local only, never a CI gate): the resoundmenu
+# sequence with the walkin instrumentation layer (test/walkin.m)
+# compiled in - it measures the module load in the app process (the
+# raw enumeration stream, the per-call record, the instance record).
+resoundwalk_OBJC_FILES = resoundwalk.m \
+	walkin.m \
+	../Source/ResoundNibs.m \
+	../Source/Extra.m \
+	../Source/ModuleMenuNode.m \
+	../Source/Sound-ResoundSound.m \
+	../Source/SoundDocumentTable.m \
+	../Source/FileController.m \
+	../Source/ResoundScrollView.m \
+	../Source/ResoundMissingClasses.m \
+	../Source/SoundManager.m \
+	../Source/MiscVolumeMeter.m \
+	../Source/ResoundMiscVolumeMeter.m \
+	../Source/MiscSoundTracker.m \
+	../Source/ConsoleManager.m \
+	../Source/MiscSoundView.m \
+	../Source/MiscSoundViewRuler.m \
+	../Source/ResoundMiscSoundView.m \
+	../Source/AttributesInspector.m \
+	../Source/EditController.m \
+	../Source/InfoStringInspector.m \
+	../Source/InspectorManager.m \
+	../Source/MarksInspector.m \
+	../Source/Module.m \
+	../Source/ModuleController.m \
+	../Source/ModuleSound.m \
+	../Source/ModuleSoundView.m \
+	../Source/PreferencesManager.m \
+	../Source/SelectionInspector.m \
+	../Source/VolumeController.m \
+	../Source/ZoomInspector.m
+
+resoundwalk_C_FILES = ../Source/fft.c
+
+resoundwalk_TOOL_LIBS = -lSndKit -lMKPerformSndMIDI \
+                        -lgnustep-gui -lgnustep-base -lstdc++ -lm
+
+# The NSBundle side of the module load with none of the app's state
+# (no NSApplication, no nibs, no audio): --check is the CI probe
+# (the ADR 0032 regression gate: distinct bundle objects, parser
+# fidelity, the executable inside the bundle), the no-flag and map
+# modes are the 2026-12-21 local diagnosis of the 2026-12-17-onward
+# CI corruption.
+bundlemini_OBJC_FILES = bundlemini.m
+
+bundlemini_TOOL_LIBS = -lSndKit -lMKPerformSndMIDI \
+                       -lgnustep-gui -lgnustep-base -lstdc++ -lm
 
 # The contract tests compile the category straight from the app tree;
 # its header is needed for the quoted import in resoundio.m.
