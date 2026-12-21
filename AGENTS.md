@@ -25,7 +25,9 @@ GNUstep app layout):
   `third_party/build-sndkit.sh` builds + installs it
 - `patches/` — port patches for the pinned third-party code
 - `test/` — the test tools (`sndsmoke`, `resoundio`, `resoundnib`,
-  `resoundaudio`, `resoundmodule`, `resoundmenu`) + `Tone.wav`
+  `resoundaudio`, `resoundmodule`, `resoundmenu`, plus the
+  module-load diagnostics `resoundwalk` and `bundlemini`) +
+  `Tone.wav`
 - `docs/` — `RESOUND_SNDKIT_PLAN.md` (port checklist),
   `GNUSTEP_BUILD.md` (every build recipe), `UPSTREAM_PATCHES.md`
   (diagnosis per patch), `README_SCREENSHOT.md`, `adrs/`
@@ -46,93 +48,78 @@ GNUstep app layout):
 - Work in small units, each verified by build/tests before committing
   (ADR 0004): one commit per verified unit.
 
-## Building locally (this box: a NextBSD 27 ARM64 VM under UTM)
+## Building locally (the agent box is read-only; the build machine is the VM)
 
-The agent box is a NextBSD 27 ARM64 VM (macOS-like userland, home
-`/Local/Users/opencode`, no `/home`, no native compiler toolchain).
-`opencode` runs natively in the userland (a linux ELF through the
-Linuxulator — the v2 background-service futex bug was fixed upstream
-in NextBSD, so the plain TUI works; no `--standalone` workaround).
-Everything *built* — the GNUstep build, the test tools, the 8377
-channel server, xvfb — runs in the Devuan 6 "excalibur" compat root
-`/compat/linux` (glibc 2.41; the CI system-dependency set, see
-`docs/GNUSTEP_BUILD.md`, is installed there; `opencode` is in
-`wheel`/`admin`, root via `sudo -S`).
+The agent box is a NextBSD 27 ARM64 VM under UTM (macOS-like
+userland, home `/Local/Users/opencode`, no `/home`, no native
+compiler toolchain).  `opencode` runs natively in the userland (a
+linux ELF through the Linuxulator — the v2 background-service futex
+bug was fixed upstream in NextBSD, so the plain TUI works; no
+`--standalone` workaround).  Its Devuan 6 compat root
+`/compat/linux` is **dead** (2026-12-20: orphaned limbo directory
+entries; the chroot no longer works and nothing gets built
+there).  The working tree lives on the NextBSD disk (ADR 0028) and
+is still *visible* from the userland through `/compat/linux/...` —
+the repo is worked there, but every build and test runs on the
+build VM below.
 
-The working tree lives **inside the rootfs** (ADR 0028): the root
-is a directory on the NextBSD disk, on the ZFS dataset the 12-15
-box rebuild left intact (`/Local` and the rootfs both survived;
-the `private/tmp` dataset — what `/tmp` is — went with the rebuild
-and took the old `/tmp` tree with it).  Nothing the agent needs
-is in `/tmp` any more (plain scratch space).  The paths:
+**The build VM** (user-provisioned 2026-12-20/21): a Debian 13
+(trixie) ARM64 VM, `opencode@192.168.178.185`, home
+`/home/opencode`:
 
-- `/home/opencode/Development/apps-resound` — the repo (userland
-  view: `/compat/linux/home/opencode/Development/apps-resound`)
-- `/home/opencode/gnustep` — the GNUstep prefix (libobjc2,
-  gnustep-make, base 1.31.1, gui 0.32, SndKit + MKPerformSndMIDI
-  built with MusicKit-0010; its `GNUstep.conf` addresses
-  `/home/opencode/gnustep`)
-- `/home/opencode/tmp-mac` — the 10.6 channel files
-- `/home/opencode/{build,gate,chan}-vm.sh`, `needs.sh`,
-  `audio-node-shim.{c,so}` + `shim.map` — the in-root recipes, the
-  prefix-closure checker and the gate shim
+- `~/resound` — the repository checkout (kept current from the
+  agent-box tree by `git diff <base>..HEAD` + `git apply`, then
+  rebuilt); its `third_party/MusicKit` working tree carries the
+  applied `patches/MusicKit-*.diff` plus build artifacts after a
+  SndKit build — expected, never committed (pristine again: `git -C
+  third_party/MusicKit checkout -- . && git -C third_party/MusicKit
+  clean -fdx`).
+- `~/gnustep` — the GNUstep prefix, built from the
+  `~/gnustep-sources/<name>-<full-sha>/` trees at the CI's pinned
+  SHAs (tools-make 4e31a031, libs-back bbcc3de7, libs-base
+  5bda5222, libs-gui 8f804fd5, libobjc2 c9f4002a) plus the SndKit +
+  MKPerformSndMIDI chain (`third_party/build-sndkit.sh`, idempotent).
+  Its `GNUstep.conf` addresses `~/gnustep`.
+- `~/exp/` — probe and gate logs.
+- `~/vm-gate-full.sh` — the full CI-equivalent gate: app build,
+  the ten modules + an installed-plist cleanliness check,
+  `make -C test`, then `sndsmoke`, `resoundio`, `resoundnib
+  --check`, `resoundmodule` ×10, `bundlemini --check` (ADR 0032),
+  `resoundmenu` ×3, `resoundwalk` (non-fatal record) and
+  `resoundaudio` — the display steps under `xvfb-run -a` +
+  openbox.  Run it after any change that should be trusted:
+  `ssh opencode@192.168.178.185 'bash ~/vm-gate-full.sh'`.
+- The VM carries a virtual sound card (two ALSA devices):
+  `resoundaudio` runs the **with-device** branch there — the
+  branch CI (no runner device) never exercises — so the VM is
+  also that branch's coverage.  No device shim needed.
 
-(The rootfs `opencode` user is the same uid 5002 as the userland
-user, so files made on one side are usable on the other.  No home
-symlinks exist any more — the tree is reached via `/compat/linux/...`.)
+The run boilerplate (what `vm-gate-full.sh` sources; the prefix
+libraries have no rpath and resolve only through the environment):
 
-Disaster recovery (a full box rebuild, not a reboot): the home tars
-`~/opencode/prefix-backup.tar.gz` + `channel-backup.tar.gz` plus a
-fresh clone — a copy of both is kept on the Pi under
-`~/opencode-backups/` (refresh them after big prefix/channel
-changes).
+    export HOME=/home/opencode
+    export GNUSTEP_CONFIG_FILE=$HOME/gnustep/etc/GNUstep/GNUstep.conf
+    . $HOME/gnustep/share/GNUstep/Makefiles/GNUstep.sh
+    export LD_LIBRARY_PATH=$HOME/gnustep/lib
+    export GNUSTEP_INSTALLATION_DOMAIN=SYSTEM
+    cd $HOME/resound
 
-In-root recipes (they source the prefix `GNUstep.sh`, export
-`GNUSTEP_CONFIG_FILE` + `LD_LIBRARY_PATH` — the prefix libraries have
-no rpath and resolve only through the environment — then work in the
-repo), invoked from the NextBSD side:
+(a fresh shell has no pre-existing `LD_LIBRARY_PATH`;
+`vm-gate-full.sh` appends one if there is one).
 
-    echo <pw> | sudo -S chroot /compat/linux \
-      /bin/bash /home/opencode/build-vm.sh
+`~/resound/Resound.app/Resound` needs a display (xvfb above);
+the user-facing desktop path is separate work.  Access: plain
+`ssh opencode@192.168.178.185` from the userland; root via `sudo`
+(the password lives in `~/vm-pw` **on the VM** — never echo it,
+never copy it into the repository).  **Never inline `$VAR` or `~`
+in remote commands** — the ssh layer rewrites them; serve a
+script file instead and run it.
 
-- `build-vm.sh` — `make -f GNUmakefile`, in-tree: Resound.app + obj/.
-  Prerequisite: the SndKit chain in the prefix
-  (`third_party/build-sndkit.sh`, idempotent, in-root).
-- `gate-vm.sh` — `make -C test` + the ten module builds, then the
-  six tools: `sndsmoke`, `resoundio`, `resoundmodule` (all ten
-  modules, fatal like CI), `resoundnib --check` headless;
-  `resoundaudio`, `resoundnib --load` and the `resoundmenu` probe
-  under xvfb, with the no-device isolation below.
-- `chan-vm.sh` — the 8377 channel server (in-root python3, serving
-  `/home/opencode/tmp-mac`).
-- `./Resound.app/Resound` needs a display — the user-facing desktop
-  path (NextBSD GNUstep via pkg) is separate work; the agent builds
-  and gates headless in the root.
-
-**No-device isolation for the gate.**  The UTM guest has a virtual
-soundcard: its `/dev/dsp` + `/dev/mixer*` nodes live in the rootfs's
-shared `/dev`, and the alsa config (`/etc/alsa/conf.d` symlinks the
-`50-oss` fragment; a hand-written `/etc/asound.conf` routes the
-default to it) would hand PortAudio a working device and switch
-`resoundaudio` to the with-device branch CI (no runner device) never
-exercises.  `gate-vm.sh` therefore neutralises both sides,
-reversibly:
-
-- `LD_PRELOAD=/home/opencode/audio-node-shim.so` (built from
-  `audio-node-shim.c` + `shim.map` beside it) makes the gate
-  processes see no audio nodes.  The version tags in `shim.map` must
-  match the callers' references (libasound and PortAudio reference
-  `open@GLIBC_2.17` / `fopen@GLIBC_2.17`): glibc versioned symbols
-  only bind to definitions carrying the same tag, and callers built
-  with LFS go through `open64`/`fopen` internally.
-- `/etc/asound.conf` is renamed `.gate-disabled`, and
-  `/etc/alsa/conf.d/50-oss.conf` (a `libasound2-plugins` symlink)
-  replaced by an empty file — `pcm.oss` must not be openable, or the
-  phantom survives (a missing fragment file kills the whole config
-  load, which makes `Pa_Initialize` fail outright).
-- If a process in the root should use the UTM card again (e.g. a
-  user-facing app run), restore both; a PortAudio-only client still
-  gets the card through the OSS hostapi either way.
+The gate runs the device-present reality: the VM's virtual sound
+card is *wanted* (the with-device branch is what the VM adds over
+CI).  The agent-box no-device shim (`audio-node-shim.so`, the
+`/etc/asound.conf` rename) was a recipe for the dead rootfs and is
+gone with it.
 
 ## CI (`.github/workflows/build.yml`)
 
@@ -142,13 +129,16 @@ reversibly:
   cached via `GNUSTEP_STACK_REV`; bump it when the pinned commits or
   the `patches/GNUstep-*.diff` change.
 - Fatal gates: sndsmoke, resoundio, app build, all ten module builds +
-  the `resoundmodule` contract, the `resoundmenu` probes (3 retries
-  each), `resoundaudio` (3 retries, xvfb + openbox), `resoundnib
-  --check`.
-- Non-fatal: the 10 s launch check, and the screenshot capture, which
-  publishes to the `screenshot` branch the README links (excluded from
-  the push trigger).  A changed UI updates the published shot on the
-  next CI run — never capture it by hand.
+  the `resoundmodule` contract, the bundle-identity probe
+  (`bundlemini --check`, ADR 0032 — headless, no retry), the
+  `resoundmenu` probes (3 retries each), `resoundaudio` (3 retries,
+  xvfb + openbox), `resoundnib --check`.
+- Non-fatal: the module-load walk (`resoundwalk` + `walkin`, the
+  ADR 0031 standing instrument — the full layer record in every
+  run's log), the 10 s launch check, and the screenshot capture,
+  which publishes to the `screenshot` branch the README links
+  (excluded from the push trigger).  A changed UI updates the
+  published shot on the next CI run — never capture it by hand.
 
 ## The macOS 10.6 line
 
@@ -167,24 +157,22 @@ reversibly:
   MacBook (its `uname -m` says x86_64 and that is normal — do
   not doubt it).  Xcode 3.2.6 / gcc 4.2.1; the checkout is
   `~/work/resound-1998`.  **The machine has no git binary**:
-  source changes go over the 8377 channel — an in-root
-  `python3 -m http.server 8377` on the agent box serving
-  `/home/opencode/tmp-mac` (start it with
-  `/home/opencode/chan-vm.sh`), and the machine curls the files in.
+  source changes go over the 8377 channel — a `python3 -m
+  http.server 8377` serving the channel files, and the machine
+  curls the files in.  **Status: offline** (2026-12-21): the
+  channel server ran in the dead compat root, so neither 10.6
+  target is reachable from the agent box until the channel is
+  re-provisioned (user); the in-repo xcodeproj/gorm work is
+  unaffected and stays buildable on the 10.6 side.
   The ssh helpers (`macssh.py` text, `macbin.py` raw bytes — they
   carry the machine credentials, so never copy them into the
-  repository) live in `/home/opencode/tmp-mac` (pending-work notes:
-  `NOTES.md` there); if the server is not running (it is a process
-  and dies with the box — the files do not need recovering), start
-  it:
-
-  ```sh
-  nohup sh -c 'echo <pw> | sudo -S chroot /compat/linux \
-    /bin/bash /home/opencode/chan-vm.sh' >/dev/null 2>&1 &
-  ```
-
-  (NextBSD has no bash binary, only /bin/sh — use sh on the
-  userland side; /bin/bash is only inside the compat root.)
+  repository) live in the channel tree (`/home/opencode/tmp-mac` in
+  the dead rootfs; the channel files themselves are plain files and
+  need no recovering) — the pending-work notes are `NOTES.md`
+  there.  The former start recipe was an in-root
+  `python3 -m http.server 8377` (`chan-vm.sh`); with the rootfs
+  dead it cannot run, and the re-provisioned channel (wherever the
+  server ends up) gets its recipe here.
 
   The channel clients hardcode the agent host — retarget it on a
   LAN change (192.168.2.171 while at home; it moves on travel).
@@ -229,16 +217,15 @@ reversibly:
   source-only MusicKit change (a new `patches/MusicKit-*.diff`, a
   submodule bump) therefore keeps the stale frameworks — rebuild them
   explicitly after touching MusicKit.
-- The prefix was built on a Debian **bookworm** system, so its
-  libraries NEED bookworm-versioned runtimes (ICU 72, ffmpeg 5.1:
-  avcodec59/avutil57/avformat59/swresample4/swscale6, libao4).  The
-  compat root is trixie (ICU 76, ffmpeg 7): the bookworm versions are
-  installed side-by-side from the Debian bookworm archive, which stays
-  in `/etc/apt/sources.list.d/bookworm-debian.list`.  Verify the
-  closure with `/home/opencode/needs.sh`; a bare `ldd` additionally
-  lists the prefix-internal libraries (base/gui/objc) — those resolve
-  only through `LD_LIBRARY_PATH`, which is the intended no-rpath
-  design, not a problem.
+- The build-VM prefix was built on **trixie** (Debian 13), so its
+  libraries NEED the trixie runtimes present there — and a prefix
+  rebuilt on another release would move with the host, so any such
+  rebuild gets an `ldd` closure check in the VM first.  A bare
+  `ldd` additionally lists the prefix-internal libraries
+  (base/gui/objc): those resolve only through `LD_LIBRARY_PATH`,
+  the intended no-rpath design, not a problem.  (The
+  bookworm-built agent-box prefix, which needed bookworm sonames
+  side-by-side in the trixie root, is gone with the dead rootfs.)
 
 ## Documentation and ADRs
 
