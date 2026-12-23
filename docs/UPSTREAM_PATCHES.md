@@ -50,9 +50,7 @@ first, so a stale patch fails the build before it half-applies):
 
 ```sh
 cd libs-gui-8f804fd520c60800961e0bee072066f4bbadca94
-patch -p1 --dry-run < ../GNUstep-0002-nspasteboard-retained-wrapper-map.diff
 patch -p1 --dry-run < ../GNUstep-0003-gsnibcontainer-deterministic-serialization.diff
-patch -p1 < ../GNUstep-0002-nspasteboard-retained-wrapper-map.diff
 patch -p1 < ../GNUstep-0003-gsnibcontainer-deterministic-serialization.diff
 ```
 
@@ -1220,33 +1218,35 @@ issue lands.
 The CI builds a hermetic GNUstep stack from pinned source commits into its own
 prefix (`.github/workflows/build.yml`: libobjc2 `c9f4002a`, gnustep-make
 `4e31a03…`, gnustep-base `5bda5222`, gnustep-gui `8f804fd5…`, gnustep-back
-`bbcc3de7…`).  One lifetime-semantics fix in **gnustep-gui** (G2) is required
-for Resound's 1998 code to run safely, and a second (G3),
-serialization-determinism, makes the port's `.gorm` conversion
-reproducible.  Resound's 1998 sources must stay byte-identical (except forced
-platform mappings), so anything a 1998 ownership pattern needs has to come from
-the framework — hence patches, applied by the stack build step, with
-`GNUSTEP_STACK_REV` bumped to `"4"` (2026-11-11: the retired G1 lifetime fix of
-the earlier rev left the stack).  (`third_party/build-sndkit.sh` deliberately
-picks up only `MusicKit-*.diff`, so the three patch families in `patches/` do
-not interfere.)
+`bbcc3de7…`).  One fix in **gnustep-gui** (G3, serialization-determinism)
+makes the port's `.gorm` conversion reproducible and is the only patch the
+stack build applies.  Resound's 1998 sources must stay byte-identical (except
+forced platform mappings), so anything a 1998 ownership pattern needs has to
+come from the framework — hence patches, applied by the stack build step,
+with `GNUSTEP_STACK_REV` bumped to `"5"` (2026-12-23: the retired G2
+pasteboard-lifetime fix left the stack, ADR 0033; 2026-11-11: the retired G1
+`NSWindow`-lifetime fix left it first).  (`third_party/build-sndkit.sh`
+deliberately picks up only `MusicKit-*.diff`, so the patch families in
+`patches/` do not interfere.)
 
 The lifetime fix (G2) was developed against the pinned gnustep-gui on the
 aarch64 dev machine with a throwaway probe (`MiscSoundView` /
 `MiscSoundViewRuler` / `ResoundMiscSoundView` in a real window, exactly the
 app's view chain, plus Resound's 1998 pasteboard cut/copy flow) and submitted
 upstream on 2026-11-09 as libs-gui issue #1029 (referenced in its section
-below); when it lands, drop the corresponding patch on the next stack pin bump
-(and bump `GNUSTEP_STACK_REV`).  A second lifetime fix (G1, the `NSWindow`
-released-when-closed default) was likewise submitted as issue #1028 and
-**retired 2026-11-11**: the maintainer declined the change, and a full audit of
-the app's built 1998 sources shows nothing the build compiles needs it (see the
-G1 section).  The determinism fix (G3) was developed against the same pinned
-tree with a differential conversion of the app's 1998 nibs (convert the same
-source twice, compare bytes) and submitted upstream on 2026-11-10 (libs-gui
-#1032, the converter half as apps-gorm #105); #1032 was closed by the maintainer
-as not relevant (see the G3 section), the patch stays in the stack.  All three
-were verified on the hermetic stack (see *Verification* below).
+below); the issue was **closed 2026-11-14** with the reproducer dismissed as
+buggy client code, and the 2026-12-23 audit (ADR 0033) found nothing in the
+port that needs the fix - the patch was **retired 2026-12-23** (see the G2
+section).  A second lifetime fix (G1, the `NSWindow` released-when-closed
+default) was likewise submitted as issue #1028 and **retired 2026-11-11**: the
+maintainer declined the change, and a full audit of the app's built 1998
+sources shows nothing the build compiles needs it (see the G1 section).  The
+determinism fix (G3) was developed against the same pinned tree with a
+differential conversion of the app's 1998 nibs (convert the same source twice,
+compare bytes) and submitted upstream on 2026-11-10 (libs-gui #1032, the
+converter half as apps-gorm #105); #1032 was closed by the maintainer as not
+relevant (see the G3 section), the patch stays in the stack.  All three were
+verified on the hermetic stack (see *Verification* below).
 
 ## G1. `NSWindow`: `isReleasedWhenClosed` defaults to NO — **retired 2026-11-11**
 
@@ -1306,7 +1306,7 @@ the modern `alloc` + `close` + `release` pattern, which no path of the compiled
 1998 app uses — and it leaves the retirement unchanged: the no-G1 stack is what
 ships.
 
-## G2. `NSPasteboard`: retain the wrapper in the name→pasteboard map (patch `GNUstep-0002-nspasteboard-retained-wrapper-map.diff`)
+## G2. `NSPasteboard`: retain the wrapper in the name→pasteboard map (patch `GNUstep-0002-nspasteboard-retained-wrapper-map.diff`) — **retired 2026-12-23**
 
 **Submitted upstream:** gnustep/libs-gui issue [#1029](https://github.com/gnustep/libs-gui/issues/1029) (2026-11-09), carrying this section verbatim.
 
@@ -1399,6 +1399,124 @@ API changes.
      }
  }
 ```
+
+**Upstream status (final, 2026-11-14): closed, un-merged.**  The
+11-13 reply posted the re-used-across-the-pool crasher with its A/B
+and build appendix; rfm the same day: *"Frankly no, I don't understand
+what it's saying. It's very long winded … Also, the example it gives
+is just buggy code, using pb after it was released at the end of the
+@autorelease block. Even a simple stack trace from gdb would be more
+informative."*  And fredkiefer 2026-11-14, closing the issue: *"I
+think, we should probably stop here. As Richard already pointed out
+the way the AI was able to reproduce the issue was by writing invalid
+code. The only way to protect from that would be full ARC support, in
+which case `pb` would be `nil` in the second usage. I cannot tell
+whether there is similar wrong code in Resound.app, then the right
+thing to do is fix that, or whether there is an actual unreleased issue
+in the GNUstep gui code."*
+
+**The reproducer (the one the thread was about).**  The §2 program
+from the 2026-11-13 reply, verbatim — a demonstration of the *client*
+UAF (it keeps the unretained wrapper across the pool boundary and
+re-uses it; under ARC the second use would be `nil`), not a GNUstep
+regression test:
+
+```objc
+#import <AppKit/AppKit.h>
+#import <Foundation/Foundation.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+int main (int argc, const char* argv[])
+    {
+    [NSApplication sharedApplication];
+    NSString* type = @"org.gnu.gnustep.resound.test";
+    NSData* payload = [@"probe-payload-0123456789"
+        dataUsingEncoding: NSASCIIStringEncoding];
+
+    NSPasteboard* pb;
+
+    /* fetch + use, inside the creating pool */
+    @autoreleasepool
+        {
+        pb = [NSPasteboard generalPasteboard];
+        [pb declareTypes: [NSArray arrayWithObject: type] owner: nil];
+        [pb setData: payload forType: type];
+        printf ("in-pool:   pb=%p cc=%d\n", (void*) pb, [pb changeCount]);
+        }
+    /* the pool that created pb has now drained: with the non-retained
+       registry, the wrapper is gone now, and its DO target proxy was
+       released by its -dealloc with it */
+
+    /* ambient heap traffic, emulating the application: the freed
+       chunks get re-used and scribbled */
+    for (int i = 0; i < 4000; i++)
+        {
+        size_t sizes[] = { 32, 48, 56, 64, 96, 128, 192, 256,
+                            384, 512, 1024, 2048, 4096, 8192 };
+        char* p = malloc (sizes[i % 14]);
+        memset (p, 0xAB, sizes[i % 14]);
+        free (p);
+        }
+
+    /* re-use across the pool boundary */
+    {
+    NSAutoreleasePool* p = [NSAutoreleasePool new];
+    printf ("post-pool: pb=%p cc=%d\n", (void*) pb, [pb changeCount]);
+    [pb dataForType: type];
+    [p drain];
+    }
+
+    printf ("exit-0\n");
+    return 0;
+    }
+```
+
+**Retired 2026-12-23 (ADR 0033).**  The question left open by the
+closure - *is there similar wrong code in Resound.app?* - was audited
+on the Debian-13 ARM64 build VM against the pinned `8f804fd5`:
+
+- **Static audit** of everything the build compiles (the 1998
+  `Source/` tree, SndKit, the test tools): no `NSPasteboard`
+  reference survives an autorelease-pool drain.  Every fetch
+  (`generalPasteboard`, `pasteboardWithUniqueName`,
+  `pasteboardWithName:`) is a short-lived local used within one
+  synchronous method call; no ivar stores a wrapper or its DO
+  `target` proxy; the 1998 paste-bug machinery that *does* retain
+  (the `ResoundMiscSoundView` `cut:`/`copy:`/
+  `checkForCurrentDataOnPasteboard`/`pasteboardChangedOwner:` block,
+  `invalidatePasteboard`, the `NSPasteboard(ChangeOwn)` category)
+  sits inside `#ifdef PASTE_BUG`, which the port does not define;
+  SndKit's `copy:`/`cut:`/`paste:`/`mouseDragged:`/`-dealloc` fetch
+  fresh locals per call and cache only the sound data and the change
+  count, never the wrapper.  Fred's first branch - "similar wrong
+  code in Resound.app" - is false.
+- **The reproducer A/B**: the program above crashes **15/15** against
+  a pristine pinned gui (a SIGSEGV in the post-pool dispatch - under
+  gdb, `objc_msgSend_stret` called from the reproducer's post-drain
+  line) and **15/15 clean** against the one-line registry-retain gui
+  (the wrapper pointer is identical in- and post-pool, `exit-0`).
+  rfm was right, and the patch demonstrably fixes exactly that
+  client pattern.
+- **The full gate, no patches**: the CI-equivalent gate against a
+  hermetic prefix with **no** GNUstep patches at all is all-green -
+  app build, the ten modules, `sndsmoke`, `resoundio`,
+  `resoundnib --check`, `resoundmodule` 10/10 (the Mix cases run the
+  *real* general pasteboard through the auto-launched `gpbs`: write,
+  type check, paste, the 1998 DSP arithmetic), `bundlemini --check`,
+  `resoundmenu` 3/3, `resoundwalk`, `resoundaudio`.  A bug-free
+  client - which is what the compiled 1998 code is - never observes
+  the too-early release, so Fred's second branch - "an actual
+  unreleased issue in the GNUstep gui" - is not established for
+  anything this project ships.
+
+The pattern the patch protects therefore does not exist in the
+compiled port, and the patch is removed from `patches/`: the CI
+stack build applies `GNUstep-0003` only, and `GNUSTEP_STACK_REV`
+moves to `"5"` (clang job) / `"g5"` (gcc job).  Nothing in the app,
+SndKit, or the test tools changes.  The issue stays closed as found;
+no upstream follow-up was filed.
 
 ## G3. `GSNibContainer`: serialize the top-level collections in canonical order (patch `GNUstep-0003-gsnibcontainer-deterministic-serialization.diff`)
 

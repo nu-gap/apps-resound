@@ -21,7 +21,7 @@ by NNNN** rather than deleted.
 | [0007](0007-fatal-headless-gates.md) | Three fatal headless gates in CI (`sndsmoke`, `resoundio`, `resoundnib --check`) | accepted |
 | [0008](0008-convert-nibs-to-gorm.md) | Convert every NIB to `.gorm`; keep the 1998 folders side by side | accepted |
 | [0009](0009-platform-aware-nib-loading.md) | Load nibs by logical name, resolving per platform (`ResoundNibs`) | accepted |
-| [0010](0010-port-patches-for-pinned-deps.md) | Carry small port patches against the pinned dependencies | accepted |
+| [0010](0010-port-patches-for-pinned-deps.md) | Carry small port patches against the pinned dependencies (the closed-without-merging rule is refined by 0033: it applies where the port needs the change - G3; a patch nothing in the port triggers is retired) | accepted (refined by 0033) |
 | [0011](0011-deterministic-gorm-conversion.md) | Make the `.gorm` conversion deterministic (runtime serialization + converter walk) | accepted |
 | [0012](0012-main-menu-renamed-to-nsmenu.md) | Rename the legacy main menu to `NSMenu` on conversion | accepted |
 | [0013](0013-native-soundfile-readers.md) | Read sound files with the native SndKit/libsndfile readers, not the legacy readers | accepted |
@@ -44,6 +44,7 @@ by NNNN** rather than deleted.
 | [0030](0030-module-106-native-bundle-targets.md) | The 10.6 module line: ten native bundle targets (`rmod`, explicit `NSPrincipalClass` via a per-module `Info.plist`); the 1998 pre-IB-2 NIBs stay in the tree but out of the 10.6 bundle; host-provided classes stay a load-time contract; the module NIB ladder resolves at runtime (supersedes ADR 0022's compile-time selection for the module line) | accepted |
 | [0031](0031-module-load-guard-and-trace.md) | Module load: the 1998 uninitialised `moduleController` read (a real latent defect); the guard was tried and is **reverted** (the 2026-12-19 CI segfault - the install tips the crash in the corrupted-heap windows where the unassisted 1998 code completes), the load-sequence trace was built, tested and rejected, and the 2026-12-17 five-and-five corruption is settled as the base `NSDirectoryEnumerator` (branch 1: the enumeration split - the fix, a GNUstep Base change, is in progress) | accepted (guard reverted; the mechanism verdict is superseded by ADR 0032) |
 | [0032](0032-module-identifier-collision.md) | Module bundles: the 2026-12-17 red was the 10.6 `-Info.plist` files (ADR 0030) picked up by gnustep-make's plist auto-detection and plmerge'd into the GNUstep `Info-gnustep.plist` with their shared empty `CFBundleIdentifier`, which the pinned base's `NSBundle` deduplicates into five-pair object sharing (the base's unguarded dealloc removal is the enabler, recorded not patched); the ten module GNUmakefiles suppress the auto-detected dependency, restoring the 85-green four-key plist | accepted |
+| [0033](0033-retire-gnustep-0002-pasteboard-retain.md) | GNUstep-0002 (libs-gui #1029, the pasteboard wrapper retain) is retired: the thread's reproducer was buggy client code (rfm), the audit found no compiled path that holds a wrapper across a pool drain (Fred's first branch is false), and the full gate against a no-patch stack is green (his second branch not established) - the patch protects code the port does not have; GNUstep-0003 stays (ADR 0011) | accepted |
 
 ## How the ADRs relate to the other documents
 

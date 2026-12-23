@@ -73,7 +73,8 @@ jobs:
     env:
       # Bump when the pinned commits below or the port patches applied to
       # them (patches/GNUstep-*.diff) change (invalidates the cache).
-      GNUSTEP_STACK_REV: "4"
+      # ("5": the 2026-12-23 GNUstep-0002 retirement, ADR 0033.)
+      GNUSTEP_STACK_REV: "5"
     steps:
       - name: Check out the repository
         uses: actions/checkout@v5
@@ -209,18 +210,20 @@ jobs:
           # 4. gnustep-gui (AppKit).
           fetch gnustep/libs-gui 8f804fd520c60800961e0bee072066f4bbadca94
           cd libs-gui-8f804fd520c60800961e0bee072066f4bbadca94
-          # Port patches (patches/GNUstep-0002/0003, documented in
-          # docs/UPSTREAM_PATCHES.md): the pasteboard wrapper/target
-          # lifetimes, and deterministic .gorm serialization of the
-          # container's top-level collections.  (GNUstep-0001, the
-          # released-when-closed default, was retired 2026-11-11: the
-          # maintainer declined the change, and the audit of the built
-          # sources shows nothing the build compiles needs it - see
-          # the G1 section.)  Failing to apply fails the build, like
-          # the MusicKit patches (set -e above).
-          patch -p1 --dry-run < "${GITHUB_WORKSPACE}/patches/GNUstep-0002-nspasteboard-retained-wrapper-map.diff"
+          # Port patch (patches/GNUstep-0003, documented in
+          # docs/UPSTREAM_PATCHES.md): deterministic .gorm serialization
+          # of the container's top-level collections - upstream closed
+          # #1032 as not relevant, but the port needs the reproducible
+          # conversion of the pinned 1998 nibs (ADR 0011).  Retired:
+          # GNUstep-0001 (2026-11-11: the maintainer declined the change,
+          # and the audit of the built sources shows nothing the build
+          # compiles needs it - see the G1 section) and GNUstep-0002
+          # (2026-12-23: #1029 was closed with the reproducer dismissed
+          # as buggy client code, and the audit found no compiled path
+          # that triggers the pattern - ADR 0033, the G2 section).
+          # Failing to apply fails the build, like the MusicKit patches
+          # (set -e above).
           patch -p1 --dry-run < "${GITHUB_WORKSPACE}/patches/GNUstep-0003-gsnibcontainer-deterministic-serialization.diff"
-          patch -p1 --forward < "${GITHUB_WORKSPACE}/patches/GNUstep-0002-nspasteboard-retained-wrapper-map.diff"
           patch -p1 --forward < "${GITHUB_WORKSPACE}/patches/GNUstep-0003-gsnibcontainer-deterministic-serialization.diff"
           # Release trees ship the prebuilt configure that Gershwin's build
           # (and the sandbox rehearsal) ran; regenerate only if missing.
@@ -1452,11 +1455,12 @@ jobs:
     env:
       # Separate prefix and separate cache key space from the clang
       # job above: same rev counter, the 'g' prefix keeps the two
-      # stacks apart ('gnustep-stack-g4-noble' vs. '-4-noble').
+      # stacks apart ('gnustep-stack-g5-noble' vs. '-5-noble').
       # Bump both jobs together when the pinned commits below or the
       # port patches applied to them (patches/GNUstep-*.diff) change.
+      # ("5": the 2026-12-23 GNUstep-0002 retirement, ADR 0033.)
       GNUSTEP_PREFIX: ${{ github.workspace }}/gnustep-gcc
-      GNUSTEP_STACK_REV: "g4"
+      GNUSTEP_STACK_REV: "g5"
     steps:
       - name: Check out the repository
         uses: actions/checkout@v5
@@ -1565,18 +1569,20 @@ jobs:
           # 3. gnustep-gui (AppKit).
           fetch gnustep/libs-gui 8f804fd520c60800961e0bee072066f4bbadca94
           cd libs-gui-8f804fd520c60800961e0bee072066f4bbadca94
-          # Port patches (patches/GNUstep-0002/0003, documented in
-          # docs/UPSTREAM_PATCHES.md): the pasteboard wrapper/target
-          # lifetimes, and deterministic .gorm serialization of the
-          # container's top-level collections.  (GNUstep-0001, the
-          # released-when-closed default, was retired 2026-11-11: the
-          # maintainer declined the change, and the audit of the built
-          # sources shows nothing the build compiles needs it - see
-          # the G1 section.)  Failing to apply fails the build, like
-          # the MusicKit patches (set -e above).
-          patch -p1 --dry-run < "${GITHUB_WORKSPACE}/patches/GNUstep-0002-nspasteboard-retained-wrapper-map.diff"
+          # Port patch (patches/GNUstep-0003, documented in
+          # docs/UPSTREAM_PATCHES.md): deterministic .gorm serialization
+          # of the container's top-level collections - upstream closed
+          # #1032 as not relevant, but the port needs the reproducible
+          # conversion of the pinned 1998 nibs (ADR 0011).  Retired:
+          # GNUstep-0001 (2026-11-11: the maintainer declined the change,
+          # and the audit of the built sources shows nothing the build
+          # compiles needs it - see the G1 section) and GNUstep-0002
+          # (2026-12-23: #1029 was closed with the reproducer dismissed
+          # as buggy client code, and the audit found no compiled path
+          # that triggers the pattern - ADR 0033, the G2 section).
+          # Failing to apply fails the build, like the MusicKit patches
+          # (set -e above).
           patch -p1 --dry-run < "${GITHUB_WORKSPACE}/patches/GNUstep-0003-gsnibcontainer-deterministic-serialization.diff"
-          patch -p1 --forward < "${GITHUB_WORKSPACE}/patches/GNUstep-0002-nspasteboard-retained-wrapper-map.diff"
           patch -p1 --forward < "${GITHUB_WORKSPACE}/patches/GNUstep-0003-gsnibcontainer-deterministic-serialization.diff"
           # Release trees ship the prebuilt configure that Gershwin's build
           # (and the sandbox rehearsal) ran; regenerate only if missing.
