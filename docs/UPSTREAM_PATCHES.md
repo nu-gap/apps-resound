@@ -1587,6 +1587,14 @@ consecutive runs, a `.gorm` re- converted to `.gorm` is byte-stable, and the
 regenerated main-model gorm loads in the app (its 1998 main window + menu; 25 s
 run clean) and passes `resoundnib --check` on all 43 folders.
 
+**Audit (2026-12-23, with ADR 0033).**  The full CI-equivalent gate ran
+all-green against a hermetic prefix with *no* GNUstep patches at all - the
+app build and every runtime check, including `resoundnib --check` - confirming
+the Compatibility note above: nothing in the gate serializes a `.gorm` (and
+the decoder accepts both encodings anyway), so this write-side hunk is a
+reproducibility feature for re-conversion, not a build, runtime, or gate
+dependency.  The patch stays in the stack for that purpose (ADR 0011).
+
 ## Verification (GNUstep patches)
 
 G2 (and, at the time, G1) were developed and verified on the aarch64
