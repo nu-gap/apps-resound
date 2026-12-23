@@ -630,20 +630,26 @@ CI instead installs the GNUstep **stack from source** into a hermetic prefix
 (`$GITHUB_WORKSPACE/gnustep`), the same combination as the Gershwin `/System`
 reference install:
 
-| component | source (pinned commit, see workflow) | build system |
+| component | source (pinned ref, see workflow) | build system |
 |---|---|---|
-| libobjc2 | `gnustep/libobjc2` @ `c9f4002a…` | CMake (`-DGNUSTEP_INSTALL_TYPE=SYSTEM`) |
-| gnustep-make | `gnustep/tools-make` @ `4e31a031…` | autoconf (`--with-library-combo=ng-gnu-gnu --with-runtime-abi=gnustep-2.2`) |
-| gnustep-base | `gnustep/libs-base` @ `5bda5222…` | autoconf (`--disable-libdispatch`) |
-| gnustep-gui | `gnustep/libs-gui` @ `8f804fd5…` | autoconf |
-| gnustep-back | `gnustep/libs-back` @ `bbcc3de7…` | autoconf |
+| libobjc2 | `gnustep/libobjc2` @ `c9f4002a…` (a commit: its v2.3 release predates it) | CMake (`-DGNUSTEP_INSTALL_TYPE=NONE`) |
+| gnustep-make | `gnustep/tools-make` @ `make-2_9_4` | autoconf (`--with-library-combo=ng-gnu-gnu --with-runtime-abi=gnustep-2.2`) |
+| gnustep-base | `gnustep/libs-base` @ `base-1_32_0` | autoconf (`--disable-libdispatch`) |
+| gnustep-gui | `gnustep/libs-gui` @ `gui-0_33_0` | autoconf |
+| gnustep-back | `gnustep/libs-back` @ `back-0_33_0` | autoconf |
 
-These are the exact commits of the Gershwin reference install (see
-`/Developer/Library/Repositories.csv` on the dev machine). The stack is
-cached with `actions/cache` keyed on `GNUSTEP_STACK_REV`, so only the first
-run per rev builds it (~20-30 min); later runs take a couple of minutes.
-To update the stack: bump the pinned commits **and** `GNUSTEP_STACK_REV`
-(invalidates the cache).
+The four gnustep components are the **2026-11-28/29 coordinated release
+tags**, moved there on 2026-12-23 (ADR 0034) from the commits of the
+Gershwin reference install (see `/Developer/Library/Repositories.csv` on
+the dev machine) — the release tags contain those commits, plus the
+~3 months of fixes since.  libobjc2 keeps its commit pin: its latest
+release (`v2.3`, 2025-09-16) predates the pin, which sits 44 commits
+past the release (a real fix set), so a tag move there would be a
+downgrade.  The stack is cached with `actions/cache` keyed on
+`GNUSTEP_STACK_REV`, so only the first run per rev builds it
+(~20-30 min); later runs take a couple of minutes.  To update the
+stack: move the refs **and** bump `GNUSTEP_STACK_REV` (invalidates the
+cache).
 
 Build order matters: libobjc2 is built **first** (gnustep-make's configure
 detects it, selects the `ng` runtime and links its blocks test against it);

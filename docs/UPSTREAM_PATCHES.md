@@ -49,7 +49,7 @@ The GNUstep patches apply from the root of the fetched libs-gui tree
 first, so a stale patch fails the build before it half-applies):
 
 ```sh
-cd libs-gui-8f804fd520c60800961e0bee072066f4bbadca94
+cd libs-gui-gui-0_33_0
 patch -p1 --dry-run < ../GNUstep-0003-gsnibcontainer-deterministic-serialization.diff
 patch -p1 < ../GNUstep-0003-gsnibcontainer-deterministic-serialization.diff
 ```
@@ -1215,17 +1215,21 @@ issue lands.
 
 # Upstream patches for the GNUstep stack (gnustep-gui)
 
-The CI builds a hermetic GNUstep stack from pinned source commits into its own
-prefix (`.github/workflows/build.yml`: libobjc2 `c9f4002a`, gnustep-make
-`4e31a03…`, gnustep-base `5bda5222`, gnustep-gui `8f804fd5…`, gnustep-back
-`bbcc3de7…`).  One fix in **gnustep-gui** (G3, serialization-determinism)
-makes the port's `.gorm` conversion reproducible and is the only patch the
-stack build applies.  Resound's 1998 sources must stay byte-identical (except
-forced platform mappings), so anything a 1998 ownership pattern needs has to
-come from the framework — hence patches, applied by the stack build step,
-with `GNUSTEP_STACK_REV` bumped to `"5"` (2026-12-23: the retired G2
-pasteboard-lifetime fix left the stack, ADR 0033; 2026-11-11: the retired G1
-`NSWindow`-lifetime fix left it first).  (`third_party/build-sndkit.sh`
+The CI builds a hermetic GNUstep stack from pinned refs into its own
+prefix (`.github/workflows/build.yml`: gnustep-make `make-2_9_4`,
+gnustep-base `base-1_32_0`, gnustep-gui `gui-0_33_0`, gnustep-back
+`back-0_33_0` — the 2026-11-28/29 coordinated release tags, adopted on
+2026-12-23, ADR 0034; plus libobjc2 `c9f4002a…`, which stays a commit
+pin: its v2.3 release predates it).  One fix in **gnustep-gui** (G3,
+serialization-determinism) makes the port's `.gorm` conversion
+reproducible and is the only patch the stack build applies (it dry-runs
+clean against `gui-0_33_0`).  Resound's 1998 sources must stay
+byte-identical (except forced platform mappings), so anything a 1998
+ownership pattern needs has to come from the framework — hence patches,
+applied by the stack build step, with `GNUSTEP_STACK_REV` bumped to
+`"6"` (2026-12-23: the release-tag move, ADR 0034, and the retired G2
+pasteboard-lifetime fix left the stack, ADR 0033; 2026-11-11: the retired
+G1 `NSWindow`-lifetime fix left it first).  (`third_party/build-sndkit.sh`
 deliberately picks up only `MusicKit-*.diff`, so the patch families in
 `patches/` do not interfere.)
 

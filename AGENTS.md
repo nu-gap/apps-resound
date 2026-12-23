@@ -75,11 +75,13 @@ build VM below.
   third_party/MusicKit checkout -- . && git -C third_party/MusicKit
   clean -fdx`).
 - `~/gnustep` — the GNUstep prefix, built from the
-  `~/gnustep-sources/<name>-<full-sha>/` trees at the CI's pinned
-  SHAs (tools-make 4e31a031, libs-back bbcc3de7, libs-base
-  5bda5222, libs-gui 8f804fd5, libobjc2 c9f4002a) plus the SndKit +
-  MKPerformSndMIDI chain (`third_party/build-sndkit.sh`, idempotent).
-  Its `GNUstep.conf` addresses `~/gnustep`.
+  `~/gnustep-sources/<name>-<ref>/` trees at the CI's pinned refs
+  (tools-make `make-2_9_4`, libs-back `back-0_33_0`, libs-base
+  `base-1_32_0`, libs-gui `gui-0_33_0` — the 2026-11-28/29 release
+  tags; libobjc2 `c9f4002a…` stays a commit pin, its `v2.3` release
+  predates it — ADR 0034) plus the SndKit + MKPerformSndMIDI chain
+  (`third_party/build-sndkit.sh`, idempotent).  Its `GNUstep.conf`
+  addresses `~/gnustep`.
 - `~/exp/` — probe and gate logs.
 - `~/vm-gate-full.sh` — the full CI-equivalent gate: app build,
   the ten modules + an installed-plist cleanliness check,

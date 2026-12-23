@@ -73,8 +73,9 @@ jobs:
     env:
       # Bump when the pinned commits below or the port patches applied to
       # them (patches/GNUstep-*.diff) change (invalidates the cache).
-      # ("5": the 2026-12-23 GNUstep-0002 retirement, ADR 0033.)
-      GNUSTEP_STACK_REV: "5"
+      # ("6": the 2026-12-23 move to the 2026-11-28/29 release tags,
+      # ADR 0034; "5": the GNUstep-0002 retirement, ADR 0033.)
+      GNUSTEP_STACK_REV: "6"
     steps:
       - name: Check out the repository
         uses: actions/checkout@v5
@@ -130,13 +131,14 @@ jobs:
           mkdir -p "$PREFIX" "$SRC"
           cd "$SRC"
 
-          # $1 = owner/repo, $2 = full commit sha.  The download name is
-          # the bare repo name: '-o' does not create parent directories,
-          # so the 'owner/repo' path form would fail with a curl write
-          # error.  (tar extracts to '<repo>-<sha>/' regardless.)
+          # $1 = owner/repo, $2 = a ref: a full commit sha, or a release
+          # tag name (the github archive endpoint serves both; ADR 0034).
+          # The download name is the bare repo name: '-o' does not create
+          # parent directories, so the 'owner/repo' path form would fail
+          # with a curl write error.  (tar extracts to '<repo>-<ref>/'.)
           fetch() {
-            local repo="$1" sha="$2"
-            curl -fsSL -o "${repo##*/}.tar.gz" "https://github.com/$repo/archive/$sha.tar.gz"
+            local repo="$1" ref="$2"
+            curl -fsSL -o "${repo##*/}.tar.gz" "https://github.com/$repo/archive/$ref.tar.gz"
             tar xzf "${repo##*/}.tar.gz"
           }
 
@@ -152,6 +154,12 @@ jobs:
           #    relative to CMAKE_INSTALL_PREFIX (bin/, lib/, include/) -
           #    exactly the same hermetic layout the SYSTEM domain would
           #    give once this prefix is in place.
+          #
+          #    Pinned to a commit, not a tag: the v2.3 release
+          #    (2025-09-16) predates this pin, which sits 44 commits
+          #    past it (ADR 0034).  The other four components move to
+          #    their 2026-11-28/29 release tags, which contain the old
+          #    pins.
           fetch gnustep/libobjc2 c9f4002ade04d755f2a0e6c83daf2738dca03759
           cd libobjc2-c9f4002ade04d755f2a0e6c83daf2738dca03759
           cmake -B build \
@@ -168,8 +176,8 @@ jobs:
           # 2. gnustep-make (the makefiles, GNUstep.sh, gnustep-config,
           #    plmerge, pl2link, ...).  ng-gnu-gnu = gnustep (libobjc2)
           #    runtime + GNUstep base + GNUstep gui.
-          fetch gnustep/tools-make 4e31a0310df5f0aa96ccd816d3b626e67c36f535
-          cd tools-make-4e31a0310df5f0aa96ccd816d3b626e67c36f535
+          fetch gnustep/tools-make make-2_9_4
+          cd tools-make-make-2_9_4
           # Make the just-installed libobjc2 discoverable to configure:
           # its run tests need the shared library at runtime, and its
           # pkg-config probe needs the .pc file.  (Later components get
@@ -197,8 +205,8 @@ jobs:
           export GNUSTEP_INSTALLATION_DOMAIN=SYSTEM
 
           # 3. gnustep-base (Foundation).
-          fetch gnustep/libs-base 5bda52220a6d67382c9851cdfd91d459bfd2b489
-          cd libs-base-5bda52220a6d67382c9851cdfd91d459bfd2b489
+          fetch gnustep/libs-base base-1_32_0
+          cd libs-base-base-1_32_0
           # Release trees ship the prebuilt configure that Gershwin's build
           # (and the sandbox rehearsal) ran; regenerate only if missing.
           [ -f configure ] || { aclocal && autoconf; }
@@ -208,8 +216,8 @@ jobs:
           cd "$SRC"
 
           # 4. gnustep-gui (AppKit).
-          fetch gnustep/libs-gui 8f804fd520c60800961e0bee072066f4bbadca94
-          cd libs-gui-8f804fd520c60800961e0bee072066f4bbadca94
+          fetch gnustep/libs-gui gui-0_33_0
+          cd libs-gui-gui-0_33_0
           # Port patch (patches/GNUstep-0003, documented in
           # docs/UPSTREAM_PATCHES.md): deterministic .gorm serialization
           # of the container's top-level collections - upstream closed
@@ -234,8 +242,8 @@ jobs:
           cd "$SRC"
 
           # 5. gnustep-back (X11 backend; needed for the launch check).
-          fetch gnustep/libs-back bbcc3de7cab63b6e65944edf02f2bbef9d8a7bbd
-          cd libs-back-bbcc3de7cab63b6e65944edf02f2bbef9d8a7bbd
+          fetch gnustep/libs-back back-0_33_0
+          cd libs-back-back-0_33_0
           # Release trees ship the prebuilt configure that Gershwin's build
           # (and the sandbox rehearsal) ran; regenerate only if missing.
           [ -f configure ] || { aclocal && autoconf; }
@@ -1455,12 +1463,13 @@ jobs:
     env:
       # Separate prefix and separate cache key space from the clang
       # job above: same rev counter, the 'g' prefix keeps the two
-      # stacks apart ('gnustep-stack-g5-noble' vs. '-5-noble').
+      # stacks apart ('gnustep-stack-g6-noble' vs. '-6-noble').
       # Bump both jobs together when the pinned commits below or the
       # port patches applied to them (patches/GNUstep-*.diff) change.
-      # ("5": the 2026-12-23 GNUstep-0002 retirement, ADR 0033.)
+      # ("6": the 2026-12-23 move to the 2026-11-28/29 release tags,
+      # ADR 0034; "5": the GNUstep-0002 retirement, ADR 0033.)
       GNUSTEP_PREFIX: ${{ github.workspace }}/gnustep-gcc
-      GNUSTEP_STACK_REV: "g5"
+      GNUSTEP_STACK_REV: "g6"
     steps:
       - name: Check out the repository
         uses: actions/checkout@v5
@@ -1518,13 +1527,14 @@ jobs:
           mkdir -p "$PREFIX" "$SRC"
           cd "$SRC"
 
-          # $1 = owner/repo, $2 = full commit sha.  The download name is
-          # the bare repo name: '-o' does not create parent directories,
-          # so the 'owner/repo' path form would fail with a curl write
-          # error.  (tar extracts to '<repo>-<sha>/' regardless.)
+          # $1 = owner/repo, $2 = a ref: a full commit sha, or a release
+          # tag name (the github archive endpoint serves both; ADR 0034).
+          # The download name is the bare repo name: '-o' does not create
+          # parent directories, so the 'owner/repo' path form would fail
+          # with a curl write error.  (tar extracts to '<repo>-<ref>/'.)
           fetch() {
-            local repo="$1" sha="$2"
-            curl -fsSL -o "${repo##*/}.tar.gz" "https://github.com/$repo/archive/$sha.tar.gz"
+            local repo="$1" ref="$2"
+            curl -fsSL -o "${repo##*/}.tar.gz" "https://github.com/$repo/archive/$ref.tar.gz"
             tar xzf "${repo##*/}.tar.gz"
           }
 
@@ -1535,8 +1545,8 @@ jobs:
           #    runtime is the one GCC ships, installed by the gobjc
           #    packages above, and configure picks the matching
           #    runtime-abi (gcc) from the combo on its own.
-          fetch gnustep/tools-make 4e31a0310df5f0aa96ccd816d3b626e67c36f535
-          cd tools-make-4e31a0310df5f0aa96ccd816d3b626e67c36f535
+          fetch gnustep/tools-make make-2_9_4
+          cd tools-make-make-2_9_4
           # Release trees ship the prebuilt configure that Gershwin's build
           # (and the sandbox rehearsal) ran; regenerate only if missing.
           [ -f configure ] || { aclocal && autoconf; }
@@ -1556,8 +1566,8 @@ jobs:
           export GNUSTEP_INSTALLATION_DOMAIN=SYSTEM
 
           # 2. gnustep-base (Foundation).
-          fetch gnustep/libs-base 5bda52220a6d67382c9851cdfd91d459bfd2b489
-          cd libs-base-5bda52220a6d67382c9851cdfd91d459bfd2b489
+          fetch gnustep/libs-base base-1_32_0
+          cd libs-base-base-1_32_0
           # Release trees ship the prebuilt configure that Gershwin's build
           # (and the sandbox rehearsal) ran; regenerate only if missing.
           [ -f configure ] || { aclocal && autoconf; }
@@ -1567,8 +1577,8 @@ jobs:
           cd "$SRC"
 
           # 3. gnustep-gui (AppKit).
-          fetch gnustep/libs-gui 8f804fd520c60800961e0bee072066f4bbadca94
-          cd libs-gui-8f804fd520c60800961e0bee072066f4bbadca94
+          fetch gnustep/libs-gui gui-0_33_0
+          cd libs-gui-gui-0_33_0
           # Port patch (patches/GNUstep-0003, documented in
           # docs/UPSTREAM_PATCHES.md): deterministic .gorm serialization
           # of the container's top-level collections - upstream closed
@@ -1593,8 +1603,8 @@ jobs:
           cd "$SRC"
 
           # 4. gnustep-back (X11 backend; needed for the launch check).
-          fetch gnustep/libs-back bbcc3de7cab63b6e65944edf02f2bbef9d8a7bbd
-          cd libs-back-bbcc3de7cab63b6e65944edf02f2bbef9d8a7bbd
+          fetch gnustep/libs-back back-0_33_0
+          cd libs-back-back-0_33_0
           # Release trees ship the prebuilt configure that Gershwin's build
           # (and the sandbox rehearsal) ran; regenerate only if missing.
           [ -f configure ] || { aclocal && autoconf; }
